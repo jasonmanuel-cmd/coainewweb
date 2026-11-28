@@ -28,7 +28,7 @@
 .cl-flow p{margin:15px 0 0}
 .cl-section{padding-block:clamp(48px,7vw,88px)}
 .cl-kicker{color:#0e7490;font-weight:700;font-size:12px;letter-spacing:.14em;margin:0 0 10px}
-dialog.cl-intro,.cl-fine,.cl-process p,.cl-card p,.cl-split p,.cl-faq p{color:var(--cl-slate)}
+.coai-launch p.cl-intro,.cl-fine,.cl-process p,.cl-card p,.cl-split p,.cl-faq p{color:var(--cl-slate)}
 .cl-three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:30px}
 .cl-process,.cl-card,.cl-trust,.cl-calculator{background:white;border:1px solid var(--cl-line);border-radius:10px;padding:26px}
 .cl-process svg,.cl-trust svg{color:var(--cl-teal);margin-bottom:16px}
@@ -74,6 +74,7 @@ dialog.cl-intro,.cl-fine,.cl-process p,.cl-card p,.cl-split p,.cl-faq p{color:va
 
 /* Optional brand film: native modal, direct-entry homepage, fail open. */
 dialog.cl-intro{position:fixed;inset:0;width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:0;border:0;background:#081b2d;color:white;overflow:hidden;z-index:10000;color-scheme:dark}
+dialog.cl-intro:not([open]){display:none!important}
 dialog.cl-intro[open]{display:grid;place-items:center}
 dialog.cl-intro::backdrop{background:#081b2d}
 dialog.cl-intro video{width:100%;height:100%;object-fit:contain;position:absolute;inset:0;background:#081b2d}
