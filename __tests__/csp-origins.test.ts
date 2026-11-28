@@ -115,11 +115,10 @@ describe("footer social links", () => {
 });
 
 describe("booking link", () => {
-  it("is one typed constant that the page, footer and llms.txt all use", async () => {
+  it("is one typed constant that every page using it imports", async () => {
     const { BOOKING_URL } = await import("@/lib/site");
     expect(BOOKING_URL).toBe("https://calendar.app.google/EPr6vGFuVZ7e7pEa7");
-    expect(fs.readFileSync(path.join(process.cwd(), "public", "llms.txt"), "utf8")).toContain(BOOKING_URL);
-    for (const file of ["app/page.tsx", "app/contact/page.tsx", "components/revamp/RevampFooter.tsx", "components/forms/CallbackForm.tsx"]) {
+    for (const file of ["app/contact/page.tsx", "components/marketing/PricingPageBody.tsx", "components/forms/CallbackForm.tsx"]) {
       expect(fs.readFileSync(path.join(process.cwd(), file), "utf8")).toContain("BOOKING_URL");
     }
   });

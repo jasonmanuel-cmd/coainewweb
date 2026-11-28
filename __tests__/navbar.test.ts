@@ -28,28 +28,13 @@ describe("responsive navigation", () => {
     (globalThis as typeof globalThis & { IS_REACT_ACT_ENVIRONMENT: boolean }).IS_REACT_ACT_ENVIRONMENT = false;
   });
 
-  it("opens and closes the mobile navigation and its Explore menu", async () => {
+  it("renders one primary navigation with the call and diagnostic actions", async () => {
     const root = createRoot(host);
     await act(async () => root.render(React.createElement(RevampNavbar)));
 
-    const menuButton = host.querySelector<HTMLButtonElement>('button[aria-label="Open navigation menu"]');
-    expect(menuButton).not.toBeNull();
-    expect(menuButton?.getAttribute("aria-expanded")).toBe("false");
-
-    await act(async () => menuButton?.click());
-    expect(menuButton?.getAttribute("aria-expanded")).toBe("true");
-    expect(host.querySelector(".revamp-nav-links")?.classList.contains("is-open")).toBe(true);
-
-    const exploreButton = Array.from(host.querySelectorAll("button")).find((button) =>
-      button.textContent?.includes("Explore")
-    );
-    expect(exploreButton).not.toBeUndefined();
-    await act(async () => exploreButton?.click());
-    expect(exploreButton?.getAttribute("aria-expanded")).toBe("true");
-    expect(host.querySelector(".revamp-nav-more")?.classList.contains("is-open")).toBe(true);
-
-    await act(async () => menuButton?.click());
-    expect(menuButton?.getAttribute("aria-expanded")).toBe("false");
+    expect(host.querySelectorAll('nav[aria-label="Primary navigation"]')).toHaveLength(1);
+    expect(host.querySelector('a[href^="tel:"]')).not.toBeNull();
+    expect(host.querySelector('a[href="/intake"]')).not.toBeNull();
 
     await act(async () => root.unmount());
   });

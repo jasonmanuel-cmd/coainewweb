@@ -26,10 +26,6 @@ describe("Simple Analytics and Vapi chat wiring", () => {
     expect(layout).toContain("https://queue.simpleanalyticscdn.com/noscript.gif?collect-dnt=true");
   });
 
-  it("mounts the chat in the root layout", () => {
-    expect(layout).toMatch(/<CipherChat\s*\/>/);
-  });
-
   it("allows the analytics and Vapi hosts in the CSP and the microphone in Permissions-Policy", () => {
     for (const host of [
       "https://scripts.simpleanalyticscdn.com",

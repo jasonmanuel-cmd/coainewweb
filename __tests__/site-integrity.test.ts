@@ -43,7 +43,7 @@ describe("public site integrity", () => {
   it("keeps canonical contact and hours facts coherent", () => {
     expect(CONTACT.phoneE164).toBe("+16616830228");
     expect(CONTACT.email).toBe("chaoticallyorganizedai@gmail.com");
-    expect(BUSINESS_HOURS_LABEL).toBe("Monday–Friday, 9:00 AM–5:00 PM Pacific");
+    expect(BUSINESS_HOURS_LABEL).toBe("Contact us to arrange a time");
   });
 
   it("keeps offer and timeline facts in one typed source", () => {

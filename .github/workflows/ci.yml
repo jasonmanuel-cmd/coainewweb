@@ -8,6 +8,9 @@ on:
   push:
     branches: [main]
 
+permissions:
+  contents: read
+
 # A superseded run for the same ref should not consume capacity.
 concurrency:
   group: ci-${{ github.ref }}
@@ -46,25 +49,3 @@ jobs:
       # failure. `npm ci` above is what keeps this honest.
       - name: Build
         run: npm run build
-on:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
-permissions:
-  contents: read
-jobs:
-  verify:
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24.x
-          cache: npm
-      - run: npm ci
-      - run: npm run lint
-      - run: npm test
-      - run: npm run build
-      - run: npm audit --omit=dev --audit-level=high

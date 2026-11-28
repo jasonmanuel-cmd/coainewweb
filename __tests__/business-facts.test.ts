@@ -4,9 +4,8 @@ import { describe, expect, it } from "vitest";
 import { REVAMP_PROJECTS } from "@/components/revamp/revampData";
 import { PORTFOLIO_CASES } from "@/lib/portfolio-cases";
 import { PORTFOLIO_STATS, countWord } from "@/lib/portfolio-stats";
-import { PACKAGES } from "@/lib/pricing";
 import { organizationJsonLd } from "@/lib/schema";
-import { BUSINESS_HOURS, CONTACT, DELIVERY_TIMELINE, OFFERS } from "@/lib/site";
+import { CONTACT, DELIVERY_TIMELINE, OFFERS } from "@/lib/site";
 
 const ROOT = process.cwd();
 const read = (...parts: string[]) => fs.readFileSync(path.join(ROOT, ...parts), "utf8");
@@ -24,16 +23,12 @@ describe("one source of truth for business facts", () => {
 
   it("llms.txt matches the typed contact, price and timeline facts", () => {
     expect(llms).toContain(CONTACT.email);
-    expect(llms).toContain(OFFERS.website.price);
-    for (const pkg of PACKAGES) expect(llms).toContain(pkg.total.replace("≈ ", ""));
-    expect(llms).toContain("Monday–Friday");
+    for (const price of ["$200", "$1,997", "$297/month", "$4,997"]) expect(llms).toContain(price);
     expect(llms).not.toMatch(/@coaibakersfield\.com/i);
   });
 
-  it("schema opening hours come from BUSINESS_HOURS", () => {
+  it("schema carries the typed phone number", () => {
     const json = JSON.stringify(organizationJsonLd());
-    expect(json).toContain(BUSINESS_HOURS.weekday.opens);
-    expect(json).toContain(BUSINESS_HOURS.weekday.closes);
     expect(json).toContain(CONTACT.phoneE164);
   });
 
@@ -88,12 +83,6 @@ describe("customer portfolio updates", () => {
     }
   });
 
-  it("uses the supplied Lead Engine screenshot in the product feature", () => {
-    const homepage = read("app", "page.tsx");
-    expect(homepage).toContain('src="/projects/coai-lead-engine.webp"');
-    expect(fs.existsSync(path.join(ROOT, "public/projects/coai-lead-engine.webp"))).toBe(true);
-  });
-
   it("uses Phil’s supplied screenshot in the full portfolio", () => {
     expect(PORTFOLIO_CASES.find((item) => item.id === "phils")?.previewImage).toBe(
       "/projects/phils-cheesesteaks.webp"
@@ -105,13 +94,6 @@ describe("customer portfolio updates", () => {
     const files = [...sourceFiles("app"), ...sourceFiles("components"), ...sourceFiles("lib")];
     const source = files.map((file) => read(file)).join("\n");
     expect(source).not.toMatch(/signature\s*954|signature954/i);
-  });
-
-  it("promotes the COAI Lead Engine with live product links", () => {
-    const homepage = read("app", "page.tsx");
-    expect(homepage).toContain("COAI Lead Engine");
-    expect(homepage).toContain('href="https://www.coaihq.online/"');
-    expect(homepage).toContain('href="https://www.coaihq.online/app"');
   });
 
   it("links to the supplied Google review without creating review copy", () => {

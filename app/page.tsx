@@ -7,6 +7,8 @@ import { LAUNCH_OFFERS, LAUNCH_FAQS } from "@/lib/coai-launch";
 import { CoaiIntro, CoaiBrandArtwork } from "@/components/revamp/CoaiIntro";
 import { RevenueCalculator } from "@/components/revamp/RevenueCalculator";
 
+const CORE_OFFER_ID = "revenue-engine";
+
 export const metadata: Metadata = {
  title: "Intelligent Business Infrastructure for Service Businesses",
  description: "COAI finds and repairs gaps in websites, customer inquiries and follow-up. Three clear solutions for Bakersfield, Kern County and nationwide service businesses.",
@@ -34,7 +36,7 @@ export default function HomePage() {
   </section>
   <CoaiBrandArtwork />
   <section className="cl-band" id="solutions"><div className="cl-shell cl-section"><p className="cl-kicker">THREE SOLUTIONS</p><h2>Clear scope. Transparent pricing.</h2><p className="cl-intro">Start with a diagnosis or discuss an implementation that fits your business. No purchase is made by submitting an inquiry.</p>
-   <div className="cl-three cl-offers">{LAUNCH_OFFERS.map(o=><article className={"cl-card"+(o.id==="revenue-engine"?" cl-core":"")} key={o.id} id={o.id}><p className="cl-stage">{o.stage}{o.id==="revenue-engine"?" · Core offer":""}</p><h3>{o.name}</h3><strong className="cl-price">{o.price}</strong><p className="cl-billing">{o.billing}</p><p>{o.description}</p><ul>{o.includes.map(i=><li key={i}><Check size={18} aria-hidden/><span>{i}</span></li>)}</ul><Link className="cl-button" href={o.pkg?"/intake?pkg="+o.pkg:"/intake"}>{o.cta}<ArrowRight size={17} aria-hidden/></Link></article>)}</div>
+   <div className="cl-three">{LAUNCH_OFFERS.map(o=><article className={"cl-card"+(o.id===CORE_OFFER_ID?" cl-core":"")} key={o.id} id={o.id}><p className="cl-stage">{o.stage}{o.id===CORE_OFFER_ID?" · Core offer":""}</p><h3>{o.name}</h3><strong className="cl-price">{o.price}</strong><p className="cl-billing">{o.billing}</p><p>{o.description}</p><ul>{o.includes.map(i=><li key={i}><Check size={18} aria-hidden/><span>{i}</span></li>)}</ul><Link className="cl-button" href={o.pkg?"/intake?pkg="+o.pkg:"/intake"}>{o.cta}<ArrowRight size={17} aria-hidden/></Link></article>)}</div>
    <p className="cl-fine">Written scope, usage limits, third-party charges and payment milestones are confirmed before work begins. Communications features require applicable consent and carrier approval. Additional work is separately quoted.</p></div></section>
   <section className="cl-shell cl-section cl-split" id="calculator"><div><p className="cl-kicker">THE COST OF DOING NOTHING</p><h2>What could a missed call be worth?</h2><p>Use your own numbers to estimate revenue at risk. We verify real inquiries and workflows instead of promising sales we cannot attribute.</p></div><div className="cl-calculator"><RevenueCalculator /></div></section>
   <section className="cl-band"><div className="cl-shell cl-section cl-split"><div><p className="cl-kicker">BUILT FOR SERVICE BUSINESSES</p><h2>Practical systems for people doing real work.</h2><p>HVAC, plumbing, roofing, electrical, hauling, automotive and other appointment- or quote-based businesses.</p></div><div className="cl-trust"><ShieldCheck size={32} aria-hidden/><h3>Accountability before automation.</h3><p>We define the scope, test agreed integrations, document handoff and disclose usage costs. No guaranteed rankings or earnings.</p><Link href="/privacy">Privacy and data handling</Link></div></div></section>
