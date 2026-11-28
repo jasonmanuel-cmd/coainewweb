@@ -70,20 +70,20 @@ export function CoaiIntro() {
 }
 
 export function CoaiBrandMark(){
-  const [loaded,setLoaded]=useState(false);
-  // Image is decorative; the accessible wordmark remains present.
-  return <img className="cl-brand-mark" src="/brand/coai-mark.webp" alt="" width={50} height={50}
-      style={{display:loaded?"block":"none"}} onLoad={()=>setLoaded(true)} onError={()=>setLoaded(false)}/>;
+  // Decorative; the accessible wordmark sits beside it. Rendered unconditionally because an
+  // onLoad gate never fires when the server-rendered image finishes before hydration.
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img className="cl-brand-mark" src="/brand/coai-mark.webp" alt="" width={50} height={50}/>;
 }
 
 export function CoaiBrandArtwork(){
-  const [loaded,setLoaded]=useState(false);
-  return <figure className="cl-brand-art" hidden={!loaded}>
-    <img src="/brand/coai-banner.webp" alt="Chaotically Organized AI — Intelligent Business Infrastructure" width={1600} height={678} loading="lazy" onLoad={()=>setLoaded(true)} onError={()=>setLoaded(false)}/>
+  return <figure className="cl-brand-art">
+    {/* eslint-disable-next-line @next/next/no-img-element */}
+    <img src="/brand/coai-banner.webp" alt="Chaotically Organized AI — Intelligent Business Infrastructure" width={1600} height={679} loading="lazy"/>
   </figure>;
 }
 
 export function CoaiFullLogo(){
-  const [loaded,setLoaded]=useState(false);
-  return <img src="/brand/coai-logo.webp" alt="Chaotically Organized AI — Intelligent Business Infrastructure" width={1100} height={733} loading="lazy" style={{display:loaded?"block":"none",width:"min(100%,520px)",height:"auto",margin:"20px 0",borderRadius:"8px"}} onLoad={()=>setLoaded(true)} onError={()=>setLoaded(false)}/>;
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img src="/brand/coai-logo.webp" alt="Chaotically Organized AI — Intelligent Business Infrastructure" width={1600} height={1067} loading="lazy" style={{display:"block",width:"min(100%,520px)",height:"auto",margin:"20px 0",borderRadius:"8px"}}/>;
 }

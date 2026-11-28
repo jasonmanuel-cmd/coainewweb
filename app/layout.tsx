@@ -24,6 +24,7 @@ import "./globals.css";
 import "./revamp.css";
 import "./cinematic.css";
 import "./coai-launch.css";
+import "./public-theme.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
