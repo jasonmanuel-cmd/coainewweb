@@ -1,4 +1,4 @@
-import { BOOKING_URL, BUSINESS_HOURS_LABEL, CONTACT } from "@/lib/site";
+import { BOOKING_URL, CONTACT } from "@/lib/site";
 
 /**
  * One plain-text confirmation to the person who just submitted a request.
@@ -6,7 +6,7 @@ import { BOOKING_URL, BUSINESS_HOURS_LABEL, CONTACT } from "@/lib/site";
  * Off unless COAI_AUTOREPLY_ENABLED=true and both RESEND_API_KEY and COAI_AUTOREPLY_FROM are set
  * (a sender on a domain verified in Resend). Best effort: it never throws and never changes the
  * response the visitor gets, and it logs only a fixed label, never an address or a provider body.
- * It promises nothing beyond the published business hours.
+ * It promises a personal follow-up, nothing faster.
  */
 export function autoreplyEnabled(): boolean {
   return process.env.COAI_AUTOREPLY_ENABLED === "true" && Boolean(process.env.RESEND_API_KEY) && Boolean(process.env.COAI_AUTOREPLY_FROM);
@@ -22,7 +22,7 @@ export function confirmationMessage(firstName: string, kind: "contact" | "intake
       "",
       `Thanks for reaching out. We received ${what}.`,
       "",
-      `Jason reviews inquiries during published business hours (${BUSINESS_HOURS_LABEL}). Scope, timing and any fees are confirmed with you before any work begins.`,
+      "Jason personally reviews every inquiry and will follow up with you. Scope, timing and any fees are confirmed with you before any work begins.",
       "",
       `Want to talk sooner? Call ${CONTACT.phoneDisplay}, or pick a time that works for you: ${BOOKING_URL}`,
       "",

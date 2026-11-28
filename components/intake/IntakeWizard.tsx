@@ -8,7 +8,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { SmsConsentField } from "@/components/forms/SmsConsentField";
 import { TurnstileField } from "@/components/security/TurnstileField";
 import { describeInterest, isBuildInterest } from "@/lib/pricing";
-import { CONTACT, GOOGLE_BUSINESS_PROFILE_URL, OFFERS } from "@/lib/site";
+import { CONTACT, OFFERS } from "@/lib/site";
 
 type IntakeWizardProps = {
   packageInterest?: string;
@@ -192,16 +192,6 @@ export function IntakeWizard({ packageInterest }: IntakeWizardProps) {
         </div>
 
         {/* Trust header */}
-        <div className="m-trusted-by">
-          <a
-            href={GOOGLE_BUSINESS_PROFILE_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="m-trusted-link"
-          >
-            Read our reviews on Google
-          </a>
-        </div>
 
         {/* Progress indicator - 3 step */}
         <div className="m-step-counter">
@@ -457,9 +447,9 @@ export function IntakeWizard({ packageInterest }: IntakeWizardProps) {
             </form>
 
             <div className="m-trust-bar m-trust-bar--footer">
-              <span>👍 No contracts to sign</span>
-              <span>📞 Jason calls you personally</span>
-              <span>📊 Real data, real recommendations</span>
+              <span>Written scope before any work</span>
+              <span>Jason follows up personally</span>
+              <span>Findings based on your actual setup</span>
             </div>
           </div>
         ) : null}

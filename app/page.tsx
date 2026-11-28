@@ -4,7 +4,7 @@ import { ArrowRight, Check, PhoneIncoming, Search, Workflow, ShieldCheck, ChartN
 import { CONTACT, SITE_URL, ORG_ID } from "@/lib/site";
 import { JsonLd } from "@/components/JsonLd";
 import { LAUNCH_OFFERS, LAUNCH_FAQS } from "@/lib/coai-launch";
-import { CoaiIntro, CoaiBrandArtwork } from "@/components/revamp/CoaiIntro";
+import { CoaiBrandArtwork } from "@/components/revamp/CoaiIntro";
 import { RevenueCalculator } from "@/components/revamp/RevenueCalculator";
 
 const CORE_OFFER_ID = "revenue-engine";
@@ -17,7 +17,6 @@ export const metadata: Metadata = {
 
 export default function HomePage() {
  return <main id="main-content" className="coai-launch">
-  <CoaiIntro />
   <JsonLd data={{"@context":"https://schema.org","@type":"OfferCatalog",name:"COAI business infrastructure solutions",url:SITE_URL+"/#solutions",itemListElement:LAUNCH_OFFERS.map(o=>({"@type":"Offer",name:o.name,description:o.description+" "+o.billing,url:SITE_URL+"/#"+o.id,itemOffered:{"@type":"Service",name:o.name,provider:{"@id":ORG_ID}}}))}} />
   <section className="cl-hero">
    <div className="cl-shell cl-hero-grid">
