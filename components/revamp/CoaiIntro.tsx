@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 
 const SEEN = "coai-brand-intro-v1";
 const VIDEO = "/brand/coai-intro.mp4";
@@ -69,21 +69,68 @@ export function CoaiIntro() {
   </dialog>;
 }
 
-export function CoaiBrandMark(){
-  const [loaded,setLoaded]=useState(false);
-  // Image is decorative; the accessible wordmark remains present.
-  return <img className="cl-brand-mark" src="/brand/coai-mark.webp" alt="" width={50} height={50}
-      style={{display:loaded?"block":"none"}} onLoad={()=>setLoaded(true)} onError={()=>setLoaded(false)}/>;
+/**
+ * Brand images render visible by default. They are hidden only if the file actually fails to load.
+ * (The old version stayed hidden until an onLoad handler ran, which never happens when the image
+ * finishes loading before React hydrates, so the logo silently never appeared.)
+ */
+function useBrandImage() {
+  const ref = useRef<HTMLImageElement>(null);
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    const img = ref.current;
+    if (img && img.complete && img.naturalWidth === 0) setFailed(true);
+  }, []);
+  return { ref, failed, onError: () => setFailed(true) };
 }
 
-export function CoaiBrandArtwork(){
-  const [loaded,setLoaded]=useState(false);
-  return <figure className="cl-brand-art" hidden={!loaded}>
-    <img src="/brand/coai-banner.webp" alt="Chaotically Organized AI — Intelligent Business Infrastructure" width={1600} height={678} loading="lazy" onLoad={()=>setLoaded(true)} onError={()=>setLoaded(false)}/>
-  </figure>;
+export function CoaiBrandMark() {
+  const { ref, failed, onError } = useBrandImage();
+  // Decorative: the accessible wordmark sits beside it.
+  return <img ref={ref} className="cl-brand-mark" src="/brand/coai-mark.webp" alt="" width={50} height={37} hidden={failed} onError={onError} />;
 }
 
-export function CoaiFullLogo(){
-  const [loaded,setLoaded]=useState(false);
-  return <img src="/brand/coai-logo.webp" alt="Chaotically Organized AI — Intelligent Business Infrastructure" width={1100} height={733} loading="lazy" style={{display:loaded?"block":"none",width:"min(100%,520px)",height:"auto",margin:"20px 0",borderRadius:"8px"}} onLoad={()=>setLoaded(true)} onError={()=>setLoaded(false)}/>;
+export function CoaiBrandArtwork() {
+  const { ref, failed, onError } = useBrandImage();
+  return (
+    <figure className="cl-brand-art" hidden={failed}>
+      <img ref={ref} src="/brand/coai-banner.webp" alt="Chaotically Organized AI — Intelligent Business Infrastructure" width={1600} height={678} loading="lazy" onError={onError} />
+    </figure>
+  );
+}
+
+/** Small banner for the footer. */
+export function CoaiBanner({ width = 300, style }: { width?: number; style?: CSSProperties }) {
+  const { ref, failed, onError } = useBrandImage();
+  return (
+    <img
+      ref={ref}
+      className="cl-brand-banner"
+      src="/brand/coai-banner.webp"
+      alt="Chaotically Organized AI — Intelligent Business Infrastructure"
+      width={width}
+      height={Math.round((width * 678) / 1600)}
+      loading="lazy"
+      hidden={failed}
+      onError={onError}
+      style={style}
+    />
+  );
+}
+
+export function CoaiFullLogo() {
+  const { ref, failed, onError } = useBrandImage();
+  return (
+    <img
+      ref={ref}
+      src="/brand/coai-logo.webp"
+      alt="Chaotically Organized AI — Intelligent Business Infrastructure"
+      width={1100}
+      height={733}
+      loading="lazy"
+      hidden={failed}
+      onError={onError}
+      style={{ width: "min(100%,520px)", height: "auto", margin: "20px 0", borderRadius: "8px" }}
+    />
+  );
 }

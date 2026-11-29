@@ -7,6 +7,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { ClickTracker } from "@/components/analytics/ClickTracker";
 import { MobileCallBar } from "@/components/analytics/MobileCallBar";
 import { PublicOnly } from "@/components/PublicOnly";
+import { ScrollReveal } from "@/components/revamp/ScrollReveal";
 import { JsonLd } from "@/components/JsonLd";
 import { SentryLazyInit } from "@/components/SentryLazyInit";
 import { organizationJsonLd, webSiteJsonLd } from "@/lib/schema";
@@ -103,6 +104,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <SpeedInsights />
         <Analytics />
         <ClickTracker />
+        <ScrollReveal />
         <MobileCallBar />
         {/* Simple Analytics: privacy-first, honors Do Not Track */}
         <Script
