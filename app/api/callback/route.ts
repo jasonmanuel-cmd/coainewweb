@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { apiErrorResponse } from "@/lib/api-errors";
 import { FORMSPREE_CONTACT } from "@/lib/forms";
-import { deliverCapturedForm } from "@/lib/crm/notifications";
+import { deliverWithSafetyNet } from "@/lib/delivery-safety-net";
 import { sanitizeAttribution } from "@/lib/crm/attribution";
 import { captureCrmLead } from "@/lib/crm/capture";
 import { getClientIp, hasJsonContentType, isSameSiteRequest } from "@/lib/security/request-guards";
@@ -49,9 +49,9 @@ export async function POST(request: Request) {
     fields._subject = "COAI callback request";
     const submissionKey = await captureCrmLead("contact", fields);
     delete fields.submission_id;
-    await deliverCapturedForm(FORMSPREE_CONTACT, fields, submissionKey);
+    const { queued } = await deliverWithSafetyNet(FORMSPREE_CONTACT, fields, submissionKey);
 
-    return NextResponse.json({ ok: true });
+    return NextResponse.json(queued ? { ok: true, queued: true } : { ok: true });
   } catch (error) {
     return apiErrorResponse(error, { route: "callback", fallback: "We couldn't send your request right now. Please call us instead." });
   }

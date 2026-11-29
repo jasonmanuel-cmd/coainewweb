@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { apiErrorResponse } from "@/lib/api-errors";
 import { sendLeadConfirmation } from "@/lib/autoreply";
 import { FORMSPREE_CONTACT } from "@/lib/forms";
-import { deliverCapturedForm } from "@/lib/crm/notifications";
+import { deliverWithSafetyNet } from "@/lib/delivery-safety-net";
 import { sanitizeAttribution } from "@/lib/crm/attribution";
 import { captureCrmLead } from "@/lib/crm/capture";
 import { getClientIp, hasJsonContentType, isSameSiteRequest } from "@/lib/security/request-guards";
@@ -52,10 +52,10 @@ export async function POST(request: Request) {
     fields._subject = ["COAI website contact", fields.inbound_source ? `from:${fields.inbound_source}` : "", fields.contact_intent ? `intent:${fields.contact_intent}` : ""].filter(Boolean).join(" · ");
     const submissionKey = await captureCrmLead("contact", fields);
     delete fields.submission_id;
-    await deliverCapturedForm(FORMSPREE_CONTACT, fields, submissionKey);
+    const { queued } = await deliverWithSafetyNet(FORMSPREE_CONTACT, fields, submissionKey);
     await sendLeadConfirmation({ email: fields.email, firstName: fields.first_name, kind: "contact" });
 
-    return NextResponse.json({ ok: true });
+    return NextResponse.json(queued ? { ok: true, queued: true } : { ok: true });
   } catch (error) {
     return apiErrorResponse(error, { route: "contact", fallback: "We couldn't send your message right now. Please try again or call us." });
   }
