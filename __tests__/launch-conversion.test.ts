@@ -40,3 +40,11 @@ describe("COAI 2.0 conversion pieces", () => {
     for (const gone of ["/pricing", "/services", "/contact", "/faq", "/website-design"]) expect(urls).not.toContain(SITE_URL + gone);
   });
 });
+
+describe("hosting", () => {
+  it("is Vercel only: no Netlify config or deploy notes in the repo", () => {
+    expect(fs.existsSync(path.join(process.cwd(), "netlify.toml"))).toBe(false);
+    expect(read("README_SETUP.md")).not.toMatch(/netlify/i);
+    expect(read("components", "marketing", "WebsiteDesignPageBody.tsx")).not.toMatch(/netlify/i);
+  });
+});

@@ -1,5 +1,8 @@
+import type { Graph, Thing, WithContext } from "schema-dts";
+
 type JsonLdProps = {
-  data: Record<string, unknown>;
+  /** Typed schema.org data from lib/schema.ts, or a plain object for one-off blocks. */
+  data: WithContext<Thing> | Graph | Record<string, unknown>;
 };
 
 export function JsonLd({ data }: JsonLdProps) {
