@@ -2,6 +2,7 @@
 
 import { Phone } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { TextMorph } from "torph/react";
 import { TurnstileField } from "@/components/security/TurnstileField";
 import { trackEvent } from "@/lib/analytics/client";
 import { inquiryAttribution } from "@/lib/crm/attribution";
@@ -92,7 +93,7 @@ export function CallbackForm({ headingId = "callback-title" }: { headingId?: str
             <input id="cb-phone" name="phone" type="tel" placeholder="(661) 000-0000" required autoComplete="tel" />
           </div>
           <button type="submit" className="cb-submit" disabled={submitting}>
-            <Phone aria-hidden="true" /> {submitting ? "Sending…" : "Call me back"}
+            <Phone aria-hidden="true" /> <TextMorph as="span">{submitting ? "Sending…" : "Call me back"}</TextMorph>
           </button>
         </div>
         <TurnstileField key={verificationAttempt} className="cb-verify" onToken={setTurnstileToken} onExpire={() => setTurnstileToken("")} />

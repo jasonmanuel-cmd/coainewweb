@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 
 export default function ThankYouPage() {
   return (
-    <main id="main-content" className="m-thankyou-page">
+    <main id="main-content" className="m-thankyou-page cl-light">
       <div className="m-thankyou-inner">
         <div className="m-thankyou-icon">✓</div>
         <h1 className="section-title">Thank You for Your Purchase</h1>

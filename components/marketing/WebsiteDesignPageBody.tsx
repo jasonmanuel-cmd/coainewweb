@@ -265,7 +265,6 @@ export function WebsiteDesignPageBody() {
               ["Next.js", "E-commerce and complex app builds"],
               ["HTML5 / CSS3", "Lightweight service sites — max speed"],
               ["Vercel", "Edge deployment, instant scale"],
-              ["Netlify", "Static site deployment where appropriate"],
               ["Stripe", "Payment processing integration"],
               ["Supabase", "Database and auth for app builds"],
               ["Schema.org", "Structured data for AEO/GEO"],

@@ -39,7 +39,7 @@ export default async function IntakePage({
   };
 
   return (
-    <MarketingLayout activeHref="/intake">
+    <MarketingLayout activeHref="/intake" variant="cl-light">
       <JsonLd data={webPage} />
       <JsonLd data={crumbs} />
       <IntakeWizard packageInterest={packageInterest} />

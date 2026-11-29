@@ -1249,6 +1249,7 @@
 .signal-calc__output > div.is-primary { background: rgba(125, 255, 157,.08); }
 .signal-calc__output span { color: #89a295; font: 600 .59rem/1 var(--font-mono); text-transform: uppercase; letter-spacing: .09em; }
 .signal-calc__output strong { color: white; font: 700 clamp(1.7rem,3.5vw,3rem)/1 var(--font-headline); }
+.signal-calc__output strong { display: flex; align-items: baseline; flex-wrap: wrap; gap: .25em; }
 .signal-calc__output small { color: #89a295; font: 500 .65rem/1 var(--font-mono); }
 .signal-calc__note { color: #738d80; font-size: .7rem; }
 .m-info-icon svg { width: 18px; height: 18px; }

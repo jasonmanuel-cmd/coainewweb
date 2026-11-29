@@ -16,6 +16,8 @@ import {
   SERVED_CITIES,
   type CitySlug
 } from "./site";
+import type { Article, BreadcrumbList, FAQPage, Graph, OfferCatalog, Service, WebSite } from "schema-dts";
+import { LAUNCH_OFFERS } from "./coai-launch";
 import { PACKAGES } from "./pricing";
 
 /**
@@ -31,12 +33,13 @@ export const CLIENT_REVIEWS = [
   { author: "Master Glass Solutions | mgsusa.llc", body: "Jason at COAI built a call-first website that catches our jobs even when we can't answer every call. The site is fast, finds us on Google, and every missed call gets a text-back." }
 ] as const;
 
-export function organizationJsonLd() {
+export function organizationJsonLd(): Graph {
   return {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": ["ProfessionalService", "LocalBusiness"],
+        // Two types is valid JSON-LD (and what Google reads today); schema-dts models one type per node.
+        "@type": ["ProfessionalService", "LocalBusiness"] as unknown as "ProfessionalService",
         "@id": ORG_ID,
         name: ORG_NAME,
         legalName: LEGAL_NAME,
@@ -91,7 +94,9 @@ export function organizationJsonLd() {
   };
 }
 
-export function webSiteJsonLd() {
+import type { WithContext } from "schema-dts";
+
+export function webSiteJsonLd(): WithContext<WebSite> {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
@@ -105,7 +110,7 @@ export function webSiteJsonLd() {
   };
 }
 
-export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
+export function breadcrumbJsonLd(items: { name: string; path: string }[]): WithContext<BreadcrumbList> {
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -118,7 +123,7 @@ export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
   };
 }
 
-export function serviceJsonLd(serviceName: string, description: string, path?: string, price?: string | number) {
+export function serviceJsonLd(serviceName: string, description: string, path?: string, price?: string | number): WithContext<Service> {
   return {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -138,16 +143,16 @@ export function serviceJsonLd(serviceName: string, description: string, path?: s
  * OfferCatalog for /pricing: the base website and the three packages, built from
  * lib/pricing.ts so structured data can never disagree with the visible prices.
  */
-export function pricingCatalogJsonLd() {
+export function pricingCatalogJsonLd(): WithContext<OfferCatalog> {
   const offer = (name: string, description: string, low: number, high: number) => ({
-    "@type": "Offer",
+    "@type": "Offer" as const,
     name,
     description,
     priceCurrency: "USD",
     ...(low === high
       ? { price: String(low) }
-      : { priceSpecification: { "@type": "PriceSpecification", minPrice: low, maxPrice: high, priceCurrency: "USD" } }),
-    itemOffered: { "@type": "Service", name, provider: { "@id": ORG_ID }, areaServed: [...AREA_SERVED] }
+      : { priceSpecification: { "@type": "PriceSpecification" as const, minPrice: low, maxPrice: high, priceCurrency: "USD" } }),
+    itemOffered: { "@type": "Service" as const, name, provider: { "@id": ORG_ID }, areaServed: [...AREA_SERVED] }
   });
   const website = Number(OFFERS.website.priceNumeric);
   return {
@@ -164,8 +169,37 @@ export function pricingCatalogJsonLd() {
   };
 }
 
+/**
+ * OfferCatalog for the home page's three solutions, built from LAUNCH_OFFERS so structured
+ * data cannot disagree with the visible prices. A trailing "+" means "from", so it becomes
+ * a minimum price instead of a fixed one.
+ */
+export function launchOfferCatalogJsonLd(): WithContext<OfferCatalog> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "OfferCatalog",
+    name: "COAI business infrastructure solutions",
+    url: `${SITE_URL}/#solutions`,
+    itemListElement: LAUNCH_OFFERS.map((offer) => {
+      const amount = Number(offer.price.replace(/[^0-9]/g, ""));
+      const isFrom = offer.price.endsWith("+");
+      return {
+        "@type": "Offer" as const,
+        name: offer.name,
+        description: `${offer.description} ${offer.billing}`,
+        url: `${SITE_URL}/#${offer.id}`,
+        priceCurrency: "USD",
+        ...(isFrom
+          ? { priceSpecification: { "@type": "PriceSpecification" as const, minPrice: amount, priceCurrency: "USD" } }
+          : { price: String(amount) }),
+        itemOffered: { "@type": "Service" as const, name: offer.name, provider: { "@id": ORG_ID } }
+      };
+    })
+  };
+}
+
 /** Generate Service schema scoped to a specific city — for location pages. */
-export function localServiceJsonLd(slug: CitySlug) {
+export function localServiceJsonLd(slug: CitySlug): WithContext<Service> {
   const city = SERVED_CITIES[slug];
   return {
     "@context": "https://schema.org",
@@ -206,7 +240,7 @@ export function articleJsonLd({
   path: string;
   datePublished: string;
   dateModified?: string;
-}) {
+}): WithContext<Article> {
   return {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -224,7 +258,7 @@ export function articleJsonLd({
   };
 }
 
-export function faqPageJsonLd(qa: { question: string; answer: string }[]) {
+export function faqPageJsonLd(qa: { question: string; answer: string }[]): WithContext<FAQPage> {
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",

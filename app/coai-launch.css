@@ -101,3 +101,162 @@ dialog.cl-intro video{width:100%;height:100%;object-fit:contain;position:absolut
 .mobile-call-bar{background:#0f2a44;border-top:1px solid #567188}
 .mobile-call-bar a{background:#c2410c;color:#fff;font-family:Arial,Helvetica,sans-serif}
 .mobile-call-bar a:focus-visible{outline:3px solid #f59e0b}
+
+.cl-brand-banner{display:block;width:min(100%,300px);height:auto;border-radius:6px;margin:0 0 18px;border:1px solid #567188}
+.cl-brand-banner[hidden]{display:none}
+.cl-brand-mark{width:50px;height:auto}
+
+/* ===== Intake form and confirmation: COAI 2.0 navy / paper theme ===== */
+.cl-light{
+  --surface-page:#f7f8fa;--surface-panel:#fff;--surface-elevated:#fff;
+  --text-primary:#1a1f2b;--text-muted:#4a5568;
+  --border-default:#d9e0e7;--border-strong:#b6c2cf;
+  --steel-blue:#0e7490;--signal-orange:#c2410c;
+  --cta-bg:#c2410c;--cta-bg-hover:#9a3412;--cta-text:#fff;
+  --leak-red:#b91c1c;--inspection-yellow:#92400e;--jobsite-white:#1a1f2b;--charcoal:#0f2a44;
+  --link:#0e7490;--link-hover:#0f2a44;
+  --font-headline:Arial,Helvetica,sans-serif;--font-body:Arial,Helvetica,sans-serif;--font-mono:Arial,Helvetica,sans-serif;
+  background:#f7f8fa;color:#1a1f2b;color-scheme:light;font-family:Arial,Helvetica,sans-serif
+}
+.cl-light .m-intake-grid-bg{display:none}
+.cl-light h1,.cl-light h2,.cl-light h3,.cl-light .m-page-h1{color:#0f2a44;letter-spacing:-.03em;text-transform:none}
+.cl-light .m-step-title{color:#0f2a44!important}
+.cl-light .m-urgency-banner,.cl-light .m-trusted-by,.cl-light .m-step-counter,.cl-light .m-step-panel{background:#fff!important;border-color:#d9e0e7!important}
+.cl-light .m-step-panel{box-shadow:0 12px 34px #0f2a4414;border-radius:10px}
+.cl-light .m-step-label,.cl-light .m-field-label,.cl-light .m-field label,.cl-light .m-intake-form label,.cl-light .m-slider-label{color:#0f2a44!important;font-family:Arial,Helvetica,sans-serif;letter-spacing:.06em}
+.cl-light .m-step-label{color:#0e7490!important}
+.cl-light .m-step-sub,.cl-light .m-field-hint,.cl-light .m-c-sub,.cl-light .m-urgency-sub,.cl-light .m-trust-bar,.cl-light .m-intake-footer-note,.cl-light .m-r-sub,.cl-light .m-r-label{color:#4a5568}
+.cl-light .m-urgency-text{color:#92400e}
+.cl-light .m-choice-card{background:#fff;color:#1a1f2b;border:1px solid #d9e0e7;border-radius:8px;transition:border-color .2s ease,background-color .2s ease,transform .2s ease,box-shadow .2s ease}
+.cl-light .m-choice-card:hover{border-color:#0e7490;background:#f1f9fb;transform:translateY(-2px);box-shadow:0 8px 20px #0f2a4414}
+.cl-light .m-choice-card.m-selected{border-color:#0e7490;border-width:2px;background:#ecfeff}
+.cl-light .m-c-title{color:#0f2a44}
+.cl-light .m-intake-form input,.cl-light .m-intake-form select,.cl-light .m-intake-form textarea,.cl-light .m-field input{background:#fff;color:#1a1f2b;border:1px solid #b6c2cf;border-radius:6px}
+.cl-light .m-intake-form input:focus,.cl-light .m-field input:focus{outline:3px solid #f59e0b;outline-offset:1px;border-color:#0e7490;box-shadow:none}
+.cl-light input::placeholder{color:#6b7787}
+.cl-light .m-step-circle{background:#fff;color:#0e7490;border-color:#b6c2cf}
+.cl-light .m-step-circle--active{background:#c2410c;color:#fff;border-color:#c2410c}
+.cl-light .m-step-tracker-label{color:#4a5568}
+.cl-light .m-step-tracker-label--active{color:#c2410c}
+.cl-light .m-step-tracker-line{background:#d9e0e7}
+.cl-light .m-step-tracker-line--active{background:#c2410c}
+.cl-light .m-step-counter-detail{color:#4a5568}
+.cl-light .m-slider-label strong{color:#0e7490}
+.cl-light .m-slider-group input[type=range]{background:#d9e0e7;accent-color:#c2410c}
+.cl-light .m-slider-group input[type=range]::-webkit-slider-thumb{background:#c2410c;border-color:#fff}
+.cl-light .m-slider-group input[type=range]::-moz-range-thumb{background:#c2410c;border-color:#fff}
+.cl-light .m-result-revenue{background:#fff7ed!important;border-color:#fdba74!important}
+.cl-light .m-r-num{color:#b91c1c}
+.cl-light .m-btn-next,.cl-light .m-submit-btn{border-radius:6px;font-family:Arial,Helvetica,sans-serif;font-weight:700;text-transform:none;letter-spacing:0;color:#fff}
+.cl-light .m-btn-back,.cl-light .m-btn-ghost{border-radius:6px;color:#0f2a44;border-color:#b6c2cf;background:#fff;font-family:Arial,Helvetica,sans-serif;font-weight:700;text-transform:none;letter-spacing:0}
+.cl-light .m-btn-back:hover,.cl-light .m-btn-ghost:hover{background:#edf1f5;color:#0f2a44;border-color:#0f2a44}
+.cl-light .m-phone-cta{background:#fff7ed;border-color:#fdba74;color:#c2410c}
+.cl-light .m-phone-cta:hover{background:#ffedd5;border-color:#c2410c}
+.cl-light .m-alt-cta,.cl-light .m-intake-urgency,.cl-light .m-leak-disclaimer{background:#f1f5f9;border-color:#d9e0e7;color:#4a5568}
+.cl-light .m-trusted-link{color:#0e7490}
+.cl-light .m-leak-strong,.cl-light .m-field-hint--error{color:#b91c1c}
+.cl-light .sms-consent{background:#f8fafc;border-color:#d9e0e7;border-radius:8px}
+.cl-light .sms-consent__label,.cl-light .sms-consent__note{color:#4a5568}
+.cl-light a{color:#0e7490}
+.cl-light .m-btn-next,.cl-light .m-submit-btn,.cl-light a.m-btn-next{color:#fff}
+
+/* Intake polish */
+.cl-light .m-field-row{align-self:start;align-items:start}
+.cl-light .m-intake-form .m-field{align-content:start;align-self:start}
+.cl-light .m-intake-form .m-field input{height:50px}
+.cl-light .sms-consent__label,.cl-light .sms-consent__label *{letter-spacing:0;font-weight:400;font-size:13px;text-transform:none;color:#4a5568}
+.cl-light .sms-consent__label a{color:#0e7490;font-weight:700}
+.cl-light .sms-consent__note{letter-spacing:0;font-weight:400;text-transform:none}
+.cl-light .m-trusted-by,.cl-light .m-step-counter{border:1px solid #d9e0e7;border-radius:8px}
+.cl-light .m-cta-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;padding:8px 20px 56px}
+
+/* ===================== Motion ===================== */
+@media (prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth}
+  [id]{scroll-margin-top:96px}
+
+  /* Scroll reveal (tagged by ScrollReveal.tsx only for elements below the fold) */
+  [data-reveal]{opacity:0;transform:translateY(24px);transition:opacity .75s cubic-bezier(.2,.7,.2,1) calc(var(--reveal-i,0)*90ms),transform .75s cubic-bezier(.2,.7,.2,1) calc(var(--reveal-i,0)*90ms)}
+  [data-reveal].is-in{opacity:1;transform:none}
+
+  /* Hero entrance */
+  @keyframes cl-rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+  @keyframes cl-fade{from{opacity:0}to{opacity:1}}
+  @keyframes cl-pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+  .cl-hero .cl-eyebrow{animation:cl-rise .7s .05s cubic-bezier(.2,.7,.2,1) both}
+  .cl-hero h1{animation:cl-rise .8s .15s cubic-bezier(.2,.7,.2,1) both}
+  .cl-hero .cl-lede{animation:cl-rise .8s .3s cubic-bezier(.2,.7,.2,1) both}
+  .cl-hero .cl-actions{animation:cl-rise .8s .45s cubic-bezier(.2,.7,.2,1) both}
+  .cl-hero .cl-location,.cl-hero .cl-hero-contact{animation:cl-fade .9s .65s both}
+  .cl-hero .cl-flow{animation:cl-rise .9s .35s cubic-bezier(.2,.7,.2,1) both}
+
+  /* Slow drifting light in the hero */
+  @keyframes cl-drift{from{background-position:0% 40%}to{background-position:100% 60%}}
+  .cl-hero{background-size:150% 150%;animation:cl-drift 22s ease-in-out infinite alternate}
+
+  /* The five-step journey lights up in sequence */
+  @keyframes cl-step-glow{0%,18%,100%{background-color:transparent}6%,12%{background-color:#ffffff14}}
+  @keyframes cl-step-num{0%,18%,100%{transform:none;color:#f59e0b}6%,12%{transform:scale(1.25);color:#fff}}
+  @keyframes cl-arrow-nudge{0%,18%,100%{transform:none}8%,12%{transform:translateX(5px)}}
+  .cl-flow-row{border-radius:6px;animation:cl-step-glow 6s ease-in-out infinite}
+  .cl-flow-row>span{display:inline-block;animation:cl-step-num 6s ease-in-out infinite}
+  .cl-flow-row>svg{animation:cl-arrow-nudge 6s ease-in-out infinite}
+  .cl-flow-row:nth-of-type(1),.cl-flow-row:nth-of-type(1)>span,.cl-flow-row:nth-of-type(1)>svg{animation-delay:0s}
+  .cl-flow-row:nth-of-type(2),.cl-flow-row:nth-of-type(2)>span,.cl-flow-row:nth-of-type(2)>svg{animation-delay:1.2s}
+  .cl-flow-row:nth-of-type(3),.cl-flow-row:nth-of-type(3)>span,.cl-flow-row:nth-of-type(3)>svg{animation-delay:2.4s}
+  .cl-flow-row:nth-of-type(4),.cl-flow-row:nth-of-type(4)>span,.cl-flow-row:nth-of-type(4)>svg{animation-delay:3.6s}
+  .cl-flow-row:nth-of-type(5),.cl-flow-row:nth-of-type(5)>span,.cl-flow-row:nth-of-type(5)>svg{animation-delay:4.8s}
+
+  /* Core offer gently breathes */
+  @keyframes cl-breathe{0%,100%{box-shadow:0 0 0 0 #0e749000}50%{box-shadow:0 0 0 6px #0e74901f}}
+  .cl-card.cl-core{animation:cl-breathe 3.6s ease-in-out infinite}
+
+  /* Hover and press feedback */
+  .cl-card,.cl-process,.cl-trust,.cr-card,.cl-callback{transition:transform .28s cubic-bezier(.2,.7,.2,1),box-shadow .28s ease,border-color .28s ease}
+  .cl-card:hover,.cl-process:hover,.cl-trust:hover,.cr-card:hover{transform:translateY(-5px);box-shadow:0 16px 36px #0f2a4422;border-color:#0e7490}
+  .cl-button{transition:background-color .2s ease,transform .2s ease,box-shadow .2s ease}
+  .cl-button:hover{box-shadow:0 10px 22px #c2410c40}
+  .cl-button:active{transform:translateY(1px) scale(.98)}
+  .cl-button svg{transition:transform .22s ease}
+  .cl-button:hover svg{transform:translateX(4px)}
+  .cl-nav-links>a:not(.cl-button){position:relative}
+  .cl-nav-links>a:not(.cl-button)::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;background:#c2410c;transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+  .cl-nav-links>a:not(.cl-button):hover::after{transform:scaleX(1)}
+  .cl-brand-mark{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+  .cl-wordmark:hover .cl-brand-mark{transform:rotate(-8deg) scale(1.08)}
+  .cl-footer a{transition:opacity .2s ease}
+  .cl-footer a:hover{opacity:.75}
+
+  /* Header: stays in view on desktop and gains a shadow after scrolling */
+  .cl-nav{transition:box-shadow .25s ease}
+  html.is-scrolled .cl-nav{box-shadow:0 6px 22px #0f2a4424}
+
+  /* FAQ answers ease open */
+  .cl-faq details[open] p{animation:cl-rise .35s ease both}
+  .cl-faq summary{transition:color .2s ease}
+  .cl-faq summary:hover{color:#c2410c}
+
+  /* Phone bar slides up */
+  @keyframes cl-slide-up{from{transform:translateY(100%)}to{transform:none}}
+  .mobile-call-bar{animation:cl-slide-up .5s .9s cubic-bezier(.2,.7,.2,1) both}
+
+  /* Forms: steps slide in, options cascade, success pops */
+  @keyframes cl-step-in{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+  .cl-light .m-step-panel{animation:cl-step-in .45s cubic-bezier(.2,.7,.2,1) both}
+  .cl-light .m-choice-card{animation:cl-rise .5s cubic-bezier(.2,.7,.2,1) both}
+  .cl-light .m-choice-card:nth-child(2){animation-delay:.05s}
+  .cl-light .m-choice-card:nth-child(3){animation-delay:.1s}
+  .cl-light .m-choice-card:nth-child(4){animation-delay:.15s}
+  .cl-light .m-choice-card:nth-child(5){animation-delay:.2s}
+  .cl-light .m-choice-card:nth-child(6){animation-delay:.25s}
+  .cl-light .m-btn-next,.cl-light .m-btn-back{transition:background-color .2s ease,transform .2s ease,box-shadow .2s ease}
+  .cl-light .m-btn-next:hover{box-shadow:0 10px 22px #c2410c40;transform:translateY(-2px)}
+  .cl-light .m-step-circle{transition:background-color .35s ease,border-color .35s ease,color .35s ease,transform .35s ease}
+  .cl-light .m-step-circle--active{transform:scale(1.08)}
+  .cb-success,.cl-light .m-contact-success{animation:cl-pop .45s cubic-bezier(.2,.7,.2,1) both}
+  .cb-error{animation:cl-rise .3s ease both}
+}
+/* Desktop only: a sticky header costs too much room on phones */
+@media (min-width:851px) and (prefers-reduced-motion:no-preference){
+  .cl-nav{position:sticky;top:0;z-index:40}
+}

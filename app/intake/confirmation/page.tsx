@@ -34,7 +34,7 @@ export default async function IntakeConfirmationPage({ searchParams }: { searchP
   };
 
   return (
-    <MarketingLayout activeHref="/intake">
+    <MarketingLayout activeHref="/intake" variant="cl-light">
       <JsonLd data={crumbs} />
       <JsonLd data={webPage} />
 

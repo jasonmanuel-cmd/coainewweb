@@ -1,13 +1,10 @@
 "use client";
 
+import NumberFlow from "@number-flow/react";
 import { useState } from "react";
 import { revenueAtRisk } from "@/lib/revenue-at-risk";
 
-const currency = new Intl.NumberFormat("en-US", {
-  style: "currency",
-  currency: "USD",
-  maximumFractionDigits: 0
-});
+const currencyFormat = { style: "currency", currency: "USD", maximumFractionDigits: 0 } as const;
 
 function toCount(raw: string): number {
   const parsed = Number.parseInt(raw, 10);
@@ -47,15 +44,15 @@ export function RevenueCalculator() {
       <div className="signal-calc__output" aria-live="polite">
         <div>
           <span>Conservative</span>
-          <strong>{currency.format(risk.low)}<small>/mo</small></strong>
+          <strong><NumberFlow value={risk.low} format={currencyFormat} locales="en-US" /><small>/mo</small></strong>
         </div>
         <div className="is-primary">
           <span>Base case</span>
-          <strong>{currency.format(risk.base)}<small>/mo</small></strong>
+          <strong><NumberFlow value={risk.base} format={currencyFormat} locales="en-US" /><small>/mo</small></strong>
         </div>
         <div>
           <span>Upper range</span>
-          <strong>{currency.format(risk.high)}<small>/mo</small></strong>
+          <strong><NumberFlow value={risk.high} format={currencyFormat} locales="en-US" /><small>/mo</small></strong>
         </div>
       </div>
       <p className="signal-calc__note">

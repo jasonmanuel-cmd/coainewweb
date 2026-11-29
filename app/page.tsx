@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Check, PhoneIncoming, Search, Workflow, ShieldCheck, ChartNoAxesCombined } from "lucide-react";
-import { BOOKING_URL, CONTACT, SITE_URL, ORG_ID } from "@/lib/site";
+import { BOOKING_URL, CONTACT } from "@/lib/site";
+import { launchOfferCatalogJsonLd } from "@/lib/schema";
 import { CallbackForm } from "@/components/forms/CallbackForm";
 import { ClientReviews } from "@/components/marketing/ClientReviews";
 import { JsonLd } from "@/components/JsonLd";
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
 export default function HomePage() {
  return <main id="main-content" className="coai-launch">
   <CoaiIntro />
-  <JsonLd data={{"@context":"https://schema.org","@type":"OfferCatalog",name:"COAI business infrastructure solutions",url:SITE_URL+"/#solutions",itemListElement:LAUNCH_OFFERS.map(o=>({"@type":"Offer",name:o.name,description:o.description+" "+o.billing,url:SITE_URL+"/#"+o.id,itemOffered:{"@type":"Service",name:o.name,provider:{"@id":ORG_ID}}}))}} />
+  <JsonLd data={launchOfferCatalogJsonLd()} />
   <section className="cl-hero">
    <div className="cl-shell cl-hero-grid">
     <div><p className="cl-eyebrow">INTELLIGENT BUSINESS INFRASTRUCTURE</p>
