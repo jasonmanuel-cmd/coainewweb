@@ -1,4 +1,4 @@
-import { BOOKING_URL, BUSINESS_HOURS_LABEL, CONTACT } from "@/lib/site";
+import { BOOKING_URL, CONTACT } from "@/lib/site";
 
 /**
  * One plain-text confirmation to the person who just submitted a request.
@@ -22,7 +22,7 @@ export function confirmationMessage(firstName: string, kind: "contact" | "intake
       "",
       `Thanks for reaching out. We received ${what}.`,
       "",
-      `Jason reviews inquiries during published business hours (${BUSINESS_HOURS_LABEL}). Scope, timing and any fees are confirmed with you before any work begins.`,
+      "Jason reviews every request personally and will be in touch to arrange a time. Scope, timing and any fees are confirmed with you before any work begins.",
       "",
       `Want to talk sooner? Call ${CONTACT.phoneDisplay}, or pick a time that works for you: ${BOOKING_URL}`,
       "",

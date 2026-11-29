@@ -1,84 +1,51 @@
-# COAI site map
+# COAI site map (COAI 2.0, one-page site)
 
 Canonical origin: `https://www.chaoticallyorganizedai.com`
 Submit this to Google Search Console: **https://www.chaoticallyorganizedai.com/sitemap.xml**
-(`robots.txt` already points to it: https://www.chaoticallyorganizedai.com/robots.txt)
+(`robots.txt` points to it: https://www.chaoticallyorganizedai.com/robots.txt)
 
-Source of truth: `app/sitemap.ts` (URLs and last-modified dates) and `app/robots.ts`. Update this file when a page is added, removed or moved.
+Source of truth: `app/sitemap.ts` (URLs and last-modified dates), `app/robots.ts`, and the `redirects()` list in `next.config.ts`. Update this file when a page is added, removed or moved.
 
-## Public pages (in the Google sitemap)
+## Pages in the Google sitemap (8)
 
 | Page | Full URL |
 |---|---|
-| Home | https://www.chaoticallyorganizedai.com/ |
-| Services | https://www.chaoticallyorganizedai.com/services |
-| Systems catalog | https://www.chaoticallyorganizedai.com/systems |
-| Pricing | https://www.chaoticallyorganizedai.com/pricing |
-| Website design hub | https://www.chaoticallyorganizedai.com/website-design |
-| Kern County | https://www.chaoticallyorganizedai.com/website-design/kern-county |
-| Bakersfield | https://www.chaoticallyorganizedai.com/website-design/bakersfield |
-| Delano | https://www.chaoticallyorganizedai.com/website-design/delano |
-| Shafter | https://www.chaoticallyorganizedai.com/website-design/shafter |
-| Portfolio | https://www.chaoticallyorganizedai.com/portfolio |
+| Home (offers, process, reviews, service area, FAQ, call-back form, contact) | https://www.chaoticallyorganizedai.com/ |
+| Intake (diagnostic / implementation request) | https://www.chaoticallyorganizedai.com/intake |
 | About | https://www.chaoticallyorganizedai.com/about |
-| FAQ | https://www.chaoticallyorganizedai.com/faq |
-| Demo | https://www.chaoticallyorganizedai.com/demo |
-| Contact | https://www.chaoticallyorganizedai.com/contact |
-| Intake (leak score / build inquiry) | https://www.chaoticallyorganizedai.com/intake |
 | Privacy | https://www.chaoticallyorganizedai.com/privacy |
-| Cookie notice | https://www.chaoticallyorganizedai.com/cookies |
 | Terms | https://www.chaoticallyorganizedai.com/terms |
+| Cookie notice | https://www.chaoticallyorganizedai.com/cookies |
 | SMS terms | https://www.chaoticallyorganizedai.com/sms-terms |
 | AI disclosure | https://www.chaoticallyorganizedai.com/ai-disclosure |
 
-## Pages kept out of Google on purpose
+## Sections on the home page (anchors)
 
-| Page | Why |
+`/#process`, `/#solutions` (`#diagnostic`, `#revenue-engine`, `#infrastructure`), `/#calculator`, `/#reviews`, `/#service-area`, `/#faq`, `/#callback`, `/#contact`.
+
+## Permanent redirects (301)
+
+| Old URL | Goes to |
 |---|---|
-| `/intake/confirmation` | Shown after an intake submit; `noindex` |
-| `/thank-you` | Legacy page, `noindex`, nothing links to it |
-| `/jax` | Product preview, `noindex` |
-| `/hq` | Private lead workspace; `noindex` and disallowed in `robots.txt` |
+| `/pricing`, `/services`, `/systems`, `/portfolio`, `/demo`, `/jax`, `/case-studies`, `/jax-coming-soon`, `/website-design` and `/website-design/*` | `/#solutions` |
+| `/faq` | `/#faq` |
+| `/contact`, `/contact.html`, `/register` | `/intake` |
+| `/privacy-policy`, `/terms-of-service` | `/privacy`, `/terms` |
+| `/dashboard`, `/home`, `/index.html` | `/` |
 
-## Structure
+The old city pages (Bakersfield, Delano, Shafter, Kern County) were written for the previous offers and are redirected for now. Local relevance is carried by the home page title, the service-area section and the schema.
 
-```
-/
-├─ /services
-├─ /systems
-├─ /pricing
-├─ /website-design
-│   ├─ /kern-county
-│   ├─ /bakersfield
-│   ├─ /delano
-│   └─ /shafter
-├─ /portfolio
-├─ /about
-├─ /faq
-├─ /demo
-├─ /contact
-├─ /intake
-│   └─ /confirmation   (noindex)
-├─ /thank-you          (noindex)
-├─ /jax                (noindex)
-├─ /hq                 (private)
-└─ legal: /privacy /cookies /terms /sms-terms /ai-disclosure
-```
+## Kept out of Google on purpose
 
-## Navigation
-
-- Top menu: Proof (`/#proof`), Systems, Services, Explore (Pricing, Portfolio, About, FAQ, JAX Preview, AI Disclosure, Contact), Call, "Discuss your build".
-- Footer: System and Company links, phone, booking link, email, social icons, legal links.
-- Phones: sticky "Call" bar (hidden on `/intake`, `/contact`, `/thank-you`).
+`/intake/confirmation` (after a submit), `/thank-you` (legacy), `/hq` (private lead workspace, also blocked in `robots.txt`).
 
 ## Ways a visitor becomes a lead
 
-1. Call: nav, footer, home hero, mobile call bar.
-2. Book a time: Google Calendar appointment page (`BOOKING_URL` in `lib/site.ts`).
-3. Call me back: two-field form on `/` and `/pricing` (`/api/callback`).
-4. Intake: 3-step request (`/api/intake`).
-5. Contact form: `/contact` (`/api/contact`).
-6. Chat: "Chat with Cipher".
+1. Call: header link, footer, home hero, sticky phone bar on phones.
+2. Book a time: Google Calendar appointment page (`BOOKING_URL` in `lib/site.ts`): home hero, call-back section, contact section, footer.
+3. Call me back: two-field form on the home page (`/api/callback`).
+4. Intake: request form (`/api/intake`).
+5. Contact form: `/api/contact` (the `/contact` page now redirects to `/intake`).
 
 ## Server routes (not pages)
 

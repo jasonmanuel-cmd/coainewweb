@@ -4,7 +4,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { LegalShell } from "@/components/marketing/LegalShell";
 import { pageMetadata } from "@/lib/metadata";
 import { breadcrumbJsonLd } from "@/lib/schema";
-import { BUSINESS_HOURS_LABEL, CONTACT, FOUNDER, LEGAL_NAME, SITE_URL } from "@/lib/site";
+import { CONTACT, FOUNDER, LEGAL_NAME, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
   title: "AI disclosure",
@@ -95,8 +95,7 @@ export default function AiDisclosurePage() {
             Every automated path has a named person behind it. At COAI that person is {FOUNDER.name},{" "}
             {FOUNDER.role.toLowerCase()} — reachable at{" "}
             <a href={`tel:${CONTACT.phoneE164}`}>{CONTACT.phoneDisplay}</a> or{" "}
-            <a href={`mailto:${FOUNDER.email}`}>{FOUNDER.email}</a> during{" "}
-            {BUSINESS_HOURS_LABEL.toLowerCase()}.
+            <a href={`mailto:${FOUNDER.email}`}>{FOUNDER.email}</a>. Contact us to arrange a time.
           </p>
           <p>
             You can ask for a human at any point in an automated call or chat and the request will be
