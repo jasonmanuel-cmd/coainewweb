@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 import { apiErrorResponse } from "@/lib/api-errors";
 import { sendLeadConfirmation } from "@/lib/autoreply";
 import { FORMSPREE_INTAKE } from "@/lib/forms";
-import { deliverCapturedForm } from "@/lib/crm/notifications";
+import { deliverWithSafetyNet } from "@/lib/delivery-safety-net";
 import { sanitizeAttribution } from "@/lib/crm/attribution";
 import { captureCrmLead } from "@/lib/crm/capture";
 import { getClientIp, hasJsonContentType, isSameSiteRequest } from "@/lib/security/request-guards";
@@ -53,10 +53,10 @@ export async function POST(request: Request) {
     Object.assign(fields, sanitizeAttribution(raw.attribution));
     const submissionKey = await captureCrmLead("intake", fields);
     delete fields.submission_id;
-    await deliverCapturedForm(FORMSPREE_INTAKE, fields, submissionKey);
+    const { queued } = await deliverWithSafetyNet(FORMSPREE_INTAKE, fields, submissionKey);
     await sendLeadConfirmation({ email: fields.email, firstName: fields.first_name, kind: "intake" });
 
-    return NextResponse.json({ ok: true });
+    return NextResponse.json(queued ? { ok: true, queued: true } : { ok: true });
   } catch (error) {
     return apiErrorResponse(error, { route: "intake", fallback: "We couldn't submit your request right now. Please try again or call us." });
   }

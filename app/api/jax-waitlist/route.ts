@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { apiErrorResponse } from "@/lib/api-errors";
 import { FORMSPREE_CONTACT } from "@/lib/forms";
 import { captureCrmLead } from "@/lib/crm/capture";
-import { deliverCapturedForm } from "@/lib/crm/notifications";
+import { deliverWithSafetyNet } from "@/lib/delivery-safety-net";
 import { getClientIp, hasJsonContentType, isSameSiteRequest } from "@/lib/security/request-guards";
 import { verifyTurnstileToken } from "@/lib/turnstile/verify";
 import { takeRateLimitToken } from "@/lib/utils/rate-limit";
@@ -32,9 +32,9 @@ export async function POST(request: Request) {
     }
 
     const submissionKey = await captureCrmLead("waitlist", { email: parsed.email, sms_consent: "no", submission_id: parsed.submission_id ?? "" });
-    await deliverCapturedForm(FORMSPREE_CONTACT, { email: parsed.email, form_type: "jax_waitlist" }, submissionKey);
+    const { queued } = await deliverWithSafetyNet(FORMSPREE_CONTACT, { email: parsed.email, form_type: "jax_waitlist" }, submissionKey);
 
-    return NextResponse.json({ ok: true });
+    return NextResponse.json(queued ? { ok: true, queued: true } : { ok: true });
   } catch (error) {
     return apiErrorResponse(error, { route: "jax-waitlist", fallback: "We couldn't add you to the waitlist right now. Please try again." });
   }
