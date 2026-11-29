@@ -4,7 +4,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { LegalShell } from "@/components/marketing/LegalShell";
 import { pageMetadata } from "@/lib/metadata";
 import { breadcrumbJsonLd } from "@/lib/schema";
-import { BUSINESS_HOURS_LABEL, CONTACT, LEGAL_NAME, SITE_URL } from "@/lib/site";
+import { CONTACT, LEGAL_NAME, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
   title: "SMS terms and consent",
@@ -103,9 +103,8 @@ export default function SmsTermsPage() {
         <div className="m-legal-section">
           <h2>6. Emergencies</h2>
           <p>
-            Do not use text messaging to report an emergency. Automated and business-hours channels are not
-            monitored continuously. Our published hours are {BUSINESS_HOURS_LABEL.toLowerCase()}. For an
-            emergency, call 911.
+            Do not use text messaging to report an emergency. Automated channels are not monitored
+            continuously, and we arrange call times directly with each customer. For an emergency, call 911.
           </p>
         </div>
 

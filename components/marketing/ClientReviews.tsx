@@ -7,21 +7,19 @@ import "./client-reviews.css";
  */
 export function ClientReviews() {
   return (
-    <section className="cr-section cinematic-section" aria-labelledby="client-reviews-title">
-      <div className="cinematic-container">
-        <span className="section-index">[ CLIENT WORDS ]</span>
-        <h2 id="client-reviews-title">What clients say about working with COAI.</h2>
-        <ul className="cr-grid">
-          {CLIENT_REVIEWS.map((review) => (
-            <li key={review.author} className="cr-card">
-              <blockquote>
-                <p>&ldquo;{review.body}&rdquo;</p>
-                <footer>{review.author}</footer>
-              </blockquote>
-            </li>
-          ))}
-        </ul>
-      </div>
+    <section className="cl-shell cl-section" id="reviews" aria-labelledby="client-reviews-title">
+      <p className="cl-kicker">CLIENT WORDS</p>
+      <h2 id="client-reviews-title">What clients say about working with COAI.</h2>
+      <ul className="cr-grid">
+        {CLIENT_REVIEWS.map((review) => (
+          <li key={review.author} className="cr-card">
+            <blockquote>
+              <p>&ldquo;{review.body}&rdquo;</p>
+              <footer>{review.author}</footer>
+            </blockquote>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
