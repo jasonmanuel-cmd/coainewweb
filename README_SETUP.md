@@ -59,7 +59,6 @@ Run files in this order:
 
 This app is built for **Vercel**: Next.js API routes (`/api/lighthouse`, `/api/register`, etc.) run as serverless functions there. Add **`PAGESPEED_API_KEY`** and other secrets under **Project → Settings → Environment Variables**, then redeploy.
 
-The `netlify/` folder is **optional legacy** only; Vercel does not use it.
 
 **Lighthouse / PageSpeed:** The API route allows up to **60s** (`maxDuration`). On Vercel **Hobby**, the platform may still cap at **10s** — heavy URLs can time out; **Pro** aligns with long PageSpeed runs.
 
