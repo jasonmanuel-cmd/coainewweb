@@ -45,15 +45,10 @@ export default function HomePage() {
         <HeroSignalField />
         <div className="cl-shell cl-hero-grid">
           <div className="coai-hero-copy">
-            <p className="cl-eyebrow">
-              <span className="coai-eyebrow-dot" aria-hidden="true" />
-              INTELLIGENT BUSINESS INFRASTRUCTURE · WHERE CHAOS MEETS CLARITY
-            </p>
-            <h1>
-              Stop losing the customers <span className="coai-hero-accent">you&apos;ve already earned.</span>
-            </h1>
+            <p className="cl-eyebrow">INTELLIGENT BUSINESS INFRASTRUCTURE</p>
+            <h1>Stop losing the customers you&apos;ve already earned.</h1>
             <p className="cl-lede">
-              You&apos;re on a roof, under a sink, or driving between jobs when a homeowner calls twice and hangs up. Three minutes later, they hire the next shop on Google. COAI wires your website, missed-call recovery, and follow-up so real opportunities stay yours.
+              Missed calls. Broken websites. Unanswered inquiries. COAI finds where your business is losing opportunities, fixes the gaps, and wires reliable follow-up you own outright.
             </p>
 
             <div className="cl-actions">
@@ -65,15 +60,9 @@ export default function HomePage() {
               </a>
             </div>
 
-            <div className="coai-hero-proof-strip">
-              <span><strong>7</strong> verified live deployments</span>
-              <span><strong>100%</strong> client-owned code &amp; data</span>
-              <span><strong>$200</strong> entry diagnostic</span>
-            </div>
-
-            <p className="cl-location">Bakersfield &amp; Kern County · Remote architecture nationwide</p>
+            <p className="cl-location">Bakersfield &amp; Kern County · Remote services nationwide</p>
             <p className="cl-hero-contact">
-              Prefer straight talk? <a href={`tel:${CONTACT.phoneE164}`}>Call {CONTACT.phoneDisplay}</a> ·{" "}
+              Prefer to talk directly? <a href={`tel:${CONTACT.phoneE164}`}>Call {CONTACT.phoneDisplay}</a> ·{" "}
               <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">Book a 30-min call</a>
             </p>
           </div>
@@ -87,7 +76,7 @@ export default function HomePage() {
           <p className="cl-kicker">HOW WE WORK</p>
           <h2>Find the leak. Fix the leak. Run the system.</h2>
           <p className="cl-intro">
-            No bloated agency retainers and no guesswork dashboards. Every build follows three disciplined phases with a defined scope before you commit.
+            Every engagement starts with a written scope and a testable customer path from first search to signed job.
           </p>
           <div className="cl-three">
             {[
@@ -95,19 +84,19 @@ export default function HomePage() {
                 num: "01",
                 icon: Search,
                 title: "Find the leak",
-                text: "Trace your real buyer path—from local Google search and AI answers to your website, call handling, and quote follow-up. Establish a clear baseline first."
+                text: "Trace your real buyer path across Google Search, AI answers, your website, phone routing, and quote follow-up to establish an honest baseline."
               },
               {
                 num: "02",
                 icon: Workflow,
                 title: "Fix the leak",
-                text: "Repair priority bottlenecks, modernize speed and structured schema, wire missed-call capture, and test every inquiry path before handoff."
+                text: "Repair priority bottlenecks, improve mobile speed and schema structure, connect missed-call capture, and test every inquiry route before handoff."
               },
               {
                 num: "03",
                 icon: ChartNoAxesCombined,
                 title: "Run the system",
-                text: "Monitor live workflows, report real inquiry activity, and refine what earns booked jobs—while keeping full ownership in your business accounts."
+                text: "Monitor agreed workflows, report verified inquiry activity, and maintain your stack while every code repository and account stays in your name."
               }
             ].map(({ num, icon: Icon, title, text }) => (
               <article className="cl-process" key={title}>
@@ -128,20 +117,20 @@ export default function HomePage() {
       <section className="coai-lab-band" id="scanner" aria-labelledby="live-scanner-title">
         <div className="cl-shell cl-section">
           <div className="coai-lab-head">
-            <p className="cl-kicker">INTERACTIVE DIAGNOSTIC LAB // TEST YOUR DOMAIN</p>
+            <p className="cl-kicker">WEBSITE DIAGNOSTIC</p>
             <h2 id="live-scanner-title">See what search engines and mobile buyers actually hit.</h2>
             <p className="cl-intro">
-              Run a live public markup and mobile speed check on your URL right now, or compare our baseline presets below before booking a full call-path diagnostic.
+              Run a live public markup and mobile speed check on your domain, or compare the baseline examples below before booking a full call-path diagnostic.
             </p>
           </div>
           <LiveLeakScanner />
 
           <div className="coai-demo-frame" id="call-simulator">
             <div className="coai-demo-intro">
-              <p className="cl-kicker">LIVE WORKFLOW SIMULATION // MISSED-CALL RECOVERY</p>
+              <p className="cl-kicker">MISSED-CALL RECOVERY EXAMPLE</p>
               <h3>What happens at 4:15 PM when your crew can&apos;t pick up?</h3>
               <p className="cl-intro">
-                Step through our interactive example below to watch how a missed inquiry turns into a structured owner callback brief—without guessing.
+                Step through this interactive example to see how an unanswered ring can collect job details and hand off a clear owner callback summary.
               </p>
             </div>
             <LeadResponseDemo />
@@ -160,7 +149,7 @@ export default function HomePage() {
           <p className="cl-kicker">THE COST OF DOING NOTHING</p>
           <h2>What could a missed ring be worth?</h2>
           <p className="cl-intro">
-            Select your trade or slide your numbers to estimate revenue at risk. We model conservative recovery assumptions—40% unanswered inquiries and 25% close intent—never inflated earnings claims.
+            Pick a trade preset or adjust the numbers below to estimate monthly revenue at risk. Calculations assume 40% unanswered inquiries and 25% booking intent, rather than promising guaranteed sales.
           </p>
         </div>
         <div className="cl-calculator">
@@ -173,7 +162,7 @@ export default function HomePage() {
           <p className="cl-kicker">THREE SOLUTIONS</p>
           <h2>Clear scope. Transparent pricing.</h2>
           <p className="cl-intro">
-            Start with a low-friction $200 diagnostic or step into full Revenue Engine and Business Infrastructure builds. Submitting an inquiry never triggers a charge.
+            Start with a $200 diagnostic or discuss an implementation sized for your team. Submitting an inquiry does not trigger any charge.
           </p>
 
           <div className="cl-three">
@@ -211,22 +200,22 @@ export default function HomePage() {
               <ShieldCheck size={22} aria-hidden="true" />
               <div>
                 <strong>Accountability before automation</strong>
-                <p>Written scope, hours, usage limits, and payment milestones are confirmed before work starts. No guaranteed rankings or sales promises.</p>
+                <p>Written scope, hours, usage limits, and payment milestones are confirmed before work begins. No guaranteed rankings or earnings.</p>
               </div>
             </div>
             {THIRD_PARTY_COSTS.map((cost) => (
               <div className="coai-ledger-item" key={cost.item}>
                 <span className="coai-ledger-cost">{cost.cost}</span>
                 <div>
-                  <strong>{cost.item} · Direct Pass-Through</strong>
-                  <p>Paid directly to {cost.paidTo}—never marked up or trapped inside a COAI agency sub-account.</p>
+                  <strong>{cost.item} · Direct Billing</strong>
+                  <p>Paid directly to {cost.paidTo}. Never marked up or locked inside a shared agency sub-account.</p>
                 </div>
               </div>
             ))}
           </div>
 
           <p className="cl-fine">
-            Communications features require applicable customer consent and carrier A2P approval. Additional work outside written scope is quoted separately before execution.
+            Communications features require applicable customer consent and carrier approval. Additional work outside written scope is quoted separately before execution.
           </p>
         </div>
       </section>
@@ -235,27 +224,27 @@ export default function HomePage() {
         <div className="cl-shell cl-section cl-split">
           <div>
             <p className="cl-kicker">SERVICE AREA</p>
-            <h2>Local to Bakersfield. Wired for businesses nationwide.</h2>
+            <h2>Local to Bakersfield. Available nationwide.</h2>
             <p className="cl-intro">
-              Rooted in Bakersfield, California—serving trades and service operators across Delano, Shafter, Tehachapi, and Kern County, and engineered remotely for businesses anywhere in the U.S.
+              Based in Bakersfield, California, serving trades and service businesses in Delano, Shafter, Tehachapi, and across Kern County. Diagnostics and builds are delivered remotely, so distance is never a blocker.
             </p>
           </div>
           <div className="coai-area-card">
             <MapPin size={26} aria-hidden="true" />
             <h3>Bakersfield &amp; Kern County Home Base</h3>
             <p>
-              Diagnostics, custom builds, CRM integrations, and ongoing system care are delivered cleanly online—with direct human accountability on (661) 683-0228.
+              Diagnostics, custom builds, CRM integrations, and ongoing maintenance are handled remotely with direct phone support on {CONTACT.phoneDisplay}.
             </p>
             <Link href="/privacy" className="coai-area-link">
-              Privacy &amp; data ownership standards <ArrowRight size={14} aria-hidden="true" />
+              Privacy and data handling <ArrowRight size={14} aria-hidden="true" />
             </Link>
           </div>
         </div>
       </section>
 
       <section className="cl-shell cl-section" id="faq">
-        <p className="cl-kicker">STRAIGHT ANSWERS</p>
-        <h2>Know exactly what you&apos;re buying.</h2>
+        <p className="cl-kicker">QUESTIONS</p>
+        <h2>Know what you&apos;re buying.</h2>
         <div className="cl-faq">
           {LAUNCH_FAQS.map(([q, a]) => (
             <details key={q}>
@@ -269,14 +258,14 @@ export default function HomePage() {
       <section className="cl-band" id="callback">
         <div className="cl-shell cl-section cl-split">
           <div>
-            <p className="cl-kicker">PREFER A DIRECT PHONE CALL?</p>
-            <h2 id="callback-title">Leave a number. Jason will call you back.</h2>
+            <p className="cl-kicker">PREFER A PHONE CALL?</p>
+            <h2 id="callback-title">Leave a number. We&apos;ll call you back.</h2>
             <p className="cl-intro">
-              Name and phone number is all we need. No drip spam, no pushy sales team—or{" "}
+              Name and phone number is all we need. Or{" "}
               <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
-                pick a 30-minute calendar slot
-              </a>{" "}
-              or dial <a href={`tel:${CONTACT.phoneE164}`}>{CONTACT.phoneDisplay}</a> directly.
+                book a time that works for you
+              </a>
+              , or call <a href={`tel:${CONTACT.phoneE164}`}>{CONTACT.phoneDisplay}</a> now.
             </p>
           </div>
           <div className="cl-callback">
@@ -288,9 +277,9 @@ export default function HomePage() {
       <section className="cl-end" id="contact">
         <div className="cl-shell cl-section">
           <p className="cl-eyebrow">START HERE</p>
-          <h2>Find out where good leads are slipping through the cracks.</h2>
+          <h2>Find out what is costing you opportunities.</h2>
           <p>
-            Tell us about your current setup in 2 minutes. We confirm the real bottlenecks, clear pricing, and exact next steps before a dollar changes hands.
+            Tell us about your business in two minutes. We will confirm the right scope, pricing, and next steps before you commit.
           </p>
           <div className="cl-actions">
             <Link className="cl-button" href="/intake">

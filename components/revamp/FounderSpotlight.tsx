@@ -24,24 +24,24 @@ export function FounderSpotlight() {
         </div>
 
         <div className="coai-founder-copy">
-          <p className="cl-kicker">THE OPERATOR BEHIND THE WIRE</p>
-          <h2 id="founder-spotlight-title">Built by someone who&apos;s actually worn the radio.</h2>
+          <p className="cl-kicker">MEET THE FOUNDER</p>
+          <h2 id="founder-spotlight-title">Built from 15+ years of real field operations.</h2>
           <p className="coai-founder-lead">
-            Before shipping a line of Next.js or wiring an AI receptionist, Jason spent <strong>15+ years in live field operations</strong>—event production at Insomniac Events, construction, retail, and trades—where dropped calls meant idle crews and lost jobs.
+            Before building software or AI workflows, Jason spent <strong>15+ years in live operations</strong> across event production at Insomniac Events, construction, retail, and trades. In the field, missed communication stalls crews and loses real work.
           </p>
           <p className="coai-founder-sub">
-            COAI doesn&apos;t hand you off to junior account managers or lock your phone number inside a rented marketing funnel. You work directly with Jason from diagnostic audit through tested handoff—and you own every line of code and account credential.
+            At COAI, you work directly with Jason from the first diagnostic through tested handoff. Your website, phone routing, and customer records stay in accounts your business owns outright.
           </p>
 
           <div className="coai-protocol-pills">
-            <span><Shield size={14} aria-hidden="true" /> No-BS Architecture</span>
-            <span><Shield size={14} aria-hidden="true" /> Written Scope First</span>
+            <span><Shield size={14} aria-hidden="true" /> Straight Scope</span>
+            <span><Shield size={14} aria-hidden="true" /> Tested Before Launch</span>
             <span><Shield size={14} aria-hidden="true" /> 100% Client-Owned</span>
           </div>
 
           <div className="coai-founder-actions">
             <Link href="/about" className="cl-button">
-              Read Jason&apos;s full story <ArrowRight size={17} aria-hidden="true" />
+              Read Jason&apos;s story <ArrowRight size={17} aria-hidden="true" />
             </Link>
             <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="coai-ghost-dark">
               <Calendar size={16} aria-hidden="true" /> Book 30 min with Jason

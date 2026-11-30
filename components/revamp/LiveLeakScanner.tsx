@@ -190,8 +190,8 @@ export function LiveLeakScanner() {
           <div className="coai-findings-header">
             <span>
               {displayIssueCount === 0 && speedUnavailable
-                ? "HTML & SCHEMA VERIFIED · SPEED API MOMENTARILY BUSY"
-                : `FINDINGS (${displayIssueCount} ${displayIssueCount === 1 ? "GAP" : "GAPS"} DETECTED)`}
+                ? "HTML and schema passed (Speed API momentarily busy)"
+                : `Findings (${displayIssueCount} ${displayIssueCount === 1 ? "gap" : "gaps"} detected)`}
             </span>
             <Link href="/intake" className="coai-findings-link">
               Book full $200 audit <ArrowRight size={14} aria-hidden="true" />

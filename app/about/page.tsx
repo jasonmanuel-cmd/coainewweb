@@ -5,7 +5,7 @@ import { MarketingLayout } from "@/components/marketing/MarketingLayout";
 export const metadata: Metadata = {
   title: "About COAI",
   description:
-    "Meet Jason Manuel and Chaotically Organized AI — 15+ years in field operations, trades, and AI-assisted business infrastructure in Bakersfield and nationwide.",
+    "Meet Jason Manuel and Chaotically Organized AI: 15+ years in field operations, trades, and AI-assisted business infrastructure in Bakersfield and nationwide.",
   alternates: { canonical: "/about" }
 };
 

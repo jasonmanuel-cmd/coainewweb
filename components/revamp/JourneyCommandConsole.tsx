@@ -1,6 +1,6 @@
 "use client";
 
-import { AlertTriangle, ArrowRight, CheckCircle2, PhoneMissed, Radar, ShieldCheck, Sparkles, Terminal } from "lucide-react";
+import { AlertTriangle, ArrowRight, CheckCircle2, PhoneMissed, Radar, ShieldCheck, Sparkles } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useState } from "react";
 import { CoaiIntroTrigger } from "@/components/revamp/CoaiIntro";
@@ -19,46 +19,56 @@ const STAGES: JourneyStage[] = [
   {
     number: "01",
     title: "Discover",
-    short: "Show up cleanly across Google & AI answers",
-    leakScenario: "Inconsistent listings, missing LocalBusiness JSON-LD, and slow mobile pages send local searchers straight to competitors.",
-    wiredScenario: "Structured entity schema, clean canonical tags, and fast mobile pages help local search engines verify who you serve.",
-    signalTag: "GBP + SCHEMA_ENTITY",
+    short: "Show up cleanly across Google and AI answers",
+    leakScenario:
+      "Inconsistent listings, missing LocalBusiness JSON-LD, and slow mobile pages send local searchers straight to competitors.",
+    wiredScenario:
+      "Structured entity schema, clean canonical tags, and fast mobile pages help local search engines verify who you serve.",
+    signalTag: "Search & AI Visibility",
     artifact: "Verified search foundation"
   },
   {
     number: "02",
     title: "Convert",
-    short: "Give mobile callers one unmistakable next step",
-    leakScenario: "Cluttered rented templates bury your phone number and force urgent buyers through dead contact boxes.",
-    wiredScenario: "Tap-to-call bar, focused quote intake, and visual project proof load fast while the buyer still needs help today.",
-    signalTag: "MOBILE_CTA_PATH",
+    short: "Give mobile callers one clear next step",
+    leakScenario:
+      "Cluttered templates bury your phone number and force urgent buyers through broken or vague contact forms.",
+    wiredScenario:
+      "Tap-to-call access, focused quote intake, and visual project proof load fast while the buyer still needs help today.",
+    signalTag: "Mobile Quote Path",
     artifact: "Tested intake route"
   },
   {
     number: "03",
     title: "Capture",
-    short: "Route every call & inquiry to one organized log",
-    leakScenario: "Leads scatter across sticky notes, missed voicemails, DMs, and buried email threads before anyone follows up.",
-    wiredScenario: "Every web form, callback request, and call inquiry routes into one timestamped inbox with retry safety.",
-    signalTag: "CENTRAL_INTAKE_LOG",
-    artifact: "Zero lost submissions"
+    short: "Route every call and inquiry to one organized log",
+    leakScenario:
+      "Leads scatter across voicemails, texts, and email threads before anyone on your crew has time to follow up.",
+    wiredScenario:
+      "Every web form, callback request, and call inquiry routes into one timestamped inbox with retry safety.",
+    signalTag: "Central Lead Inbox",
+    artifact: "Reliable delivery tracking"
   },
   {
     number: "04",
     title: "Recover",
     short: "Catch missed rings while your hands are full",
-    leakScenario: "You're on a ladder at 4:15 PM. Call drops to generic carrier voicemail. Homeowner dials the next shop within 90 seconds.",
-    wiredScenario: "Eligible missed rings trigger an approved text-back workflow to collect job type & ZIP so you call back ready.",
-    signalTag: "MISSED_CALL_SMS",
+    leakScenario:
+      "You are on a job at 4:15 PM, the call drops to voicemail, and the homeowner calls the next shop within two minutes.",
+    wiredScenario:
+      "Eligible missed rings trigger an approved text-back workflow to collect job type and ZIP so you call back prepared.",
+    signalTag: "Missed-Call Text",
     artifact: "Consent-based recovery"
   },
   {
     number: "05",
     title: "Optimize",
     short: "See what actually rings your phone",
-    leakScenario: "Guesswork retainers send vague click vanity reports while you still don't know which systems actually delivered inquiries.",
-    wiredScenario: "Verified telemetry, monthly health checks, and full code & account ownership stay in your hands.",
-    signalTag: "VERIFIED_HANDOFF",
+    leakScenario:
+      "Monthly retainers send generic click counts while you still do not know which systems produced real booked work.",
+    wiredScenario:
+      "Verified call and inquiry reporting, regular maintenance, and full code and account ownership stay in your name.",
+    signalTag: "Verified Ownership",
     artifact: "Client-owned stack"
   }
 ];
@@ -70,12 +80,10 @@ export function JourneyCommandConsole() {
   const active = STAGES[activeIndex];
 
   return (
-    <aside className="coai-console" aria-label="Interactive customer journey console">
+    <aside className="coai-console" aria-label="Interactive customer journey blueprint">
       <div className="coai-console-bar">
         <div className="coai-console-id">
-          <span className="coai-console-dot" aria-hidden="true" />
-          <Terminal size={13} aria-hidden="true" />
-          <span>JOURNEY_ARCHITECTURE // LIVE BLUEPRINT</span>
+          <span>Connected Customer Journey</span>
         </div>
         <CoaiIntroTrigger className="coai-console-film" />
       </div>
@@ -159,7 +167,7 @@ export function JourneyCommandConsole() {
       </div>
 
       <p className="coai-console-foot">
-        Click any stage above to inspect how your phone, website, and follow-up connect · Scoped per client.
+        Select any stage above to see how your phone, website, and follow-up work together.
       </p>
     </aside>
   );

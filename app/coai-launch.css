@@ -83,14 +83,6 @@
   background: rgba(234, 88, 12, 0.12);
 }
 
-.coai-eyebrow-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #34d399;
-  box-shadow: 0 0 10px rgba(52, 211, 153, 0.85);
-}
-
 .cl-kicker {
   color: var(--cl-teal);
 }
@@ -304,13 +296,6 @@
   position: relative;
 }
 
-.coai-hero-accent {
-  background: linear-gradient(95deg, #fb923c 0%, #22d3ee 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
 .cl-lede {
   font-size: clamp(1.04rem, 1.5vw, 1.2rem);
   max-width: 600px;
@@ -324,25 +309,6 @@
   flex-wrap: wrap;
   align-items: center;
   margin: 22px 0;
-}
-
-.coai-hero-proof-strip {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px 26px;
-  margin: 22px 0 18px;
-  padding: 14px 18px;
-  border-radius: 10px;
-  border: 1px solid rgba(148, 197, 232, 0.18);
-  background: rgba(6, 16, 27, 0.64);
-  font-size: 13.5px;
-  color: #cbd5e1;
-}
-
-.coai-hero-proof-strip strong {
-  color: #34d399;
-  font-family: var(--font-mono);
-  margin-right: 4px;
 }
 
 .cl-location {
@@ -390,17 +356,11 @@
   align-items: center;
   gap: 7px;
   font-family: var(--font-mono);
-  font-size: 10.5px;
-  letter-spacing: 0.1em;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: #22d3ee;
   font-weight: 600;
-}
-
-.coai-console-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #34d399;
 }
 
 .coai-console-film,
@@ -2126,7 +2086,7 @@ dialog.cl-intro video { width: 100%; height: 100%; object-fit: contain; position
   .cl-hero h1{animation:cl-rise .75s .12s cubic-bezier(.2,.7,.2,1) both}
   .cl-hero .cl-lede{animation:cl-rise .75s .24s cubic-bezier(.2,.7,.2,1) both}
   .cl-hero .cl-actions{animation:cl-rise .75s .36s cubic-bezier(.2,.7,.2,1) both}
-  .cl-hero .coai-hero-proof-strip,.cl-hero .cl-location,.cl-hero .cl-hero-contact{animation:cl-fade .85s .48s both}
+  .cl-hero .cl-location,.cl-hero .cl-hero-contact{animation:cl-fade .85s .48s both}
   .cl-hero .coai-console{animation:cl-rise .85s .28s cubic-bezier(.2,.7,.2,1) both}
   .cl-card,.cl-process,.cl-trust,.cr-card,.cl-callback{transition:transform .26s cubic-bezier(.2,.7,.2,1),box-shadow .26s ease,border-color .26s ease}
   .cl-card:hover,.cl-process:hover,.cr-card:hover{transform:translateY(-5px);box-shadow:0 18px 38px rgba(6,16,27,.16);border-color:#0e7490}

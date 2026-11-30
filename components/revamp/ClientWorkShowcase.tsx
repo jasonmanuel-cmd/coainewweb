@@ -40,7 +40,7 @@ export function ClientWorkShowcase() {
             <p className="cl-kicker">VERIFIED DEPLOYMENTS</p>
             <h2 id="verified-work-title">Real businesses. Live code they own.</h2>
             <p className="cl-intro">
-              Every build below is live on client-controlled infrastructure—custom coded for speed, clear call-to-quote flows, and direct ownership. Click any preview to enlarge.
+              Every build below runs on client-controlled accounts and custom code built for fast mobile calls, clear estimates, and direct ownership. Click any preview to enlarge.
             </p>
           </div>
           <div className="coai-work-filters" role="group" aria-label="Filter client builds by industry">
@@ -80,7 +80,7 @@ export function ClientWorkShowcase() {
                 ) : (
                   <div className="coai-work-spec-banner">
                     <Globe2 size={20} aria-hidden="true" />
-                    <span>LIVE PRODUCTION SYSTEM · {cleanHost}</span>
+                    <span>Live System · {cleanHost}</span>
                   </div>
                 )}
 

@@ -162,7 +162,7 @@ export function RevenueCalculator() {
 
       <p className="signal-calc__note">
         Uses your inputs. Base assumes 40% of missed calls receive a late or absent response and 25% of those
-        would have booked. This is revenue at risk—not a guaranteed loss or earnings projection.
+        would have booked. This estimates revenue at risk, not a guaranteed loss or earnings projection.
       </p>
     </div>
   );
