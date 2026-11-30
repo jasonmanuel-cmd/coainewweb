@@ -6,7 +6,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { MarketingLayout } from "@/components/marketing/MarketingLayout";
 import { pageMetadata } from "@/lib/metadata";
 import { breadcrumbJsonLd } from "@/lib/schema";
-import { BOOKING_URL, CONTACT, OFFERS, SITE_URL } from "@/lib/site";
+import { BOOKING_URL, CONTACT, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
   title: "Run My Diagnostic",
@@ -52,9 +52,7 @@ export default async function IntakePage({
             contact details. Jason reads every request before any work begins.
           </p>
           <p className="cl-intake-hero-meta">
-            <span>
-              <strong>{OFFERS.scorecard.price}</strong> · {OFFERS.scorecard.alt}
-            </span>
+            <span>Bakersfield &amp; Kern County · Remote services nationwide</span>
             <span>
               Call <a href={`tel:${CONTACT.phoneE164}`}>{CONTACT.phoneDisplay}</a>
             </span>
