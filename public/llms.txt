@@ -1,24 +1,87 @@
-# COAI — Intelligent Business Infrastructure
+# Chaotically Organized AI (COAI)
 
-Chaotically Organized AI, LLC helps contractors and service businesses identify and repair digital and operational gaps in their customer journey.
+> Chaotically Organized AI, LLC is a service-area business based in Bakersfield, California. It finds and repairs the gaps where contractors and service businesses lose inquiries: broken or slow websites, missing or wrong structured data, unanswered calls, and follow-up that never happens.
+
+Last updated: 2026-11-30
+
+## What COAI does
+
+COAI works in three stages: find the leak, fix the leak, run the system.
+
+- Find the leak: trace a real buyer path across Google Search, AI answers, the website, phone routing and quote follow-up, then document where inquiries are lost.
+- Fix the leak: repair the agreed priority problems, including mobile speed, structured data, lead capture and missed-call recovery.
+- Run the system: monitor the agreed workflows, report verified inquiry activity, and maintain the stack.
+
+Work is written to a scope before it starts. Each engagement is delivered in about 2 to 3 weeks once scope and access are confirmed, and the client keeps ownership of the code repositories and accounts.
+
+## Who COAI serves
+
+Contractors and service businesses: home builders, general contractors, hauling, glass and glazing, food service, events, and similar trades. Clients are commonly owner-operated businesses whose phone and website carry most of their incoming work.
 
 ## Contact
+
+- Business name: Chaotically Organized AI, LLC
 - Phone: (661) 683-0228
 - Email: chaoticallyorganizedai@gmail.com
 - Booking: https://calendar.app.google/EPr6vGFuVZ7e7pEa7
-- Service area: Bakersfield and Kern County, California; remote services nationwide
 - Website: https://www.chaoticallyorganizedai.com/
+- Inquiry form: https://www.chaoticallyorganizedai.com/intake
 
-## Three solutions
-- Digital Diagnostic & Repair: $200 diagnostic; $300 for agreed repairs, $500 total. Includes customer-journey testing, visibility review, prioritized findings and a scoped retest.
-- COAI Revenue Engine: $1,997 implementation + $297/month management. Scoped website modernization, lead capture, CRM integration, missed-call recovery, approved follow-up, monitoring and reporting.
-- Intelligent Business Infrastructure: from $4,997 implementation + $597–$997/month management. Includes Revenue Engine capabilities and scoped AI reception, routing, integrations and reporting.
+## Service area
 
-Scope, usage limits, third-party costs, ownership and timing are confirmed in writing. Communications features are conditional on consent, applicable registration and technical readiness. No guaranteed revenue, rankings or AI recommendations.
+Primary: Bakersfield, Delano, Shafter, Tehachapi and the rest of Kern County, California.
+
+Diagnostics, builds, integrations and maintenance are delivered remotely, so clients elsewhere in California and the United States are served nationwide. There is no walk-in office; the business is a service-area business.
+
+## Three solutions and prices
+
+- Digital Diagnostic & Repair: $200 diagnostic. If the client approves the agreed repair scope, the remaining $300 is due on completion, $500 total. Includes a website-to-quote and mobile journey test, a local visibility and listing consistency review, competitor comparison with prioritized findings, and a documented retest.
+- COAI Revenue Engine: $1,997 implementation plus $297/month management. Includes scoped website modernization and search foundations, centralized lead capture and CRM integration, missed-call recovery and approved follow-up workflows, monitoring, reporting and defined monthly maintenance.
+- Intelligent Business Infrastructure: from $4,997 implementation plus $597 to $997/month management. Includes the Revenue Engine capabilities, AI receptionist and appointment routing where appropriate, scoped business workflows and integrations, and operational reporting.
+
+Submitting an inquiry does not trigger a charge. Scope, usage limits, third-party costs, ownership and timing are confirmed in writing before work begins.
+
+## Third-party costs
+
+These are paid by the client directly to the provider, in the client's own account, and are never billed through COAI:
+
+- Hosting: $20 to $30 per month, paid to Vercel.
+- Phone and SMS: $15 to $50 per month per number, paid to Twilio.
+
+## What is not promised
+
+- No guaranteed sales, revenue or return on investment. Results depend on demand, customer behavior, the offer and the client's follow-up.
+- No guaranteed Google rankings or map positions.
+- No guaranteed inclusion or recommendation in AI answers, AI Overviews or any assistant's response.
+- Communications features depend on customer consent, carrier approval and third-party availability, which can affect timing.
+
+## Questions and answers
+
+Q: Can I start with just the diagnostic?
+A: Yes. The diagnostic is $200. If you choose the agreed repair scope, the remaining $300 is due on completion. Additional work is quoted separately.
+
+Q: Do I have to replace my website?
+A: No. We assess your existing site and tools first. We reuse working infrastructure wherever practical.
+
+Q: What is included in monthly management?
+A: The written scope defines monitoring, reporting, support hours and usage limits. Third-party charges and additional work are disclosed before you commit.
+
+Q: Will this guarantee more sales?
+A: No. We test and document the systems we implement. Results depend on demand, customer behavior, your offer and your team's follow-up.
+
+Q: Who owns the systems and data?
+A: Your business data and account access remain yours. The agreement specifies ownership of deliverables, third-party licenses, reusable COAI technology and the handoff process.
+
+Q: How do calls and texts work?
+A: We agree on the communication workflow, consent and opt-out requirements before activation. Carrier approval and third-party availability may affect timing.
 
 ## Pages
+
 - [Home and solutions](https://www.chaoticallyorganizedai.com/#solutions)
+- [Live website diagnostic](https://www.chaoticallyorganizedai.com/#scanner)
 - [Request an inquiry](https://www.chaoticallyorganizedai.com/intake)
 - [About](https://www.chaoticallyorganizedai.com/about)
 - [Privacy](https://www.chaoticallyorganizedai.com/privacy)
 - [Terms](https://www.chaoticallyorganizedai.com/terms)
+- [AI disclosure](https://www.chaoticallyorganizedai.com/ai-disclosure)
+- [SMS terms](https://www.chaoticallyorganizedai.com/sms-terms)

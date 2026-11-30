@@ -17,7 +17,7 @@ import {
   type CitySlug
 } from "./site";
 import type { Article, BreadcrumbList, FAQPage, Graph, OfferCatalog, Service, WebSite } from "schema-dts";
-import { LAUNCH_OFFERS } from "./coai-launch";
+import { LAUNCH_FAQS, LAUNCH_OFFERS } from "./coai-launch";
 import { PACKAGES } from "./pricing";
 
 /**
@@ -192,7 +192,13 @@ export function launchOfferCatalogJsonLd(): WithContext<OfferCatalog> {
         ...(isFrom
           ? { priceSpecification: { "@type": "PriceSpecification" as const, minPrice: amount, priceCurrency: "USD" } }
           : { price: String(amount) }),
-        itemOffered: { "@type": "Service" as const, name: offer.name, provider: { "@id": ORG_ID } }
+        itemOffered: {
+          "@type": "Service" as const,
+          name: offer.name,
+          serviceType: offer.name,
+          provider: { "@id": ORG_ID },
+          areaServed: [...AREA_SERVED]
+        }
       };
     })
   };
@@ -258,10 +264,16 @@ export function articleJsonLd({
   };
 }
 
-export function faqPageJsonLd(qa: { question: string; answer: string }[]): WithContext<FAQPage> {
+export function faqPageJsonLd(
+  qa: { question: string; answer: string }[],
+  page?: { path: string; name?: string }
+): WithContext<FAQPage> {
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
+    ...(page
+      ? { "@id": `${SITE_URL}${page.path}#faq`, url: `${SITE_URL}${page.path}#faq`, name: page.name ?? "Frequently asked questions" }
+      : {}),
     mainEntity: qa.map((item) => ({
       "@type": "Question",
       name: item.question,
@@ -271,4 +283,16 @@ export function faqPageJsonLd(qa: { question: string; answer: string }[]): WithC
       }
     }))
   };
+}
+
+/**
+ * FAQPage for the home page. Built from LAUNCH_FAQS so the markup Google and answer
+ * engines read is the same text a visitor sees in the #faq section. /faq is a redirect
+ * to /#faq, so this is the only FAQPage on a live URL.
+ */
+export function launchFaqJsonLd(): WithContext<FAQPage> {
+  return faqPageJsonLd(
+    LAUNCH_FAQS.map(([question, answer]) => ({ question, answer })),
+    { path: "/", name: "COAI service and pricing questions" }
+  );
 }
