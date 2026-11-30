@@ -1,7 +1,6 @@
 /**
- * Decorative SVG signal field for the homepage hero.
- * Inspired by the lightweight animated-path backgrounds on 21st.dev; this is
- * intentionally plain SVG/CSS (no canvas, client runtime, or animation package).
+ * Decorative SVG signal field for the homepage hero, blending COAI's
+ * burnt-orange chaos arc with precision cyan/emerald circuit paths.
  */
 export function HeroSignalField() {
   return (
@@ -14,10 +13,11 @@ export function HeroSignalField() {
       focusable="false"
     >
       <defs>
-        <linearGradient id="coai-signal-flow" x1="1600" y1="180" x2="480" y2="720" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor="#54e0b0" stopOpacity="0" />
-          <stop offset="0.48" stopColor="#7dff9d" stopOpacity="0.78" />
-          <stop offset="1" stopColor="#54e0b0" stopOpacity="0.04" />
+        <linearGradient id="coai-signal-flow" x1="1600" y1="140" x2="420" y2="760" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor="#f97316" stopOpacity="0" />
+          <stop offset="0.38" stopColor="#f97316" stopOpacity="0.82" />
+          <stop offset="0.72" stopColor="#22d3ee" stopOpacity="0.85" />
+          <stop offset="1" stopColor="#34d399" stopOpacity="0.06" />
         </linearGradient>
       </defs>
       <g className="cinematic-path-tracks">

@@ -1,6 +1,53 @@
 import Link from "next/link";
 import { CoaiBanner } from "@/components/revamp/CoaiIntro";
 import { BOOKING_URL, CONTACT, LEGAL_NAME, SOCIAL_LINKS } from "@/lib/site";
-export function RevampFooter(){
- return <footer className="cl-footer"><div className="cl-shell"><div className="cl-footer-grid"><div><CoaiBanner /><p>Intelligent Business Infrastructure</p><p>Find the leak. Fix the leak. Run the system.</p><p>Bakersfield &amp; Kern County · Remote services nationwide</p></div><div><h3>Solutions</h3><p><Link href="/#diagnostic">Digital Diagnostic &amp; Repair</Link></p><p><Link href="/#revenue-engine">Revenue Engine</Link></p><p><Link href="/#infrastructure">Business Infrastructure</Link></p></div><div><h3>Contact</h3><p><a href={"tel:"+CONTACT.phoneE164}>{CONTACT.phoneDisplay}</a></p><p><a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">Book a call</a></p><p><a href={"mailto:"+CONTACT.email}>{CONTACT.email}</a></p>{SOCIAL_LINKS.map(l=><p key={l.id}><a href={l.href} rel="noopener noreferrer" target="_blank">{l.id}</a></p>)}</div></div><div className="cl-footer-bottom"><p>© {new Date().getFullYear()} {LEGAL_NAME}.</p><p><Link href="/privacy">Privacy</Link> · <Link href="/terms">Terms</Link> · <Link href="/cookies">Cookies</Link> · <Link href="/sms-terms">SMS terms</Link> · <Link href="/ai-disclosure">AI disclosure</Link></p></div></div></footer>;
+
+export function RevampFooter() {
+  return (
+    <footer className="cl-footer">
+      <div className="cl-shell">
+        <div className="cl-footer-grid">
+          <div className="cl-footer-brand">
+            <CoaiBanner />
+            <p className="cl-footer-tagline">Intelligent Business Infrastructure · Where Chaos Meets Clarity</p>
+            <p>Find the leak. Fix the leak. Run the system. Custom-engineered websites, call recovery, and workflows you own outright.</p>
+            <p className="cl-footer-loc">Bakersfield &amp; Kern County · Remote services nationwide</p>
+          </div>
+
+          <div>
+            <h3>Solutions</h3>
+            <p><Link href="/#diagnostic">01 · Digital Diagnostic &amp; Repair ($500)</Link></p>
+            <p><Link href="/#revenue-engine">02 · COAI Revenue Engine ($1,997)</Link></p>
+            <p><Link href="/#infrastructure">03 · Business Infrastructure ($4,997+)</Link></p>
+            <p><Link href="/#work">Verified Client Builds</Link></p>
+            <p><Link href="/#scanner">Live Site Check</Link></p>
+            <p><Link href="/about">Meet Founder Jason Manuel</Link></p>
+          </div>
+
+          <div>
+            <h3>Direct Contact</h3>
+            <p><a href={`tel:${CONTACT.phoneE164}`}>{CONTACT.phoneDisplay}</a></p>
+            <p><a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">Book 30-min call</a></p>
+            <p><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></p>
+            <div className="cl-footer-socials">
+              {SOCIAL_LINKS.map((l) => (
+                <a key={l.id} href={l.href} rel="noopener noreferrer" target="_blank">
+                  {l.id}
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div className="cl-footer-bottom">
+          <p>© {new Date().getFullYear()} {LEGAL_NAME}. All client systems built for clear ownership.</p>
+          <p>
+            <Link href="/about">About</Link> · <Link href="/intake">Diagnostic</Link> · <Link href="/privacy">Privacy</Link> ·{" "}
+            <Link href="/terms">Terms</Link> · <Link href="/cookies">Cookies</Link> ·{" "}
+            <Link href="/sms-terms">SMS terms</Link> · <Link href="/ai-disclosure">AI disclosure</Link>
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
 }

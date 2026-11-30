@@ -145,4 +145,31 @@ describe("isSameSiteRequest", () => {
     expect(isSameSiteRequest(makeRequest({ origin: preview }, `${preview}/api/intake`))).toBe(true);
     expect(isSameSiteRequest(makeRequest({ origin: "https://different-preview.vercel.app" }, `${preview}/api/intake`))).toBe(false);
   });
+
+  it("accepts reverse-proxied same-origin requests when server binds to 0.0.0.0", () => {
+    expect(
+      isSameSiteRequest(
+        makeRequest(
+          {
+            origin: "https://3000-sandbox.e2b.app",
+            "x-forwarded-host": "3000-sandbox.e2b.app",
+            "x-forwarded-proto": "https"
+          },
+          "http://0.0.0.0:3000/api/audit"
+        )
+      )
+    ).toBe(true);
+    expect(
+      isSameSiteRequest(
+        makeRequest(
+          {
+            origin: "https://evil.com",
+            "x-forwarded-host": "3000-sandbox.e2b.app",
+            "x-forwarded-proto": "https"
+          },
+          "http://0.0.0.0:3000/api/audit"
+        )
+      )
+    ).toBe(false);
+  });
 });

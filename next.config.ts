@@ -6,7 +6,8 @@ const nextConfig: NextConfig = {
   // Arena's proxied live preview host needs access to Next's dev-only HMR/font endpoints.
   allowedDevOrigins: [
     "3000-ihasn9avthxmrjf3y974r.e2b.app",
-    "3000-iujhwggudnzs6zopwi5s5.e2b.app"
+    "3000-iujhwggudnzs6zopwi5s5.e2b.app",
+    ...(process.env.E2B_SANDBOX_ID ? [`3000-${process.env.E2B_SANDBOX_ID}.e2b.app`] : [])
   ],
   // Pin tracing to this app when a parent directory has another lockfile (avoids wrong root on CI/Vercel).
   outputFileTracingRoot: process.cwd(),
