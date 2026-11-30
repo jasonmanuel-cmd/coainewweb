@@ -13,12 +13,10 @@ import { SentryLazyInit } from "@/components/SentryLazyInit";
 import { organizationJsonLd, webSiteJsonLd } from "@/lib/schema";
 import { CLARITY_PROJECT_ID, GOOGLE_TAG_ID, SITE_DESCRIPTION, SITE_URL } from "@/lib/site";
 import "@fontsource-variable/inter/wght.css";
-import "@fontsource/barlow-condensed/500.css";
 import "@fontsource/barlow-condensed/600.css";
 import "@fontsource/barlow-condensed/700.css";
 import "@fontsource/barlow-condensed/800.css";
 import "@fontsource/ibm-plex-mono/400.css";
-import "@fontsource/ibm-plex-mono/500.css";
 import "@fontsource/ibm-plex-mono/600.css";
 import "./tokens.css";
 import "./globals.css";
@@ -62,7 +60,13 @@ const GOOGLE_TAG_INIT = `window.dataLayer=window.dataLayer||[];function gtag(){d
 
 // Microsoft Clarity. Skipped on the private /hq workspace and for visitors who send
 // Do Not Track or Global Privacy Control, matching how the site's own counter behaves.
-const CLARITY_INIT = `(function(){var n=navigator;if(/^\\/hq(\\/|$)/.test(location.pathname)||n.doNotTrack==="1"||n.globalPrivacyControl)return;(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","${CLARITY_PROJECT_ID}");})();`;
+//
+// Clarity used to start downloading its recorder the moment this script ran, which put a
+// third-party session-recording bundle in the same second as the hero paint. It now waits
+// for the load event plus an idle slot, or for the first real interaction, whichever comes
+// first, so it still captures the session, just not the part of it that decides LCP/TBT.
+// The trade-off is that the first second of a visit is not recorded.
+const CLARITY_INIT = `(function(){var n=navigator;if(/^\\/hq(\\/|$)/.test(location.pathname)||n.doNotTrack==="1"||n.globalPrivacyControl)return;var started=false;function start(){if(started)return;started=true;(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","${CLARITY_PROJECT_ID}");}var idle=window.requestIdleCallback||function(f){return setTimeout(f,1500)};if(document.readyState==="complete"){idle(start)}else{window.addEventListener("load",function(){idle(start)})}["pointerdown","keydown","scroll"].forEach(function(e){window.addEventListener(e,start,{once:true,passive:true})});})();`;
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
