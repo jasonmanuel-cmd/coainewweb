@@ -184,7 +184,7 @@ export function IntakeWizard({ packageInterest }: IntakeWizardProps) {
         {/* Urgency banner */}
         <div className="m-urgency-banner">
           <span className="m-urgency-text">
-            {interest ? interest.name : `${OFFERS.scorecard.name} — ${OFFERS.scorecard.turnaround}`}
+            {interest ? interest.name : `${OFFERS.scorecard.name} · ${OFFERS.scorecard.turnaround}`}
           </span>
           <span className="m-urgency-sub">
             {interest ? interest.priceLine : `${OFFERS.scorecard.price}. ${OFFERS.scorecard.alt}.`}
@@ -221,14 +221,14 @@ export function IntakeWizard({ packageInterest }: IntakeWizardProps) {
             ))}
           </div>
           <span className="m-step-counter-detail">
-            {step === 1 ? "Step 1 of 3 — 60 seconds" : step === 2 ? "Step 2 of 3 — 30 seconds" : "Step 3 of 3 — Quick form"}
+            {step === 1 ? "Step 1 of 3 · about 60 seconds" : step === 2 ? "Step 2 of 3 · about 30 seconds" : "Step 3 of 3 · contact details"}
           </span>
         </div>
 
         {step === 1 ? (
           <div className="m-step-panel">
             <div className="m-step-label">Quick Snapshot</div>
-            <h1 className="m-step-title">Tell us about your business</h1>
+            <h2 className="m-step-title">Tell us about your business</h2>
             <p className="m-step-sub">
               {buildInquiry ? "Share your setup, then leave your contact details. Jason will review the fit and scope before you commit. The revenue estimate is optional." : <>Finish this in about <strong>60 seconds</strong>. Use your own inputs to estimate revenue at risk, or skip ahead to request a diagnostic.</>}
             </p>
@@ -306,7 +306,7 @@ export function IntakeWizard({ packageInterest }: IntakeWizardProps) {
             <div className="m-step-label">Revenue Analysis</div>
             <h2 className="m-step-title">What are missed calls costing you?</h2>
             <p className="m-step-sub">
-              Optional estimates help frame the conversation. This calculation illustrates revenue at risk; it does not measure actual lost sales.
+              Optional. The numbers you enter here estimate revenue at risk. They do not measure lost sales.
             </p>
 
             <div className="m-slider-group">
@@ -334,9 +334,9 @@ export function IntakeWizard({ packageInterest }: IntakeWizardProps) {
             </div>
 
             <div className="m-result-revenue">
-              <div className="m-r-label">Illustrative Monthly Revenue at Risk</div>
+              <div className="m-r-label">Revenue at risk per month</div>
               <div className="m-r-num">${leak.toLocaleString()}</div>
-              <div className="m-r-sub">Based on your own inputs (not hardcoded defaults)</div>
+              <div className="m-r-sub">Based on the numbers you entered above</div>
             </div>
 
             <div className="m-step-nav">
@@ -348,12 +348,13 @@ export function IntakeWizard({ packageInterest }: IntakeWizardProps) {
                 className="m-btn-next m-btn-next--block"
                 onClick={() => goStep(3)}
               >
-                See Your Full Plan →
+                Continue to the request →
               </button>
             </div>
 
             <div className="m-leak-disclaimer">
-              These are <strong className="m-leak-strong">your inputs, not industry facts</strong>. The figure is revenue at risk under your own assumptions — not a loss we have measured or a result we promise.
+              This figure comes from <strong className="m-leak-strong">your own inputs</strong>. It estimates revenue at
+              risk under your assumptions. It does not measure a loss or promise a result.
             </div>
           </div>
         ) : null}
@@ -363,12 +364,14 @@ export function IntakeWizard({ packageInterest }: IntakeWizardProps) {
             <div className="m-step-label">{buildInquiry ? "Discuss Your Build" : "Request Your Diagnostic"}</div>
             <h2 className="m-step-title">{buildInquiry ? "Tell us where to follow up about your build." : "Where should we send your baseline report?"}</h2>
             <p className="m-step-sub">
-              Submit and you&rsquo;ll get confirmation after delivery is accepted. <strong>Jason reviews inquiries before any work begins.</strong> Qualification, scope, and timing are confirmed before work begins.
+              You get a confirmation once the request goes through.{" "}
+              <strong>Jason reads every inquiry before any work begins</strong>, and scope, price, and timing are
+              confirmed in writing.
             </p>
 
             {/* Urgency banner */}
             <div className="m-intake-urgency">
-              <strong>Scope check:</strong> qualification, timing, and any paid audit fee are confirmed before work begins.
+              <strong>Scope check:</strong> qualification, timing, and the audit fee are confirmed before work begins.
               {interest ? <p>{interest.name}: {interest.priceLine}. This is an inquiry, not a purchase or booking.</p> : null}
             </div>
 
@@ -457,9 +460,9 @@ export function IntakeWizard({ packageInterest }: IntakeWizardProps) {
             </form>
 
             <div className="m-trust-bar m-trust-bar--footer">
-              <span>👍 No contracts to sign</span>
-              <span>📞 Jason calls you personally</span>
-              <span>📊 Real data, real recommendations</span>
+              <span>Written scope before work</span>
+              <span>Jason reviews every inquiry</span>
+              <span>Pricing confirmed in writing</span>
             </div>
           </div>
         ) : null}

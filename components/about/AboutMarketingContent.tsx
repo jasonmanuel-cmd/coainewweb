@@ -9,15 +9,15 @@ export function AboutMarketingContent() {
       <div className="m-page-hero">
         <div className="m-page-hero-grid" aria-hidden="true" />
         <div className="m-page-hero-inner">
-          <div className="m-section-label">The Operator Behind the System</div>
+          <div className="m-section-label">About COAI</div>
           <h1>
-            Built by someone who&apos;s
+            Built from 15 years
             <br />
-            <span className="m-text-steel">actually been in the field.</span>
+            <span className="m-text-steel">of live operations.</span>
           </h1>
           <p className="m-hero-sub">
-            Not a developer who discovered marketing. Not a marketer who learned to code. An operations veteran who built
-            systems because he had to — then turned that into a company.
+            Jason Manuel worked event production, construction, retail, and trades before he wrote code for local
+            businesses. He still scopes, builds, and hands off every project himself.
           </p>
         </div>
       </div>
@@ -53,8 +53,8 @@ export function AboutMarketingContent() {
                   <span className="m-f-stat-val">{CONTACT.phoneDisplay}</span>
                 </div>
                 <div className="m-f-stat">
-                  <span className="m-f-stat-label">Operating Framework</span>
-                  <span className="m-f-stat-val">Team Good Protocol</span>
+                  <span className="m-f-stat-label">Account Ownership</span>
+                  <span className="m-f-stat-val">Client-owned</span>
                 </div>
               </div>
             </div>
@@ -63,30 +63,27 @@ export function AboutMarketingContent() {
                 <div className="m-story-year">The Foundation</div>
                 <h3>15 Years in the Field</h3>
                 <p>
-                  Before building websites, Jason spent <strong>15+ years in real operations</strong> — event production
-                  at Insomniac Events, construction, retail, and cannabis. The kind of work where systems fail in real time
-                  and cost real money. That background is not decoration. It&apos;s the reason COAI diagnoses problems
-                  differently than a traditional agency would.
+                  Before building websites, Jason spent <strong>15+ years in operations</strong>: event production at
+                  Insomniac Events, construction, retail, and trades. Work where a missed call or a broken schedule costs
+                  money the same day. COAI diagnoses the same way. Start with the job site, then look at the website.
                 </p>
               </div>
               <div className="m-story-block">
                 <div className="m-story-year">The Shift</div>
                 <h3>From Operator to Builder</h3>
                 <p>
-                  The transition to AI and automation consulting didn&apos;t come from a course or a YouTube rabbit hole.
-                  It came from <strong>watching Bakersfield businesses bleed revenue</strong> from broken digital
-                  infrastructure — slow sites, missing schema, phone calls going unanswered at 9pm. Jason built the first
-                  tools internally for his own operations, validated them, then formalized COAI to deploy them for others.
+                  The move into AI and automation came from <strong>watching Bakersfield businesses lose work</strong> to
+                  slow pages, missing schema, and calls that went unanswered after hours. Jason built the first tools for
+                  his own operations, tested them on real jobs, then started COAI to run them for other owners.
                 </p>
               </div>
               <div className="m-story-block">
                 <div className="m-story-year">The Company</div>
                 <h3>{LEGAL_NAME}</h3>
                 <p>
-                  COAI is a founder-led operation. Jason scopes the work, communicates with the client, makes the
-                  architecture decisions, and remains accountable through handoff. Specialist software and AI tools may
-                  support research, testing, and implementation, but they are tools—not fictional team members or a
-                  substitute for a named human.{" "}
+                  COAI is founder-led. Jason scopes the work, talks to the client, makes the architecture decisions, and
+                  stays accountable through handoff. AI tools help with research, testing, and implementation. They do not
+                  replace a named person on the account.{" "}
                   <strong>You work directly with Jason from the first diagnostic through launch.</strong>
                 </p>
               </div>
@@ -94,8 +91,8 @@ export function AboutMarketingContent() {
                 <div className="m-story-year">The Mission</div>
                 <h3>Catch. Convert. Keep.</h3>
                 <p>
-                  Most local businesses already get inquiries. What they lose is the space between a raised hand and a
-                  scheduled job — and the space between a finished job and the next one. COAI builds that path:
+                  Most local businesses already get inquiries. What they lose is the gap between a raised hand and a booked
+                  job, and the gap between a finished job and the next one. COAI builds that path:
                   <strong> capture, answer, qualify, book, remember, review, and return.</strong> The website is one piece.
                   The systems around it are the rest.
                 </p>
@@ -109,33 +106,32 @@ export function AboutMarketingContent() {
         <div className="m-container">
           <div className="m-section-label">Operating Values</div>
           <h2>
-            The <span className="m-text-steel">Team Good Protocol.</span>
+            How the <span className="m-text-steel">work is run.</span>
           </h2>
           <p className="m-hero-sub">
-            Ethics here are behavioral, not decorative. These aren&apos;t mission statement words — they&apos;re rules
-            that govern how every project gets built and every client gets treated.
+            Four rules that decide how a project is scoped, built, and handed over.
           </p>
           <div className="m-values-grid">
             {[
               {
                 code: "01 · Integrity",
-                title: "No Bullshit Architecture",
-                text: "Every recommendation is made because it serves the client's business, not because it generates a higher invoice. If something isn't the right move, we say so before the contract is signed."
+                title: "The real answer first",
+                text: "If a rebuild is not the right move, we say so before anything is signed. Recommendations follow what the business needs, not what raises the invoice."
               },
               {
                 code: "02 · Transparency",
-                title: "Clear Scope, Every Time",
-                text: "You know exactly what you're getting before work begins. Milestone-based contracts, staging links from day one, and plain-language deliverables. No mystery boxes."
+                title: "Scope before work",
+                text: "Deliverables, hours, usage limits, and payment milestones are in writing before work starts. Staging links from day one so you can watch the build."
               },
               {
                 code: "03 · Ownership",
-                title: "You Own It By Default",
-                text: "Every build transfers full ownership to the client. The code, the hosting credentials, the data — all of it belongs to you. COAI builds houses, not rental agreements."
+                title: "You own the build",
+                text: "Code, hosting credentials, and customer data transfer to your business. Accounts stay in your name, and nothing is held back at handoff."
               },
               {
                 code: "04 · Precision",
-                title: "One Shot, One Kill",
-                text: "Operations experience means we scope tightly and execute cleanly. We don't iterate endlessly because we didn't think it through. The plan is solid before the first line of code."
+                title: "Scoped once, built cleanly",
+                text: "Field work rewards planning before execution. The plan is agreed before the first line of code, so a build does not need endless rounds of revision."
               }
             ].map((v) => (
               <div key={v.code} className="m-value-card">
@@ -147,14 +143,11 @@ export function AboutMarketingContent() {
           </div>
 
           <div className="m-protocol-box">
-            <div className="m-protocol-label">Team Good Protocol — Active</div>
+            <div className="m-protocol-label">The operating idea</div>
             <p className="m-protocol-text">
-              <strong>&ldquo;{BRAND_TAGLINE}&rdquo;</strong> is not a slogan. It&apos;s an operating description. Every
-              business COAI works with has some level of operational chaos — missed calls, broken schema, slow sites,
-              scattered systems. COAI&apos;s job is to find the signal inside that chaos and build a structure around it
-              that generates measurable outcomes.{" "}
-              <strong>Technology that serves, not exploits. Infrastructure that liberates, not imprisons.</strong>{" "}
-              That&apos;s the protocol.
+              <strong>&ldquo;{BRAND_TAGLINE}&rdquo;</strong> Every business COAI takes on has some version of the same
+              problems: missed calls, broken schema, slow pages, systems that nobody fully owns. The job is to find the
+              specific failure, fix it in order, and keep it working. Clients keep the accounts, the code, and the data.
             </p>
           </div>
         </div>
@@ -165,11 +158,11 @@ export function AboutMarketingContent() {
         <h2>
           30 minutes with Jason.
           <br />
-          <span className="m-text-steel">Real data. Real roadmap.</span>
+          <span className="m-text-steel">A look at what is actually there.</span>
         </h2>
         <p>
-          No slides. No pitch. Just a live audit of your current digital presence and an honest assessment of what it
-          would take to fix it.
+          A direct review of your site, listings, and call handling. You leave with a list of what needs fixing and what
+          it would cost, whether or not you hire COAI.
         </p>
         <div className="m-cta-row">
           <Link href="/intake" className="m-btn-primary">

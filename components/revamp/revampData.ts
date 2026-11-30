@@ -26,7 +26,7 @@ export const REVAMP_PROJECTS: RevampProject[] = [
   {
     title: "Harbison Standard",
     category: "Real Estate & Development",
-    description: "A values-led site for real estate, development, and investing, with service overviews, founder content, video, and contact paths.",
+    description: "A site for real estate, development, and investing, with service overviews, founder content, video, and contact paths.",
     href: "https://www.harbisonstandard.com/",
     logo: "HARBISON",
     previewImage: "/projects/harbison-standard.webp",
@@ -59,7 +59,7 @@ export const REVAMP_PROJECTS: RevampProject[] = [
   {
     title: "Phil’s Cheesesteaks & More",
     category: "Food & Beverage",
-    description: "A conversion-first restaurant site with a mobile menu, online ordering paths, local business signals, and review proof.",
+    description: "A restaurant site with a mobile menu, online ordering paths, local business signals, and review proof.",
     href: "https://www.bakersfieldcheesesteak.com",
     logo: "PHIL’S",
     previewImage: "/projects/phils-cheesesteaks.webp",

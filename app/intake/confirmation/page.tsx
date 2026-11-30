@@ -34,7 +34,7 @@ export default async function IntakeConfirmationPage({ searchParams }: { searchP
   };
 
   return (
-    <MarketingLayout activeHref="/intake" variant="cl-light">
+    <MarketingLayout activeHref="/intake" variant="cl-intake">
       <JsonLd data={crumbs} />
       <JsonLd data={webPage} />
 
@@ -61,7 +61,7 @@ export default async function IntakeConfirmationPage({ searchParams }: { searchP
             <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="m-btn-ghost">
               Book a call
             </a>
-            <Link href="/pricing" className="m-btn-ghost">
+            <Link href="/#solutions" className="m-btn-ghost">
               Review pricing and scope
             </Link>
             <a href={`mailto:${CONTACT.email}`} className="m-btn-ghost">
