@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import { REVAMP_PROJECTS } from "@/components/revamp/revampData";
 import { PORTFOLIO_CASES } from "@/lib/portfolio-cases";
 import { PORTFOLIO_STATS, countWord } from "@/lib/portfolio-stats";
+import { LAUNCH_FAQS } from "@/lib/coai-launch";
 import { organizationJsonLd } from "@/lib/schema";
 import { CONTACT, DELIVERY_TIMELINE, OFFERS } from "@/lib/site";
 
@@ -25,6 +26,20 @@ describe("one source of truth for business facts", () => {
     expect(llms).toContain(CONTACT.email);
     for (const price of ["$200", "$1,997", "$297/month", "$4,997"]) expect(llms).toContain(price);
     expect(llms).not.toMatch(/@coaibakersfield\.com/i);
+  });
+
+  it("llms.txt answers the same questions the home page shows, word for word", () => {
+    for (const [question, answer] of LAUNCH_FAQS) {
+      expect(llms, question).toContain(`Q: ${question}`);
+      expect(llms, question).toContain(`A: ${answer}`);
+    }
+  });
+
+  it("llms.txt states the service area and what is explicitly not promised", () => {
+    expect(llms).toContain("Bakersfield, Delano, Shafter, Tehachapi");
+    expect(llms).toContain("No guaranteed Google rankings");
+    expect(llms).toContain("No guaranteed sales, revenue or return on investment");
+    expect(llms).not.toMatch(/\bwe guarantee|guarantee you\b/i);
   });
 
   it("schema carries the typed phone number", () => {

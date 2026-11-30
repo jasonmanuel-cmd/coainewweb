@@ -22,7 +22,7 @@ import { JourneyCommandConsole } from "@/components/revamp/JourneyCommandConsole
 import { LiveLeakScanner } from "@/components/revamp/LiveLeakScanner";
 import { RevenueCalculator } from "@/components/revamp/RevenueCalculator";
 import { LAUNCH_FAQS, LAUNCH_OFFERS } from "@/lib/coai-launch";
-import { launchOfferCatalogJsonLd } from "@/lib/schema";
+import { launchFaqJsonLd, launchOfferCatalogJsonLd } from "@/lib/schema";
 import { BOOKING_URL, CONTACT, THIRD_PARTY_COSTS } from "@/lib/site";
 
 const CORE_OFFER_ID = "revenue-engine";
@@ -39,6 +39,7 @@ export default function HomePage() {
     <main id="main-content" className="coai-launch">
       <CoaiIntro />
       <JsonLd data={launchOfferCatalogJsonLd()} />
+      <JsonLd data={launchFaqJsonLd()} />
 
       <section className="cl-hero coai-hero">
         <div className="coai-hero-grid-bg" aria-hidden="true" />
@@ -245,6 +246,11 @@ export default function HomePage() {
       <section className="cl-shell cl-section" id="faq">
         <p className="cl-kicker">QUESTIONS</p>
         <h2>Know what you&apos;re buying.</h2>
+        <p className="cl-intro">
+          The diagnostic is $200, and the $300 for agreed repairs is only due on completion, so a start costs $200.
+          Monthly management, third-party costs and any work outside the written scope are agreed before they are billed.
+          No engagement guarantees sales, rankings or AI recommendations.
+        </p>
         <div className="cl-faq">
           {LAUNCH_FAQS.map(([q, a]) => (
             <details key={q}>
