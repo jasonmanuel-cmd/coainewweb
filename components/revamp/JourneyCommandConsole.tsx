@@ -1,7 +1,7 @@
 "use client";
 
 import { AlertTriangle, ArrowRight, CheckCircle2, PhoneMissed, Radar, ShieldCheck, Sparkles } from "lucide-react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { useState } from "react";
 import { CoaiIntroTrigger } from "@/components/revamp/CoaiIntro";
 
@@ -76,11 +76,11 @@ const STAGES: JourneyStage[] = [
 export function JourneyCommandConsole() {
   const [activeIndex, setActiveIndex] = useState(3);
   const [mode, setMode] = useState<"wired" | "leak">("wired");
-  const reducedMotion = useReducedMotion();
   const active = STAGES[activeIndex];
 
   return (
-    <aside className="coai-console" aria-label="Interactive customer journey blueprint">
+    <MotionConfig reducedMotion="user">
+      <aside className="coai-console" aria-label="Interactive customer journey blueprint">
       <div className="coai-console-bar">
         <div className="coai-console-id">
           <span>Connected Customer Journey</span>
@@ -122,7 +122,7 @@ export function JourneyCommandConsole() {
               className={`coai-console-row${isCurrent ? " is-current" : ""}${mode === "leak" && isCurrent ? " is-leak" : ""}`}
               aria-current={isCurrent ? "step" : undefined}
             >
-              {isCurrent && !reducedMotion ? (
+              {isCurrent ? (
                 <motion.span
                   layoutId="coai-console-highlight"
                   className={`coai-row-glow${mode === "leak" ? " is-leak" : ""}`}
@@ -145,9 +145,9 @@ export function JourneyCommandConsole() {
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={`${active.number}-${mode}`}
-            initial={reducedMotion ? false : { opacity: 0, y: 6 }}
+            initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={reducedMotion ? undefined : { opacity: 0, y: -4 }}
+            exit={{ opacity: 0, y: -4 }}
             transition={{ duration: 0.2 }}
             className="coai-inspector-body"
           >
@@ -169,6 +169,7 @@ export function JourneyCommandConsole() {
       <p className="coai-console-foot">
         Select any stage above to see how your phone, website, and follow-up work together.
       </p>
-    </aside>
+      </aside>
+    </MotionConfig>
   );
 }
