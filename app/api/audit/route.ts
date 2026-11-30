@@ -4,6 +4,13 @@ import { runAudit } from "@/lib/audit/run-audit";
 import { getClientIp, hasJsonContentType, isSameSiteRequest } from "@/lib/security/request-guards";
 import { takeRateLimitToken } from "@/lib/utils/rate-limit";
 
+/**
+ * A mobile PageSpeed run takes 25-60s. Without this the function inherits the
+ * platform default (10-15s) and is killed mid-scan, which is why the home-page
+ * "run live check" never returned a result.
+ */
+export const maxDuration = 60;
+
 export async function POST(request: Request) {
   try {
     if (!hasJsonContentType(request)) {

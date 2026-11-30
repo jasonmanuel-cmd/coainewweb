@@ -914,6 +914,25 @@
   font-size: 13.5px;
 }
 
+.coai-scanner-loading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  padding: 22px 20px;
+  border: 1px solid rgba(34, 211, 238, 0.32);
+  border-radius: 12px;
+  background: rgba(6, 16, 27, 0.62);
+  color: #cbd5e1;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.coai-scanner-loading svg {
+  color: #22d3ee;
+  flex: none;
+}
+
 .coai-scanner-grid {
   display: grid;
   grid-template-columns: 1fr 1.35fr;
