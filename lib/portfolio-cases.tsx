@@ -67,8 +67,8 @@ export const PORTFOLIO_CASES: PortfolioCase[] = [
     description: (
       <>
         Harbison Standard brings together <strong>real estate, development, and investing</strong> across Tehachapi,
-        Bakersfield, and Kern County. A values-led brand story and clear service overviews lead into Nathanael&apos;s
-        profile, video content, and direct contact options.
+        Bakersfield, and Kern County. The site opens with the brand story and service overviews, then leads into
+        Nathanael&apos;s profile, video, and direct contact.
       </>
     ),
     built: [
@@ -147,11 +147,10 @@ export const PORTFOLIO_CASES: PortfolioCase[] = [
     location: "1112 19th St · Bakersfield, CA · Est. 1978",
     description: (
       <>
-        Owner Felipe brought his <strong>North Philly roots and Boricua flavor</strong> to downtown Bakersfield — real
-        Cheez Whiz, thinly sliced ribeye, smash burgers, and crinkle-cut fries that customers call better than Philly
-        originals. COAI built a conversion-first restaurant site with online ordering integration, DoorDash linkage,
-        Google Business alignment, and a menu system designed to drive <strong>pickup revenue and repeat visits</strong>.
-        Rated 4.8–4.9 stars across Google, Yelp, and DoorDash.
+        Owner Felipe brought <strong>North Philly roots and Boricua flavor</strong> to downtown Bakersfield: real Cheez
+        Whiz, thinly sliced ribeye, smash burgers, and crinkle-cut fries. COAI built a restaurant site with a mobile
+        menu, online ordering, DoorDash links, and Google Business alignment, so a{" "}
+        <strong>pickup order has a direct path</strong>. Rated 4.8–4.9 stars across Google, Yelp, and DoorDash.
       </>
     ),
     built: [
@@ -176,11 +175,10 @@ export const PORTFOLIO_CASES: PortfolioCase[] = [
     location: "E-Commerce · Apparel & Cannabis Lifestyle",
     description: (
       <>
-        Home Grow Money is a <strong>dual-channel lifestyle brand</strong> merging street apparel with cannabis culture —
-        built for a founder who moves between both worlds with equal authenticity. COAI architected a full Next.js
-        e-commerce storefront handling product catalog, cart, checkout, and order flow across two distinct product
-        verticals. The system was engineered with <strong>rate limiting, admin controls, and Vercel deployment</strong>{" "}
-        so the owner operates it independently without relying on Shopify or third-party platforms.
+        Home Grow Money sells <strong>street apparel and cannabis lifestyle goods</strong>. COAI built a Next.js
+        storefront that handles the product catalog, cart, checkout, and order flow across both lines, with{" "}
+        <strong>rate limiting, admin controls, and Vercel deployment</strong>. The owner runs it without Shopify or
+        another third-party platform.
       </>
     ),
     built: [
@@ -204,10 +202,10 @@ export const PORTFOLIO_CASES: PortfolioCase[] = [
     description: (
       <>
         Master Glass Solutions is a <strong>Texas-based commercial glass and glazing contractor</strong> serving
-        industrial, commercial, and institutional clients across the Lone Star State. COAI built a conversion-first
-        site with a project showcase, service-area pages for major Texas metro markets, and Google Business Profile
-        alignment. The documented scope also includes a customer-facing assistant, an enhanced project quote intake,
-        and a customer review system—each built around the company&apos;s own services and approval rules.{" "}
+        industrial, commercial, and institutional clients. COAI built a site with a project showcase, service-area
+        pages for major Texas markets, and Google Business Profile alignment. The documented scope also covers a
+        customer-facing assistant, project quote intake, and a review system, each built around the company&apos;s own
+        services and approval rules.{" "}
         <strong>The delivered website and client-specific systems transfer to the client after final payment.</strong>
       </>
     ),

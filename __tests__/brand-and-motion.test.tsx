@@ -69,6 +69,10 @@ describe("scroll reveal", () => {
 describe("one theme across the site", () => {
   it("applies the light theme to marketing, legal and thank-you pages and honors reduced motion", () => {
     expect(read("components", "marketing", "MarketingLayout.tsx")).toContain('variant = "cl-light"');
+    // The intake flow runs on the home-page palette (navy band, paper panels, orange actions).
+    expect(read("app", "intake", "page.tsx")).toContain('variant="cl-intake"');
+    expect(read("app", "intake", "confirmation", "page.tsx")).toContain('variant="cl-intake"');
+    expect(read("app", "coai-launch.css")).toContain(".cl-intake .m-step-panel");
     expect(read("components", "marketing", "LegalShell.tsx")).toContain("cl-light");
     expect(read("app", "thank-you", "page.tsx")).toContain("cl-light");
     const css = read("app", "coai-launch.css");
