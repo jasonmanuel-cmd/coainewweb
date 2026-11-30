@@ -51,6 +51,17 @@ const SAMPLE_PROFILES: DiagnosticPreset[] = [
   }
 ];
 
+/** Must stay below the route's 60s maxDuration, with room for the JSON round trip. */
+const SCAN_TIMEOUT_MS = 50_000;
+
+function scanErrorMessage(error: unknown): string {
+  const name = error instanceof Error || error instanceof DOMException ? error.name : "";
+  if (name === "TimeoutError" || name === "AbortError") {
+    return "The speed test ran past our 50-second limit. Try again, or run it later when Google's PageSpeed service is less busy.";
+  }
+  return "Scan could not reach the server. Check your connection and try again, or use a sample below.";
+}
+
 function ScoreRing({ label, score, unavailable }: { label: string; score: number; unavailable?: boolean }) {
   const safe = Math.max(0, Math.min(100, Math.round(score)));
   const tone = unavailable ? "is-na" : safe >= 80 ? "is-pass" : safe >= 55 ? "is-warn" : "is-fail";
@@ -79,6 +90,7 @@ function ScoreRing({ label, score, unavailable }: { label: string; score: number
 
 export function LiveLeakScanner() {
   const [urlInput, setUrlInput] = useState("");
+  const [pendingUrl, setPendingUrl] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [activeLabel, setActiveLabel] = useState(SAMPLE_PROFILES[0].label);
@@ -99,25 +111,26 @@ export function LiveLeakScanner() {
     const trimmed = urlInput.trim();
     if (!trimmed || loading) return;
     setError(null);
+    setPendingUrl(trimmed);
     setLoading(true);
     try {
       const res = await fetch("/api/audit", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ url: trimmed }),
-        signal: AbortSignal.timeout(22_000)
+        signal: AbortSignal.timeout(SCAN_TIMEOUT_MS)
       });
       const body = (await res.json().catch(() => null)) as (AuditResult & { error?: string }) | null;
       if (!res.ok || !body) {
         setError(body?.error || "Could not inspect that domain right now. Check the URL or try a sample below.");
         return;
       }
-      setActiveLabel("Live Domain Check");
+      setActiveLabel("Live domain check");
       setTargetShown(trimmed);
-      setNote("Live public markup & mobile speed check via COAI /api/audit.");
+      setNote("Public HTML and mobile speed check, run just now.");
       setResult(body);
-    } catch {
-      setError("Scan timed out or could not reach that host. Try another public URL or view the sample presets.");
+    } catch (scanError) {
+      setError(scanErrorMessage(scanError));
     } finally {
       setLoading(false);
     }
@@ -173,6 +186,15 @@ export function LiveLeakScanner() {
         </p>
       ) : null}
 
+      {loading ? (
+        <p className="coai-scanner-loading" role="status">
+          <Loader2 size={16} className="coai-spin" aria-hidden="true" />
+          <span>
+            Scanning {pendingUrl}. Reading public HTML and running a mobile speed test. This can take up to 40
+            seconds.
+          </span>
+        </p>
+      ) : (
       <div className="coai-scanner-grid" aria-live="polite">
         <div className="coai-scanner-scores">
           <div className="coai-scanner-target">
@@ -220,6 +242,7 @@ export function LiveLeakScanner() {
           </p>
         </div>
       </div>
+      )}
     </div>
   );
 }

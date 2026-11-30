@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import { describe, it, expect, vi, afterEach, beforeEach } from "vitest";
 import { runAudit } from "@/lib/audit/run-audit";
 import { PublicError } from "@/lib/public-error";
@@ -226,5 +228,70 @@ describe("runAudit – network scenarios", () => {
 
     const result = await runAudit("https://example.com");
     expect(result.schemaScore).toBe(100);
+  });
+
+  it("keeps the HTML findings when PageSpeed times out", async () => {
+    const richHtml = `
+      <html>
+        <head>
+          <meta name="description" content="test">
+          <link rel="canonical" href="https://example.com">
+          <script type="application/ld+json">{"@type":"LocalBusiness"}</script>
+        </head>
+        <body><p>ProfessionalService</p></body>
+      </html>
+    `;
+    const fetchMock = vi.fn().mockImplementation((url: string) => {
+      if (String(url).includes("pagespeedonline")) {
+        return Promise.reject(new DOMException("The operation timed out.", "TimeoutError"));
+      }
+      return Promise.resolve(makeHtmlFetch(richHtml));
+    });
+    vi.stubGlobal("fetch", fetchMock);
+
+    const result = await runAudit("https://example.com");
+    // Slow speed data degrades to the "Speed API busy" state instead of failing the scan.
+    expect(result.performanceScore).toBe(0);
+    expect(result.raw).toMatchObject({ auditError: "PageSpeed data was unavailable." });
+    expect(result.schemaScore).toBe(100);
+    expect(result.recommendations.some((r) => r.startsWith("Performance API issue:"))).toBe(true);
+    expect(result.recommendations).not.toContain("Missing JSON-LD schema layer.");
+  });
+
+  it("reports an unreachable site instead of inventing schema gaps", async () => {
+    const fetchMock = vi.fn().mockImplementation((url: string) => {
+      if (String(url).includes("pagespeedonline")) return Promise.resolve(makePsiFetch(0.91));
+      return Promise.reject(new Error("getaddrinfo ENOTFOUND"));
+    });
+    vi.stubGlobal("fetch", fetchMock);
+
+    const result = await runAudit("https://this-domain-does-not-exist.example");
+    expect(result.schemaScore).toBe(0);
+    expect(result.recommendations).toEqual([
+      "The site did not return public HTML. Check the address and try again."
+    ]);
+    expect(result.raw).toMatchObject({ siteHtmlLoaded: false });
+  });
+
+  it("reads the site HTML and the speed test at the same time, each with a timeout", async () => {
+    const fetchMock = vi.fn().mockImplementation((url: string) => {
+      if (String(url).includes("pagespeedonline")) return Promise.resolve(makePsiFetch(0.93));
+      return Promise.resolve(makeHtmlFetch("<html></html>"));
+    });
+    vi.stubGlobal("fetch", fetchMock);
+
+    await runAudit("https://example.com");
+    const calls = fetchMock.mock.calls as unknown as [string, RequestInit | undefined][];
+    expect(calls).toHaveLength(2);
+    for (const [, init] of calls) expect(init?.signal).toBeDefined();
+  });
+});
+
+describe("audit route limits", () => {
+  it("gives the audit route the same 60s budget as the lighthouse route", () => {
+    const auditRoute = fs.readFileSync(path.join(process.cwd(), "app", "api", "audit", "route.ts"), "utf8");
+    const lighthouseRoute = fs.readFileSync(path.join(process.cwd(), "app", "api", "lighthouse", "route.ts"), "utf8");
+    expect(auditRoute).toContain("export const maxDuration = 60;");
+    expect(lighthouseRoute).toContain("export const maxDuration = 60;");
   });
 });
