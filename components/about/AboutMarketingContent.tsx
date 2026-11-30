@@ -175,7 +175,7 @@ export function AboutMarketingContent() {
           <Link href="/intake" className="m-btn-primary">
             Request my leak score →
           </Link>
-          <Link href="/portfolio" className="m-btn-ghost">
+          <Link href="/#work" className="m-btn-ghost">
             See Our Work
           </Link>
         </div>

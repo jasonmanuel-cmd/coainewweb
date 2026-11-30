@@ -12,7 +12,7 @@ import { usePathname } from "next/navigation";
  * A timer reveals anything left hidden so content can never stay invisible.
  */
 const TARGETS = [
-  ".coai-launch section:not(.cl-hero) :is(.cl-kicker, h2, .cl-intro, .cl-card, .cl-process, .cl-trust, .cl-calculator, .cl-callback, .cr-card, .cl-fine, figure.cl-brand-art)",
+  ".coai-launch section:not(.cl-hero) :is(.cl-kicker, h2, .cl-intro, .cl-card, .cl-process, .cl-trust, .cl-calculator, .cl-callback, .cr-card, .cl-fine, figure.cl-brand-art, .coai-work-card, .coai-founder-wrap, .coai-scanner, .coai-demo-frame, .coai-ledger)",
   ".coai-launch .cl-faq details",
   ".coai-launch .cl-end :is(p, .cl-actions)",
   ".cl-footer-grid > div",
@@ -62,7 +62,11 @@ export function ScrollReveal() {
     return () => {
       window.clearTimeout(safety);
       observer.disconnect();
-      hidden.forEach((el) => { el.removeAttribute("data-reveal"); el.classList.remove("is-in"); el.style.removeProperty("--reveal-i"); });
+      hidden.forEach((el) => {
+        el.removeAttribute("data-reveal");
+        el.classList.remove("is-in");
+        el.style.removeProperty("--reveal-i");
+      });
     };
   }, [pathname]);
 

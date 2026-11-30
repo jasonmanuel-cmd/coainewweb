@@ -1,6 +1,18 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { CoaiFullLogo } from "@/components/revamp/CoaiIntro";
-import { CONTACT, LEGAL_NAME } from "@/lib/site";
-export const metadata: Metadata = {title:"About COAI",description:"Meet Chaotically Organized AI, a Bakersfield business infrastructure provider for contractors and service businesses.",alternates:{canonical:"/about"}};
-export default function AboutPage(){return <main id="main-content" className="coai-launch"><section className="cl-shell cl-section"><p className="cl-kicker">ABOUT COAI</p><h1 style={{color:"#0f2a44",fontSize:"clamp(36px,5vw,60px)"}}>Built for real businesses.</h1><CoaiFullLogo/><p>{LEGAL_NAME} is a Bakersfield-based business infrastructure company. Our founder brings practical experience in the trades, operations and AI-assisted technology implementation.</p><p>We focus on diagnosing the customer journey, connecting the right tools and verifying agreed systems before handoff. Every implementation has a written scope and defined responsibilities.</p><div className="cl-actions"><Link className="cl-button" href="/intake">Start a diagnostic</Link><a href={"tel:"+CONTACT.phoneE164}>{CONTACT.phoneDisplay}</a></div></section></main>}
+import { AboutMarketingContent } from "@/components/about/AboutMarketingContent";
+import { MarketingLayout } from "@/components/marketing/MarketingLayout";
+
+export const metadata: Metadata = {
+  title: "About COAI",
+  description:
+    "Meet Jason Manuel and Chaotically Organized AI — 15+ years in field operations, trades, and AI-assisted business infrastructure in Bakersfield and nationwide.",
+  alternates: { canonical: "/about" }
+};
+
+export default function AboutPage() {
+  return (
+    <MarketingLayout activeHref="/about" variant="cl-light coai-about">
+      <AboutMarketingContent />
+    </MarketingLayout>
+  );
+}

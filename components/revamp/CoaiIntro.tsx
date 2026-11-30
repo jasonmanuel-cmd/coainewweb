@@ -1,15 +1,21 @@
 "use client";
 
+import { Play } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 
-const SEEN = "coai-brand-intro-v1";
 const VIDEO = "/brand/coai-intro.mp4";
+const OPEN_EVENT = "coai:open-intro";
 
+/**
+ * On-demand 12s brand signal film modal. Never ambushes visitors on page load;
+ * opens cleanly when triggered via CoaiIntroTrigger.
+ */
 export function CoaiIntro() {
   const dialog = useRef<HTMLDialogElement>(null);
   const video = useRef<HTMLVideoElement>(null);
-  const [open,setOpen] = useState(false);
-  const [muted,setMuted] = useState(true);
+  const [open, setOpen] = useState(false);
+  const [muted, setMuted] = useState(false);
+
   const finish = useCallback(() => {
     video.current?.pause();
     if (dialog.current?.open) dialog.current.close();
@@ -17,62 +23,101 @@ export function CoaiIntro() {
   }, []);
 
   useEffect(() => {
-    // Never interrupt a deep link, accessibility preference, or a returning visitor.
-    if (window.location.hash || window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
-        (navigator as Navigator & {connection?: {saveData?: boolean}}).connection?.saveData ||
-        document.visibilityState !== "visible") return;
-    try { if (sessionStorage.getItem(SEEN)) return; } catch { /* storage unavailable */ }
-    let active = true;
-    const controller = new AbortController();
-    const cancel = () => { active = false; controller.abort(); };
-    window.addEventListener("pointerdown", cancel, {once:true});
-    window.addEventListener("keydown", cancel, {once:true});
-    const deadline = window.setTimeout(cancel, 1500);
-    fetch(VIDEO,{method:"HEAD",signal:controller.signal}).then(r => {
-      if (!active || !r.ok || !r.headers.get("content-type")?.includes("video/mp4")) return;
-      try { sessionStorage.setItem(SEEN,"1"); } catch { /* nonpersistent mode */ }
-      setOpen(true);
-    }).catch(() => { /* absent file or failed network: homepage remains available */ }).finally(() => window.clearTimeout(deadline));
-    return () => {
-      cancel();
-      window.clearTimeout(deadline);
-      window.removeEventListener("pointerdown",cancel);
-      window.removeEventListener("keydown",cancel);
-    };
+    const onOpen = () => setOpen(true);
+    window.addEventListener(OPEN_EVENT, onOpen);
+    return () => window.removeEventListener(OPEN_EVENT, onOpen);
   }, []);
 
   useEffect(() => {
     if (!open) return;
     const el = dialog.current;
-    if (!el || typeof el.showModal !== "function") {finish(); return;}
-    try { el.showModal(); } catch { finish(); return; }
-    const timer = window.setTimeout(finish,13000);
+    if (!el || typeof el.showModal !== "function") {
+      finish();
+      return;
+    }
+    try {
+      el.showModal();
+    } catch {
+      finish();
+      return;
+    }
     const player = video.current;
     if (player) {
-      player.muted = true;
-      player.play().catch(finish);
+      player.currentTime = 0;
+      player.muted = muted;
+      player.play().catch(() => {
+        player.muted = true;
+        setMuted(true);
+        player.play().catch(finish);
+      });
     }
-    return () => {window.clearTimeout(timer); player?.pause(); if (el.open) el.close();};
-  },[open,finish]);
+    return () => {
+      player?.pause();
+      if (el.open) el.close();
+    };
+  }, [open, finish, muted]);
 
   if (!open) return null;
-  return <dialog className="cl-intro" ref={dialog} aria-label="COAI introduction" onCancel={e=>{e.preventDefault();finish();}}>
-    <video ref={video} muted={muted} autoPlay playsInline preload="metadata" poster="/brand/coai-banner.webp"
-      onEnded={finish} onError={finish} aria-label="COAI brand introduction">
-      <source src={VIDEO} type="video/mp4"/>
-    </video>
-    <div className="cl-intro-controls">
-      <button type="button" onClick={() => {if(video.current){video.current.muted=!video.current.muted;setMuted(video.current.muted);}}} aria-pressed={!muted}>{muted?"Enable sound":"Mute sound"}</button>
-      <button type="button" className="cl-intro-skip" onClick={finish} autoFocus>Skip intro →</button>
-    </div>
-    <p className="cl-intro-note">Find the leak. Fix the leak. Run the system.</p>
-  </dialog>;
+  return (
+    <dialog
+      className="cl-intro"
+      ref={dialog}
+      aria-label="COAI brand film"
+      onCancel={(e) => {
+        e.preventDefault();
+        finish();
+      }}
+    >
+      <video
+        ref={video}
+        muted={muted}
+        playsInline
+        controls={false}
+        preload="metadata"
+        poster="/brand/coai-banner.webp"
+        onEnded={finish}
+        onError={finish}
+        aria-label="COAI brand introduction"
+      >
+        <source src={VIDEO} type="video/mp4" />
+      </video>
+      <div className="cl-intro-controls">
+        <button
+          type="button"
+          onClick={() => {
+            if (video.current) {
+              video.current.muted = !video.current.muted;
+              setMuted(video.current.muted);
+            }
+          }}
+          aria-pressed={!muted}
+        >
+          {muted ? "Unmute sound" : "Mute sound"}
+        </button>
+        <button type="button" className="cl-intro-skip" onClick={finish} autoFocus>
+          Close film ×
+        </button>
+      </div>
+      <p className="cl-intro-note">Find the leak. Fix the leak. Run the system.</p>
+    </dialog>
+  );
+}
+
+export function CoaiIntroTrigger({ className = "coai-film-btn" }: { className?: string }) {
+  return (
+    <button
+      type="button"
+      className={className}
+      onClick={() => window.dispatchEvent(new CustomEvent(OPEN_EVENT))}
+    >
+      <Play size={15} aria-hidden="true" />
+      <span>Watch 12s Signal Film</span>
+    </button>
+  );
 }
 
 /**
  * Brand images render visible by default. They are hidden only if the file actually fails to load.
- * (The old version stayed hidden until an onLoad handler ran, which never happens when the image
- * finishes loading before React hydrates, so the logo silently never appeared.)
  */
 function useBrandImage() {
   const ref = useRef<HTMLImageElement>(null);
@@ -86,15 +131,33 @@ function useBrandImage() {
 
 export function CoaiBrandMark() {
   const { ref, failed, onError } = useBrandImage();
-  // Decorative: the accessible wordmark sits beside it.
-  return <img ref={ref} className="cl-brand-mark" src="/brand/coai-mark.webp" alt="" width={50} height={37} hidden={failed} onError={onError} />;
+  return (
+    <img
+      ref={ref}
+      className="cl-brand-mark"
+      src="/brand/coai-mark.webp"
+      alt=""
+      width={50}
+      height={37}
+      hidden={failed}
+      onError={onError}
+    />
+  );
 }
 
 export function CoaiBrandArtwork() {
   const { ref, failed, onError } = useBrandImage();
   return (
     <figure className="cl-brand-art" hidden={failed}>
-      <img ref={ref} src="/brand/coai-banner.webp" alt="Chaotically Organized AI — Intelligent Business Infrastructure" width={1600} height={678} loading="lazy" onError={onError} />
+      <img
+        ref={ref}
+        src="/brand/coai-banner.webp"
+        alt="Chaotically Organized AI — Intelligent Business Infrastructure"
+        width={1600}
+        height={678}
+        loading="lazy"
+        onError={onError}
+      />
     </figure>
   );
 }

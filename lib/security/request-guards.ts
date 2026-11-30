@@ -9,22 +9,33 @@ export function getClientIp(request: Request): string {
 }
 
 export function isSameSiteRequest(request: Request): boolean {
-  let expected: string;
+  let expectedUrl: URL;
   try {
     // Use the actual request origin so a stale canonical setting cannot block
     // real visitors, localhost, or a branch preview. Cross-origin posts still fail.
-    expected = new URL(request.url).origin;
+    expectedUrl = new URL(request.url);
   } catch {
     return false;
   }
 
+  const allowedOrigins = new Set<string>([expectedUrl.origin]);
+  const forwardedHost =
+    request.headers.get("x-forwarded-host")?.split(",")[0]?.trim() ||
+    request.headers.get("host")?.trim();
+  if (forwardedHost) {
+    const proto =
+      request.headers.get("x-forwarded-proto")?.split(",")[0]?.trim() ||
+      expectedUrl.protocol.replace(":", "");
+    allowedOrigins.add(`${proto}://${forwardedHost}`);
+  }
+
   const origin = request.headers.get("origin");
-  if (origin) return origin === expected;
+  if (origin) return allowedOrigins.has(origin);
 
   const referer = request.headers.get("referer");
   if (referer) {
     try {
-      return new URL(referer).origin === expected;
+      return allowedOrigins.has(new URL(referer).origin);
     } catch {
       return false;
     }
