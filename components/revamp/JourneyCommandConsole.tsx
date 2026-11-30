@@ -1,7 +1,6 @@
 "use client";
 
 import { AlertTriangle, ArrowRight, CheckCircle2, PhoneMissed, Radar, ShieldCheck, Sparkles } from "lucide-react";
-import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { useState } from "react";
 import { CoaiIntroTrigger } from "@/components/revamp/CoaiIntro";
 
@@ -79,8 +78,7 @@ export function JourneyCommandConsole() {
   const active = STAGES[activeIndex];
 
   return (
-    <MotionConfig reducedMotion="user">
-      <aside className="coai-console" aria-label="Interactive customer journey blueprint">
+    <aside className="coai-console" aria-label="Interactive customer journey blueprint">
       <div className="coai-console-bar">
         <div className="coai-console-id">
           <span>Connected Customer Journey</span>
@@ -123,10 +121,8 @@ export function JourneyCommandConsole() {
               aria-current={isCurrent ? "step" : undefined}
             >
               {isCurrent ? (
-                <motion.span
-                  layoutId="coai-console-highlight"
+                <span
                   className={`coai-row-glow${mode === "leak" ? " is-leak" : ""}`}
-                  transition={{ type: "spring", stiffness: 360, damping: 32 }}
                   aria-hidden="true"
                 />
               ) : null}
@@ -142,34 +138,24 @@ export function JourneyCommandConsole() {
       </div>
 
       <div className={`coai-console-inspector${mode === "leak" ? " is-leak" : ""}`} aria-live="polite">
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.div
-            key={`${active.number}-${mode}`}
-            initial={{ opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -4 }}
-            transition={{ duration: 0.2 }}
-            className="coai-inspector-body"
-          >
-            <div className="coai-inspector-head">
-              <span className="coai-inspector-tag">
-                {mode === "wired" ? <CheckCircle2 size={14} aria-hidden="true" /> : <AlertTriangle size={14} aria-hidden="true" />}
-                {active.signalTag}
-              </span>
-              <span className="coai-inspector-artifact">
-                {mode === "wired" ? <Sparkles size={13} aria-hidden="true" /> : <Radar size={13} aria-hidden="true" />}
-                {mode === "wired" ? active.artifact : "Revenue leakage risk"}
-              </span>
-            </div>
-            <p>{mode === "wired" ? active.wiredScenario : active.leakScenario}</p>
-          </motion.div>
-        </AnimatePresence>
+        <div key={`${active.number}-${mode}`} className="coai-inspector-body">
+          <div className="coai-inspector-head">
+            <span className="coai-inspector-tag">
+              {mode === "wired" ? <CheckCircle2 size={14} aria-hidden="true" /> : <AlertTriangle size={14} aria-hidden="true" />}
+              {active.signalTag}
+            </span>
+            <span className="coai-inspector-artifact">
+              {mode === "wired" ? <Sparkles size={13} aria-hidden="true" /> : <Radar size={13} aria-hidden="true" />}
+              {mode === "wired" ? active.artifact : "Revenue leakage risk"}
+            </span>
+          </div>
+          <p>{mode === "wired" ? active.wiredScenario : active.leakScenario}</p>
+        </div>
       </div>
 
       <p className="coai-console-foot">
         Select any stage above to see how your phone, website, and follow-up work together.
       </p>
-      </aside>
-    </MotionConfig>
+    </aside>
   );
 }

@@ -467,6 +467,16 @@
   inset: 0;
   background: linear-gradient(90deg, rgba(34, 211, 238, 0.12), transparent 80%);
   pointer-events: none;
+  animation: coai-glow-in 180ms ease-out;
+}
+
+@keyframes coai-glow-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 .coai-row-glow.is-leak {
@@ -529,6 +539,26 @@
 .coai-inspector-body {
   display: grid;
   gap: 8px;
+  /* The panel is keyed by stage and mode, so React remounts it and this replays. */
+  animation: coai-inspector-in 180ms ease-out;
+}
+
+@keyframes coai-inspector-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .coai-row-glow,
+  .coai-inspector-body {
+    animation: none;
+  }
 }
 
 .coai-inspector-head {
