@@ -48,3 +48,18 @@ describe("hosting", () => {
     expect(read("components", "marketing", "WebsiteDesignPageBody.tsx")).not.toMatch(/netlify/i);
   });
 });
+
+describe("thank-you page", () => {
+  const page = read("app", "thank-you", "page.tsx");
+
+  it("never claims a purchase or an order, because the site has no checkout", () => {
+    expect(page).not.toMatch(/purchase confirmed|your order|thank you for your purchase|order has been received/i);
+    expect(page).toContain("Nothing has been purchased");
+  });
+
+  it("stays out of search results and offers the phone and booking link", () => {
+    expect(page).toContain("index: false");
+    expect(page).toContain("BOOKING_URL");
+    expect(page).toContain("CONTACT.phoneE164");
+  });
+});
