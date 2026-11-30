@@ -1,40 +1,68 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CONTACT, SITE_URL } from "@/lib/site";
+import { ClipboardList, PhoneCall, FileCheck2 } from "lucide-react";
+import { BOOKING_URL, CONTACT, SITE_URL } from "@/lib/site";
+
+const TITLE = "Thank you";
+const DESCRIPTION = "Thanks for reaching out to Chaotically Organized AI. Here is what happens next.";
 
 export const metadata: Metadata = {
-  title: "Purchase Confirmed",
-  description: "Your purchase is confirmed. We'll follow up during the next business window.",
+  title: TITLE,
+  description: DESCRIPTION,
+  // A confirmation page has no value in search results.
   robots: { index: false, follow: false },
-  openGraph: {
-    title: "Purchase Confirmed",
-    description: "Your purchase is confirmed. We'll follow up during the next business window.",
-    url: `${SITE_URL}/thank-you`,
-  },
+  openGraph: { title: TITLE, description: DESCRIPTION, url: `${SITE_URL}/thank-you` }
 };
 
+const STEPS = [
+  { icon: ClipboardList, title: "Jason reviews it", text: "Your request is read personally, not routed to a script or a sales queue." },
+  { icon: PhoneCall, title: "You agree a time", text: "Jason follows up to arrange a call at a time that suits you. You can also pick a slot yourself." },
+  { icon: FileCheck2, title: "Scope and price in writing", text: "Anything we do together is scoped, priced and agreed in writing before any work begins." }
+] as const;
+
+/**
+ * Generic confirmation. Nothing is sold through a checkout on this site, so this page never
+ * claims a purchase or an order; it only says what happens after a request.
+ */
 export default function ThankYouPage() {
   return (
-    <main id="main-content" className="m-thankyou-page cl-light">
-      <div className="m-thankyou-inner">
-        <div className="m-thankyou-icon">✓</div>
-        <h1 className="section-title">Thank You for Your Purchase</h1>
-        <p className="section-sub">
-          Your order has been received. Jason will follow up during the <strong>next published business window</strong>
-          to get started on your project. If you need to add context, call{" "}
-          <a href={`tel:${CONTACT.phoneE164}`} className="m-text-link">
-            {CONTACT.phoneDisplay}
-          </a>.
+    <main id="main-content" className="coai-launch cl-light">
+      <section className="cl-shell cl-section">
+        <p className="cl-kicker">THANK YOU</p>
+        <h1 style={{ color: "#0f2a44", fontSize: "clamp(36px,5vw,60px)" }}>Thanks for reaching out.</h1>
+        <p className="cl-intro">
+          If you just sent a request, we have it. Nothing has been purchased and nothing is charged: you decide after you see
+          the scope and the price.
         </p>
-        <div className="m-thankyou-actions">
-          <Link href="/" className="btn-primary">
-            Back to Home
-          </Link>
-          <a href={`tel:${CONTACT.phoneE164}`} className="btn-secondary">
+
+        <div className="cl-three">
+          {STEPS.map(({ icon: Icon, title, text }, index) => (
+            <article className="cl-process" key={title}>
+              <Icon size={30} aria-hidden />
+              <h2 style={{ fontSize: "22px" }}>
+                {index + 1}. {title}
+              </h2>
+              <p>{text}</p>
+            </article>
+          ))}
+        </div>
+
+        <div className="cl-actions">
+          <a className="cl-button" href={`tel:${CONTACT.phoneE164}`}>
             Call {CONTACT.phoneDisplay}
           </a>
+          <a className="cl-button cl-outline-dark" href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
+            Book a call
+          </a>
+          <Link className="cl-button cl-outline-dark" href="/">
+            Back to home
+          </Link>
         </div>
-      </div>
+        <p className="cl-fine">
+          Need to add something to your request? Call or write to{" "}
+          <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>.
+        </p>
+      </section>
     </main>
   );
 }
