@@ -219,6 +219,12 @@ const cityData = {
     ticker: ["SHAFTER WEB DESIGN", "CONVERSION UX", "LOCAL VISIBILITY", "MOBILE-FIRST", "KERN COUNTY"] as string[],
     description: "Shafter website design for local service businesses: high-speed mobile pages, cleaner conversion UX, and structured local trust signals.",
     serviceDesc: "Website design, schema implementation, and conversion architecture for Shafter businesses that need stronger local lead flow."
+  },
+  tehachapi: {
+    name: "Tehachapi", region: "CA", slug: "tehachapi",
+    ticker: ["TEHACHAPI WEB DESIGN", "BUILDER SITES", "LOCAL SCHEMA", "MOBILE SPEED", "MOUNTAIN COMMUNITIES"] as string[],
+    description: "Tehachapi website design for builders, property businesses and mountain-community services, built for buyers who research before they call.",
+    serviceDesc: "Website design and structured local search for Tehachapi businesses that need plan, availability and contact information to be found without a phone call."
   }
 };
 export const SERVED_CITIES: { [K in keyof typeof cityData]: typeof cityData[K] } = cityData;

@@ -19,9 +19,19 @@ export function RevampFooter() {
             <p><Link href="/#diagnostic">01 · Digital Diagnostic &amp; Repair ($500)</Link></p>
             <p><Link href="/#revenue-engine">02 · COAI Revenue Engine ($1,997)</Link></p>
             <p><Link href="/#infrastructure">03 · Business Infrastructure ($4,997+)</Link></p>
-            <p><Link href="/#work">Verified Client Builds</Link></p>
-            <p><Link href="/#scanner">Live Site Check</Link></p>
+            <p><Link href="/work">Published Client Builds</Link></p>
+            <p><Link href="/check">Free Site Check</Link></p>
             <p><Link href="/about">Meet Founder Jason Manuel</Link></p>
+          </div>
+
+          <div>
+            <h3>Service Area</h3>
+            <p><Link href="/website-design/bakersfield">Bakersfield</Link></p>
+            <p><Link href="/website-design/delano">Delano</Link></p>
+            <p><Link href="/website-design/shafter">Shafter</Link></p>
+            <p><Link href="/website-design/tehachapi">Tehachapi</Link></p>
+            <p><Link href="/website-design/kern-county">Kern County</Link></p>
+            <p><Link href="/industries">Browse by trade</Link></p>
           </div>
 
           <div>
