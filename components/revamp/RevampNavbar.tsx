@@ -16,8 +16,9 @@ export function RevampNavbar() {
         </Link>
 
         <div className="cl-nav-links">
-          <Link href="/#work">Work</Link>
-          <Link href="/#scanner">Site Check</Link>
+          <Link href="/work">Work</Link>
+          <Link href="/website-design">Design</Link>
+          <Link href="/check">Site Check</Link>
           <Link href="/#solutions">Solutions</Link>
           <Link href="/about">About</Link>
           <Link href="/#faq">FAQ</Link>

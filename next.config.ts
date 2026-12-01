@@ -76,7 +76,9 @@ const nextConfig: NextConfig = {
         permanent: true
       })),
       // Retire the legacy public catalog; private /hq and API routes are unchanged.
-      ...["/services","/systems","/website-design/:path*","/portfolio","/demo","/jax"].map((source) => ({ source, destination: "/#solutions", permanent: true })),
+      // /website-design and /industries are live again as the local search layer, so they are
+      // deliberately absent from this list. Their pages are what towns and trades can rank with.
+      ...["/services","/systems","/portfolio","/demo","/jax"].map((source) => ({ source, destination: "/#solutions", permanent: true })),
       { source: "/faq", destination: "/#faq", permanent: true },
       { source: "/contact", destination: "/intake", permanent: true },
       // Legacy redirects

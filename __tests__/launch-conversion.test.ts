@@ -32,12 +32,55 @@ describe("COAI 2.0 conversion pieces", () => {
     }
   });
 
-  it("lists every public page with a real last-modified date and no redirected URL", () => {
+  it("lists every public page with a real last-modified date and no redirected URL", async () => {
     const entries = sitemap();
     const urls = entries.map((e) => e.url);
-    expect(urls).toEqual(["/", "/intake", "/about", "/privacy", "/terms", "/cookies", "/sms-terms", "/ai-disclosure"].map((p) => SITE_URL + p));
+
+    // Unique, absolute, and dated.
+    expect(new Set(urls).size).toBe(urls.length);
+    for (const url of urls) expect(url.startsWith(SITE_URL)).toBe(true);
     for (const entry of entries) expect(entry.lastModified).toBeInstanceOf(Date);
-    for (const gone of ["/pricing", "/services", "/contact", "/faq", "/website-design"]) expect(urls).not.toContain(SITE_URL + gone);
+
+    // The commercial pages, including the local search layer, are published.
+    for (const path of [
+      "/",
+      "/intake",
+      "/check",
+      "/website-design",
+      "/website-design/bakersfield",
+      "/website-design/delano",
+      "/website-design/shafter",
+      "/website-design/tehachapi",
+      "/website-design/kern-county",
+      "/industries",
+      "/industries/home-builders",
+      "/industries/hauling",
+      "/industries/food-service",
+      "/industries/glass-glazing",
+      "/work",
+      "/work/aspen-ii-homes",
+      "/work/t-m-hauling"
+    ]) {
+      expect(urls, path).toContain(SITE_URL + path);
+    }
+
+    // Retired pages stay retired.
+    for (const gone of ["/pricing", "/services", "/systems", "/portfolio", "/contact", "/faq"]) {
+      expect(urls).not.toContain(SITE_URL + gone);
+    }
+
+    // Nothing in the sitemap may be 301'd away by next.config, or the listing is a lie.
+    const config = (await import("../next.config")).default;
+    const redirects = await config.redirects!();
+    const matches = (source: string, path: string) => {
+      const pattern = new RegExp(`^${source.replace(/:path\*/g, ".*").replace(/:\w+/g, "[^/]+")}$`);
+      return pattern.test(path);
+    };
+    for (const url of urls) {
+      const path = url.slice(SITE_URL.length) || "/";
+      const offender = redirects.find((rule) => !("has" in rule && rule.has) && matches(rule.source, path));
+      expect(offender, `${path} is redirected by ${offender?.source}`).toBeUndefined();
+    }
   });
 });
 
