@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ClipboardList, PhoneCall, FileCheck2 } from "lucide-react";
-import { BOOKING_URL, CONTACT, SITE_URL } from "@/lib/site";
+import { BOOKING_URL, CONTACT, GOOGLE_BUSINESS_PROFILE_URL, SITE_URL } from "@/lib/site";
+import "./thank-you.css";
 
 const TITLE = "Thank you";
 const DESCRIPTION = "Thanks for reaching out to Chaotically Organized AI. Here is what happens next.";
@@ -58,11 +59,33 @@ export default function ThankYouPage() {
             Back to home
           </Link>
         </div>
+        <div className="ty-review">
+          <h2 style={{ fontSize: "24px" }}>Already a client? One more thing.</h2>
+          <p className="cl-intro">
+            A sentence from you does more for us than anything we could write ourselves. Two minutes,
+            your own words, and nothing goes on the site until you approve the exact wording.
+          </p>
+          <div className="cl-actions">
+            <Link className="cl-button" href="/review">
+              Leave a testimonial
+            </Link>
+            <a
+              className="cl-button cl-outline-dark"
+              href={GOOGLE_BUSINESS_PROFILE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Review us on Google
+            </a>
+          </div>
+        </div>
+
         <p className="cl-fine">
           Need to add something to your request? Call or write to{" "}
           <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>.
         </p>
       </section>
+
     </main>
   );
 }

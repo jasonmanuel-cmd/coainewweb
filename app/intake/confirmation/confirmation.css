@@ -1,0 +1,30 @@
+.rv-ask { padding: 48px 0 64px; background: #f4f6fa; }
+.rv-ask-inner {
+  width: calc(100% - 32px);
+  max-width: 720px;
+  margin: 0 auto;
+  text-align: center;
+}
+.rv-ask .m-section-label { color: #0e7490; }
+.rv-ask h2 { margin: 10px 0 14px; color: #0f172a; font-size: clamp(1.5rem, 4vw, 2.1rem); line-height: 1.15; }
+.rv-ask .m-hero-sub { margin: 0 0 22px; color: #475569; }
+.rv-ask .m-text-green { color: #0e7490; }
+.rv-ask-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.rv-ask-primary, .rv-ask-secondary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 8px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.rv-ask-primary { border: 1px solid #c2410c; color: #fff; background: #ea580c; }
+.rv-ask-primary:hover { background: #c2410c; }
+.rv-ask-secondary { border: 1px solid #94a3b8; color: #0f172a; background: #fff; }
+.rv-ask-secondary:hover { border-color: #0e7490; color: #0e7490; }
+@media (max-width: 520px) {
+  .rv-ask-actions { flex-direction: column; }
+  .rv-ask-primary, .rv-ask-secondary { justify-content: center; width: 100%; }
+}
+      

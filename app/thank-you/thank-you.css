@@ -1,0 +1,13 @@
+.ty-review {
+  margin: 36px 0 0;
+  padding: 30px;
+  border: 1px solid #d6dfe8;
+  border-radius: 14px;
+  background: #f1f5f9;
+}
+.ty-review h2 { margin: 0 0 10px; color: #0f2a44; }
+.ty-review .cl-intro { margin: 0 0 18px; }
+@media (max-width: 720px) {
+  .ty-review { padding: 22px; }
+}
+      
