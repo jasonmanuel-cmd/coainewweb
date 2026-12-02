@@ -21,6 +21,7 @@ export function RevampFooter() {
             <p><Link href="/#infrastructure">03 · Business Infrastructure ($4,997+)</Link></p>
             <p><Link href="/work">Published Client Builds</Link></p>
             <p><Link href="/check">Free Site Check</Link></p>
+            <p><Link href="/reviews">Client Testimonials</Link></p>
             <p><Link href="/about">Meet Founder Jason Manuel</Link></p>
           </div>
 

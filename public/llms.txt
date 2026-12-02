@@ -26,6 +26,8 @@ Contractors and service businesses: home builders, general contractors, hauling,
 - Booking: https://calendar.app.google/EPr6vGFuVZ7e7pEa7
 - Website: https://www.chaoticallyorganizedai.com/
 - Inquiry form: https://www.chaoticallyorganizedai.com/intake
+- Published client builds: https://www.chaoticallyorganizedai.com/work
+- Client testimonials: https://www.chaoticallyorganizedai.com/reviews
 
 ## Service area
 

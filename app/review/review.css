@@ -1,0 +1,26 @@
+.tf-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 34px;
+  align-items: start;
+}
+.tf-side {
+  padding: 22px;
+  border: 1px solid #d6dfe8;
+  border-radius: 12px;
+  background: #f8fafc;
+}
+.tf-side h2 {
+  margin: 0 0 14px;
+  color: #06101b;
+  font-size: 1.1rem;
+}
+.tf-side ul { display: grid; gap: 14px; margin: 0 0 18px; padding: 0; list-style: none; }
+.tf-side li strong { display: block; margin-bottom: 3px; color: #0f172a; font-size: 0.95rem; }
+.tf-side li p, .tf-side-note { margin: 0; color: #475569; font-size: 0.9rem; line-height: 1.55; }
+.tf-side-note { margin-top: 12px; }
+.tf-side a { color: #0e7490; font-weight: 600; text-underline-offset: 3px; }
+@media (max-width: 900px) {
+  .tf-page { grid-template-columns: minmax(0, 1fr); }
+}
+      

@@ -19,6 +19,7 @@ const PAGES: Array<[path: string, lastModified: string]> = [
   ["/industries/food-service", "2026-11-30"],
   ["/industries/glass-glazing", "2026-11-30"],
   ["/work", "2026-11-30"],
+  ["/reviews", "2026-11-30"],
   ["/work/aspen-ii-homes", "2026-11-30"],
   ["/work/harbison-standard", "2026-11-30"],
   ["/work/t-m-hauling", "2026-11-30"],

@@ -5,7 +5,8 @@ import { MarketingLayout } from "@/components/marketing/MarketingLayout";
 import { pageMetadata } from "@/lib/metadata";
 import { breadcrumbJsonLd } from "@/lib/schema";
 import { describeInterest } from "@/lib/pricing";
-import { BOOKING_URL, CONTACT, OFFERS, SITE_URL } from "@/lib/site";
+import { BOOKING_URL, CONTACT, GOOGLE_BUSINESS_PROFILE_URL, OFFERS, SITE_URL } from "@/lib/site";
+import "./confirmation.css";
 
 export const metadata: Metadata = {
   ...pageMetadata({
@@ -70,6 +71,33 @@ export default async function IntakeConfirmationPage({ searchParams }: { searchP
           </div>
         </div>
       </div>
+
+      <section className="rv-ask">
+        <div className="rv-ask-inner">
+          <div className="m-section-label">Already a client?</div>
+          <h2 className="m-h2-marketing">
+            Tell the next contractor <span className="m-text-green">what actually changed.</span>
+          </h2>
+          <p className="m-hero-sub" style={{ margin: "0 auto 22px" }}>
+            Two minutes, your own words. Nothing is published until you approve the exact wording,
+            and you can withdraw it whenever you like.
+          </p>
+          <div className="rv-ask-actions">
+            <Link href="/review" className="rv-ask-primary">
+              Leave a testimonial
+            </Link>
+            <a
+              href={GOOGLE_BUSINESS_PROFILE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rv-ask-secondary"
+            >
+              Review us on Google
+            </a>
+          </div>
+        </div>
+      </section>
+
     </MarketingLayout>
   );
 }
