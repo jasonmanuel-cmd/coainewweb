@@ -9,7 +9,7 @@ import { breadcrumbJsonLd } from "@/lib/schema";
 import { BOOKING_URL, CONTACT, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Run My Diagnostic",
+  title: "Book My Audit",
   description:
     "Request the $500 business audit or choose a repair package. Pricing and timing are confirmed before work begins.",
   path: "/intake"
@@ -28,13 +28,13 @@ export default async function IntakePage({
 
   const crumbs = breadcrumbJsonLd([
     { name: "Home", path: "/" },
-    { name: "Growth diagnostic", path: "/intake" }
+    { name: "Business audit", path: "/intake" }
   ]);
 
   const webPage = {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    name: "Run My Diagnostic",
+    name: "Book My Audit",
     url: `${SITE_URL}/intake`
   };
 
@@ -46,7 +46,7 @@ export default async function IntakePage({
       <section className="cl-intake-hero">
         <div className="cl-intake-hero-inner">
           <p className="cl-intake-hero-kicker">Start here</p>
-          <h1>Request a diagnostic.</h1>
+          <h1>Choose your plan. Book your audit.</h1>
           <p className="cl-intake-hero-lede">
             Two short steps. Answer a few questions about your setup, view an optional revenue estimate, then leave
             contact details. Jason reads every request before any work begins.

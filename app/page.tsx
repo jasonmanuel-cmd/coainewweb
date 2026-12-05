@@ -105,6 +105,47 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section className="cl-band coai-solutions-band" id="solutions">
+        <div className="cl-shell cl-section">
+          <p className="cl-kicker">THE AUDIT, THEN THE REPAIR</p>
+          <h2>Start with the audit. Then pick the repair.</h2>
+          <p className="cl-intro">
+            Start with the $500 audit. It is credited toward whichever repair package you choose, and each package is priced in writing after the audit. Submitting an inquiry does not trigger any charge.
+          </p>
+
+          <div className="cl-audit-row">
+            {renderOffer(AUDIT)}
+          </div>
+
+          <div className="cl-three">
+            {PACKAGES.map((o) => renderOffer(o))}
+          </div>
+
+          <div className="coai-ledger" aria-label="Ownership and third-party billing transparency">
+            <div className="coai-ledger-item">
+              <ShieldCheck size={22} aria-hidden="true" />
+              <div>
+                <strong>Accountability before automation</strong>
+                <p>Written scope, hours, usage limits, and payment milestones are confirmed before work begins. No guaranteed rankings or earnings.</p>
+              </div>
+            </div>
+            {THIRD_PARTY_COSTS.map((cost) => (
+              <div className="coai-ledger-item" key={cost.item}>
+                <span className="coai-ledger-cost">{cost.cost}</span>
+                <div>
+                  <strong>{cost.item} · Direct Billing</strong>
+                  <p>Paid directly to {cost.paidTo}. Never marked up or locked inside a shared agency sub-account.</p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <p className="cl-fine">
+            Communications features require applicable customer consent and carrier approval. Additional work outside written scope is quoted separately before execution.
+          </p>
+        </div>
+      </section>
+
       <section className="coai-process-band" id="process">
         <div className="cl-shell cl-section">
           <p className="cl-kicker">HOW WE WORK</p>
@@ -154,7 +195,7 @@ export default function HomePage() {
             <p className="cl-kicker">WEBSITE DIAGNOSTIC</p>
             <h2 id="live-scanner-title">See what search engines and mobile buyers actually hit.</h2>
             <p className="cl-intro">
-              Run a live public markup and mobile speed check on your domain, or compare the baseline examples below before booking a full call-path diagnostic.
+              Run a live public markup and mobile speed check on your domain, or compare the baseline examples below before booking the full call-path audit.
             </p>
           </div>
           <LiveLeakScanner />
@@ -191,46 +232,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="cl-band coai-solutions-band" id="solutions">
-        <div className="cl-shell cl-section">
-          <p className="cl-kicker">THE AUDIT, THEN THE REPAIR</p>
-          <h2>Start with the audit. Then pick the repair.</h2>
-          <p className="cl-intro">
-            Start with the $500 audit. It is credited toward whichever repair package you choose, and each package is priced in writing after the audit. Submitting an inquiry does not trigger any charge.
-          </p>
-
-          <div className="cl-audit-row">
-            {renderOffer(AUDIT)}
-          </div>
-
-          <div className="cl-three">
-            {PACKAGES.map((o) => renderOffer(o))}
-          </div>
-
-          <div className="coai-ledger" aria-label="Ownership and third-party billing transparency">
-            <div className="coai-ledger-item">
-              <ShieldCheck size={22} aria-hidden="true" />
-              <div>
-                <strong>Accountability before automation</strong>
-                <p>Written scope, hours, usage limits, and payment milestones are confirmed before work begins. No guaranteed rankings or earnings.</p>
-              </div>
-            </div>
-            {THIRD_PARTY_COSTS.map((cost) => (
-              <div className="coai-ledger-item" key={cost.item}>
-                <span className="coai-ledger-cost">{cost.cost}</span>
-                <div>
-                  <strong>{cost.item} · Direct Billing</strong>
-                  <p>Paid directly to {cost.paidTo}. Never marked up or locked inside a shared agency sub-account.</p>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <p className="cl-fine">
-            Communications features require applicable customer consent and carrier approval. Additional work outside written scope is quoted separately before execution.
-          </p>
-        </div>
-      </section>
 
       <section className="coai-area-band" id="service-area">
         <div className="cl-shell cl-section cl-split">
@@ -254,7 +255,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="cl-shell cl-section" id="faq">
+      <section className="cl-shell cl-section coai-faq-section" id="faq">
         <p className="cl-kicker">QUESTIONS</p>
         <h2>Know what you&apos;re buying.</h2>
         <p className="cl-intro">
@@ -272,7 +273,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="cl-band" id="callback">
+      <section className="cl-band coai-callback-band" id="callback">
         <div className="cl-shell cl-section cl-split">
           <div>
             <p className="cl-kicker">PREFER A PHONE CALL?</p>

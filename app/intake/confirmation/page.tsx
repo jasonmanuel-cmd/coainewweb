@@ -10,7 +10,7 @@ import "./confirmation.css";
 
 export const metadata: Metadata = {
   ...pageMetadata({
-    title: "Diagnostic Submitted",
+    title: "Request Submitted",
     description: "Your request was received. Jason will confirm eligibility, scope, and timing before work begins.",
     path: "/intake/confirmation"
   }),
@@ -23,7 +23,7 @@ export default async function IntakeConfirmationPage({ searchParams }: { searchP
   const interest = describeInterest(params.pkg) ?? describeInterest("website");
   const crumbs = breadcrumbJsonLd([
     { name: "Home", path: "/" },
-    { name: "Growth diagnostic", path: "/intake" },
+    { name: "Business audit", path: "/intake" },
     { name: "Confirmation", path: "/intake/confirmation" }
   ]);
 

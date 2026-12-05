@@ -27,7 +27,7 @@ export function RevampNavbar() {
             <span>{CONTACT.phoneDisplay}</span>
           </a>
           <Link className="cl-button" href="/intake">
-            Start Diagnostic <ArrowRight size={15} aria-hidden="true" />
+            Book My Audit <ArrowRight size={15} aria-hidden="true" />
           </Link>
         </div>
       </nav>

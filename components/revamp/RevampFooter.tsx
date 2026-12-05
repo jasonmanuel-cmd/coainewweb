@@ -54,7 +54,7 @@ export function RevampFooter() {
         <div className="cl-footer-bottom">
           <p>© {new Date().getFullYear()} {LEGAL_NAME}. All client systems built for clear ownership.</p>
           <p>
-            <Link href="/about">About</Link> · <Link href="/intake">Diagnostic</Link> · <Link href="/privacy">Privacy</Link> ·{" "}
+            <Link href="/about">About</Link> · <Link href="/intake">Book an audit</Link> · <Link href="/privacy">Privacy</Link> ·{" "}
             <Link href="/terms">Terms</Link> · <Link href="/cookies">Cookies</Link> ·{" "}
             <Link href="/sms-terms">SMS terms</Link> · <Link href="/ai-disclosure">AI disclosure</Link>
           </p>
