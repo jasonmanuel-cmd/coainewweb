@@ -10,7 +10,7 @@ import "./confirmation.css";
 
 export const metadata: Metadata = {
   ...pageMetadata({
-    title: "Diagnostic Submitted",
+    title: "Request Submitted",
     description: "Your request was received. Jason will confirm eligibility, scope, and timing before work begins.",
     path: "/intake/confirmation"
   }),
@@ -23,14 +23,14 @@ export default async function IntakeConfirmationPage({ searchParams }: { searchP
   const interest = describeInterest(params.pkg) ?? describeInterest("website");
   const crumbs = breadcrumbJsonLd([
     { name: "Home", path: "/" },
-    { name: "Growth diagnostic", path: "/intake" },
+    { name: "Business audit", path: "/intake" },
     { name: "Confirmation", path: "/intake/confirmation" }
   ]);
 
   const webPage = {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    name: "Diagnostic Submission Confirmation",
+    name: "Audit Submission Confirmation",
     url: `${SITE_URL}/intake/confirmation`
   };
 
@@ -46,11 +46,11 @@ export default async function IntakeConfirmationPage({ searchParams }: { searchP
           <h1>
             You&apos;re in.
             <br />
-            <span className="m-text-green">{buildInquiry ? "We have your build inquiry." : "We have your diagnostic request."}</span>
+            <span className="m-text-green">{buildInquiry ? "We have your build inquiry." : "We have your audit request."}</span>
           </h1>
           <p className="m-hero-sub">
             Jason will review your request and confirm eligibility, scope, and timing before work begins.
-            {buildInquiry ? ` No purchase or appointment has been made. ${interest?.name} is ${interest?.priceLine}, after scope approval.` : ` The diagnostic is ${OFFERS.scorecard.price}; ${OFFERS.scorecard.alt}. Timing is confirmed before work begins.`}
+            {buildInquiry ? ` No purchase or appointment has been made. ${interest?.name}: ${interest?.priceLine}.` : ` The audit is ${OFFERS.scorecard.price}. ${OFFERS.scorecard.alt}. Timing is confirmed before work begins.`}
           </p>
           <p className="m-hero-sub">
             For a time-sensitive question, call or email directly.

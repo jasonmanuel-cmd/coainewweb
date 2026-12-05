@@ -520,7 +520,10 @@ export function isBuildInterest(value: string | undefined | null): boolean {
 
 /** Human description of an intake interest, for confirmation copy. */
 export function describeInterest(value: string | undefined | null): { name: string; priceLine: string } | null {
-  if (value === "3") return { name: "Intelligent Business Infrastructure", priceLine: "from $4,997 + $597–$997/month" };
-  if (value === "2" || value === "1" || value === "website") return { name: "COAI Revenue Engine", priceLine: "$1,997 + $297/month" };
+  const AFTER_AUDIT = "priced in writing after your audit";
+  if (value === "1" || value === "missed-call") return { name: "Missed-Call Text-Back + CRM", priceLine: AFTER_AUDIT };
+  if (value === "2" || value === "organization") return { name: "Business Organization CRM", priceLine: AFTER_AUDIT };
+  if (value === "3" || value === "presence") return { name: "Online Presence & Local Search", priceLine: AFTER_AUDIT };
+  if (value === "website") return { name: "Custom Website Build", priceLine: "$1,997" };
   return null;
 }

@@ -72,10 +72,10 @@ describe("local pages keep the published offer honest", () => {
     expect(allCopy).not.toMatch(/rank(?:s|ing)?\s+(?:number\s+one|#1|first)/i);
   });
 
-  it("states the $200 diagnostic price where the diagnostic is offered", () => {
+  it("states the $500 audit price where the audit is offered", () => {
     for (const place of PLACES) {
       const text = [place.description, ...place.faqs.flat()].join(" ");
-      expect(text, place.slug).toContain("$200");
+      expect(text, place.slug).toContain("$500");
     }
   });
 

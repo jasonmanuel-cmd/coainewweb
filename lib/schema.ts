@@ -77,7 +77,7 @@ export function organizationJsonLd(): Graph {
           email: CONTACT.email,
           availableLanguage: "English"
         },
-        priceRange: "From $200"
+        priceRange: "From $500"
       },
       {
         "@type": "Person",
@@ -170,28 +170,26 @@ export function pricingCatalogJsonLd(): WithContext<OfferCatalog> {
 }
 
 /**
- * OfferCatalog for the home page's three solutions, built from LAUNCH_OFFERS so structured
- * data cannot disagree with the visible prices. A trailing "+" means "from", so it becomes
- * a minimum price instead of a fixed one.
+ * OfferCatalog for the home page's audit and three repair packages, built from LAUNCH_OFFERS so structured
+ * data cannot disagree with the visible prices.
  */
 export function launchOfferCatalogJsonLd(): WithContext<OfferCatalog> {
   return {
     "@context": "https://schema.org",
     "@type": "OfferCatalog",
-    name: "COAI business infrastructure solutions",
+    name: "COAI business audit and repair packages",
     url: `${SITE_URL}/#solutions`,
     itemListElement: LAUNCH_OFFERS.map((offer) => {
+      // Only the audit has a published price. Packages are quoted after it, so they carry no
+      // price at all rather than a number the business has not set.
       const amount = Number(offer.price.replace(/[^0-9]/g, ""));
-      const isFrom = offer.price.endsWith("+");
+      const hasPrice = amount > 0;
       return {
         "@type": "Offer" as const,
         name: offer.name,
-        description: `${offer.description} ${offer.billing}`,
+        description: `${offer.description} ${offer.billing}.`,
         url: `${SITE_URL}/#${offer.id}`,
-        priceCurrency: "USD",
-        ...(isFrom
-          ? { priceSpecification: { "@type": "PriceSpecification" as const, minPrice: amount, priceCurrency: "USD" } }
-          : { price: String(amount) }),
+        ...(hasPrice ? { price: String(amount), priceCurrency: "USD" } : {}),
         itemOffered: {
           "@type": "Service" as const,
           name: offer.name,

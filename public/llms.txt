@@ -35,11 +35,12 @@ Primary: Bakersfield, Delano, Shafter, Tehachapi and the rest of Kern County, Ca
 
 Diagnostics, builds, integrations and maintenance are delivered remotely, so clients elsewhere in California and the United States are served nationwide. There is no walk-in office; the business is a service-area business.
 
-## Three solutions and prices
+## The audit and three repair packages
 
-- Digital Diagnostic & Repair: $200 diagnostic. If the client approves the agreed repair scope, the remaining $300 is due on completion, $500 total. Includes a website-to-quote and mobile journey test, a local visibility and listing consistency review, competitor comparison with prioritized findings, and a documented retest.
-- COAI Revenue Engine: $1,997 implementation plus $297/month management. Includes scoped website modernization and search foundations, centralized lead capture and CRM integration, missed-call recovery and approved follow-up workflows, monitoring, reporting and defined monthly maintenance.
-- Intelligent Business Infrastructure: from $4,997 implementation plus $597 to $997/month management. Includes the Revenue Engine capabilities, AI receptionist and appointment routing where appropriate, scoped business workflows and integrations, and operational reporting.
+- Business Audit: $500, credited toward the repair package the client chooses. Includes a website-to-quote and mobile journey test, a local visibility and listing consistency review, competitor comparison, and prioritized findings in writing. The client keeps the report whether or not they hire COAI.
+- Missed-Call Text-Back + CRM: an automatic text to callers the business missed, and a CRM to manage missed calls and see the activity. Priced in writing after the audit.
+- Business Organization CRM: a CRM that organizes customers, appointments and paperwork, so scheduling, records and follow-up live in one place. Priced in writing after the audit.
+- Online Presence & Local Search: website, Facebook and Google Business Profile optimization for SEO, AEO and GEO, plus making the business information consistent everywhere it appears online. Priced in writing after the audit.
 
 Submitting an inquiry does not trigger a charge. Scope, usage limits, third-party costs, ownership and timing are confirmed in writing before work begins.
 
@@ -59,17 +60,23 @@ These are paid by the client directly to the provider, in the client's own accou
 
 ## Questions and answers
 
-Q: Can I start with just the diagnostic?
-A: Yes. The diagnostic is $200. If you choose the agreed repair scope, the remaining $300 is due on completion. Additional work is quoted separately.
+Q: Can I start with just the audit?
+A: Yes. The audit is $500 and the written findings are yours either way. If you choose a repair package, the $500 is credited toward it.
+
+Q: Which repair package do I need?
+A: The audit decides. It shows whether the leak is missed calls, disorganized customers and paperwork, or how you appear online, and we recommend the package that fits. Some businesses need more than one.
+
+Q: What do the packages cost?
+A: Each package is scoped and priced in writing after your audit, so the number matches your business. Nothing starts until you approve it in writing.
 
 Q: Do I have to replace my website?
 A: No. We assess your existing site and tools first. We reuse working infrastructure wherever practical.
 
-Q: What is included in monthly management?
-A: The written scope defines monitoring, reporting, support hours and usage limits. Third-party charges and additional work are disclosed before you commit.
+Q: Is there a monthly fee?
+A: Some packages include ongoing management or software costs. They are written into the scope and price you approve before work starts, with third-party charges disclosed. Nothing recurs without your agreement.
 
 Q: Will this guarantee more sales?
-A: No. We test and document the systems we implement. Results depend on demand, customer behavior, your offer and your team's follow-up.
+A: No. We test and document the systems we implement. Results depend on demand, customer behavior, your offer and your team's follow-up. We do not promise rankings or AI recommendations.
 
 Q: Who owns the systems and data?
 A: Your business data and account access remain yours. The agreement specifies ownership of deliverables, third-party licenses, reusable COAI technology and the handoff process.

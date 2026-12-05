@@ -32,7 +32,7 @@ export function LocalHero({
                 Check my site free
               </Link>
               <Link href="/intake" className="m-btn-ghost">
-                Request the $200 diagnostic
+                Request the $500 audit
               </Link>
               <a href={`tel:${CONTACT.phoneE164}`} className="m-btn-ghost">
                 Call {CONTACT.phoneDisplay}
@@ -126,7 +126,7 @@ export function ClosingCta({ heading, body }: { heading: ReactNode; body: string
       <p>{body}</p>
       <div className="m-cta-row">
         <Link href="/intake" className="m-btn-primary">
-          Request the $200 diagnostic
+          Request the $500 audit
         </Link>
         <Link href="/check" className="m-btn-ghost">
           Run the free site check

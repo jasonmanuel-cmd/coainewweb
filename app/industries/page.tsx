@@ -68,7 +68,7 @@ export default function IndustriesIndexPage() {
             Not sure which one you are? <span className="m-text-green">Start with the check.</span>
           </>
         }
-        body="The free site check reads your public markup and mobile speed. The $200 diagnostic covers the parts software cannot see: the phone, the follow-up and the listings."
+        body="The free site check reads your public markup and mobile speed. The $500 audit covers the parts software cannot see: the phone, the follow-up and the listings."
       />
     </MarketingLayout>
   );

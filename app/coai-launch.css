@@ -2719,3 +2719,86 @@ dialog.cl-intro video { width: 100%; height: 100%; object-fit: contain; position
 .cl-light .m-bottom-cta p {
   color: #cbd5e1;
 }
+
+/* Audit sits on its own row above the three repair packages. */
+.cl-audit-row {
+  margin-top: 32px;
+}
+
+.cl-audit-row + .cl-three {
+  margin-top: 22px;
+}
+
+.cl-audit-row .cl-card {
+  max-width: none;
+}
+
+/* Color pass: every light section gets its own tint instead of the same near-white. */
+.coai-launch {
+  --cl-sky: #dcecf7;
+  --cl-mint: #dff4ec;
+  --cl-sand: #fdeedd;
+}
+
+.coai-solutions-band {
+  background:
+    radial-gradient(900px 420px at 10% 0%, rgba(34, 211, 238, 0.24), transparent 62%),
+    radial-gradient(720px 380px at 94% 10%, rgba(249, 115, 22, 0.17), transparent 62%),
+    linear-gradient(180deg, var(--cl-sky) 0%, #eaf3f9 58%, var(--cl-paper) 100%);
+}
+
+.coai-process-band {
+  background:
+    radial-gradient(700px 320px at 88% 0%, rgba(249, 115, 22, 0.12), transparent 64%),
+    linear-gradient(180deg, #fff7ee 0%, var(--cl-sand) 100%);
+  border-bottom-color: #f1d6b8;
+}
+
+.coai-work-section {
+  background:
+    radial-gradient(800px 360px at 4% 0%, rgba(14, 116, 144, 0.14), transparent 62%),
+    linear-gradient(180deg, #eef4fa 0%, #deebf6 100%);
+}
+
+.coai-calc-section {
+  background: var(--cl-mint);
+  box-shadow: 0 0 0 100vmax var(--cl-mint);
+  clip-path: inset(0 -100vmax);
+}
+
+.coai-area-band {
+  background:
+    radial-gradient(760px 340px at 92% 100%, rgba(52, 211, 153, 0.2), transparent 62%),
+    linear-gradient(180deg, #e3f4f1 0%, #f1faf7 100%);
+  border-color: #c5e6dd;
+}
+
+.coai-faq-section {
+  background: #fdf3e7;
+  box-shadow: 0 0 0 100vmax #fdf3e7;
+  clip-path: inset(0 -100vmax);
+}
+
+.coai-callback-band {
+  background:
+    radial-gradient(760px 340px at 8% 100%, rgba(34, 211, 238, 0.2), transparent 62%),
+    radial-gradient(640px 320px at 96% 0%, rgba(249, 115, 22, 0.16), transparent 64%),
+    linear-gradient(180deg, var(--cl-sky) 0%, #e9f1f8 100%);
+}
+
+/* A colored edge on each offer so the four plans read as four different things. */
+.cl-audit-row .cl-card {
+  border-top: 4px solid var(--cl-orange-bright);
+}
+
+.cl-three .cl-card:nth-child(1) {
+  border-top: 4px solid var(--cl-teal);
+}
+
+.cl-three .cl-card:nth-child(2) {
+  border-top: 4px solid var(--cl-emerald);
+}
+
+.cl-three .cl-card:nth-child(3) {
+  border-top: 4px solid var(--cl-cyan);
+}

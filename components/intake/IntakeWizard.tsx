@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { SmsConsentField } from "@/components/forms/SmsConsentField";
 import { TurnstileField } from "@/components/security/TurnstileField";
+import { LAUNCH_OFFERS } from "@/lib/coai-launch";
 import { describeInterest, isBuildInterest } from "@/lib/pricing";
 import { CONTACT, GOOGLE_BUSINESS_PROFILE_URL, OFFERS } from "@/lib/site";
 
@@ -52,8 +53,11 @@ const WEBSITE_OPTIONS = [
 ];
 
 export function IntakeWizard({ packageInterest }: IntakeWizardProps) {
-  const buildInquiry = isBuildInterest(packageInterest);
-  const interest = describeInterest(packageInterest);
+  // The plan starts from ?pkg= and can be changed on the form, so the form offers the same four
+  // plans as the home page: the audit ("") and the three repair packages ("1", "2", "3").
+  const [plan, setPlan] = useState(packageInterest ?? "");
+  const buildInquiry = isBuildInterest(plan);
+  const interest = describeInterest(plan);
   const router = useRouter();
   const [sessionId, setSessionId] = useState(newSessionId);
   const [step, setStep] = useState(1);
@@ -104,8 +108,8 @@ export function IntakeWizard({ packageInterest }: IntakeWizardProps) {
   }, []);
 
   useEffect(() => {
-    trackEvent("intake_start", { intent: buildInquiry ? "build" : "scorecard" });
-  }, [buildInquiry]);
+    trackEvent("intake_start", { intent: isBuildInterest(packageInterest) ? "build" : "scorecard" });
+  }, [packageInterest]);
 
   const goStep = useCallback((n: number) => {
     trackEvent("intake_step", { step: n });
@@ -124,7 +128,7 @@ export function IntakeWizard({ packageInterest }: IntakeWizardProps) {
     const form = e.currentTarget;
     const fd = new FormData(form);
     fd.set("form_type", buildInquiry ? "build_inquiry" : "diagnostic_intake");
-    if (packageInterest) fd.set("package_interest", packageInterest);
+    if (plan) fd.set("package_interest", plan);
     fd.set("industry", data.industry);
     fd.set("website_type", data.website);
     fd.set("missed_calls", String(data.calls));
@@ -172,7 +176,7 @@ export function IntakeWizard({ packageInterest }: IntakeWizardProps) {
 
     finishSubmission("intake");
     trackEvent("intake_submit", { intent: buildInquiry ? "build" : "scorecard" });
-    router.push(`/intake/confirmation?session=${encodeURIComponent(sessionId)}${buildInquiry ? "&intent=build" : ""}${buildInquiry && packageInterest ? `&pkg=${encodeURIComponent(packageInterest)}` : ""}`);
+    router.push(`/intake/confirmation?session=${encodeURIComponent(sessionId)}${buildInquiry ? "&intent=build" : ""}${buildInquiry && plan ? `&pkg=${encodeURIComponent(plan)}` : ""}`);
   }
 
   const step1Complete = Boolean(data.industry && data.website);
@@ -234,6 +238,25 @@ export function IntakeWizard({ packageInterest }: IntakeWizardProps) {
             </p>
 
             <div className="m-intake-field-group">
+              <label className="m-field-label">Which plan are you asking about?</label>
+              <div className="m-choice-grid" role="radiogroup" aria-label="Plan">
+                {LAUNCH_OFFERS.map((offer) => (
+                  <button
+                    key={offer.id}
+                    type="button"
+                    role="radio"
+                    aria-checked={plan === offer.pkg}
+                    onClick={() => setPlan(offer.pkg)}
+                    className={`m-choice-card ${plan === offer.pkg ? "m-selected" : ""}`}
+                  >
+                    <span className="m-c-title">{offer.name}</span>
+                    <span className="m-c-sub">{offer.pkg ? offer.billing : `${offer.price} · ${offer.billing}`}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="m-intake-field-group">
               <label className="m-field-label">What type of business?</label>
               <div className="m-choice-grid">
                 {INDUSTRY_OPTIONS.map((opt) => (
@@ -277,7 +300,7 @@ export function IntakeWizard({ packageInterest }: IntakeWizardProps) {
             </button>
 
             <button type="button" className={buildInquiry ? "m-btn-next m-btn-next--block" : "m-btn-back"} disabled={!step1Complete} onClick={() => goStep(3)}>
-              {buildInquiry ? "Continue to my build inquiry →" : "Skip the estimate and request my diagnostic"}
+              {buildInquiry ? "Continue to my build inquiry →" : "Skip the estimate and request my audit"}
             </button>
 
             {/* Trust bar */}

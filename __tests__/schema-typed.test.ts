@@ -11,17 +11,22 @@ describe("home offer catalog (typed with schema-dts)", () => {
     expect(offers.map((o) => o.name)).toEqual(LAUNCH_OFFERS.map((o) => o.name));
   });
 
-  it("states USD prices that match the visible ones: fixed price, or a minimum for '+' offers", () => {
-    const [diagnostic, engine, infrastructure] = offers;
-    expect(diagnostic).toMatchObject({ price: "500", priceCurrency: "USD" });
-    expect(engine).toMatchObject({ price: "1997", priceCurrency: "USD" });
-    expect(infrastructure.price).toBeUndefined();
-    expect(infrastructure.priceSpecification).toMatchObject({ minPrice: 4997, priceCurrency: "USD" });
+  it("publishes the audit price and no invented price for the three packages", () => {
+    const [audit, ...packages] = offers;
+    expect(audit).toMatchObject({ price: "500", priceCurrency: "USD" });
+    expect(packages).toHaveLength(3);
+    for (const pkg of packages) {
+      expect(pkg.price).toBeUndefined();
+      expect(pkg.priceSpecification).toBeUndefined();
+    }
   });
 
-  it("keeps the recurring management fee in the description, where visitors see it", () => {
-    expect(offers[1].description).toContain("$297/month");
-    expect(offers[2].description).toContain("$597–$997/month");
+  it("names the three repair packages the owner asked for", () => {
+    expect(offers.slice(1).map((o) => o.name)).toEqual([
+      "Missed-Call Text-Back + CRM",
+      "Business Organization CRM",
+      "Online Presence & Local Search"
+    ]);
   });
 });
 
