@@ -130,7 +130,7 @@ export default async function IndustryPage({ params }: { params: Promise<Params>
             Find out what your site is <span className="m-text-green">actually doing.</span>
           </>
         }
-        body="The $200 diagnostic produces written findings for your business, and the report is yours whether or not you hire us for the repairs."
+        body="The $500 audit produces written findings for your business, and the report is yours whether or not you hire us for the repairs. If you do, the $500 is credited toward the package."
       />
     </MarketingLayout>
   );

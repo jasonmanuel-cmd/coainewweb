@@ -69,7 +69,7 @@ export default async function WorkCasePage({ params }: { params: Promise<Params>
               Open the live site
             </a>
             <Link href="/intake" className="m-btn-ghost">
-              Request the $200 diagnostic
+              Request the $500 audit
             </Link>
             <Link href="/check" className="m-btn-ghost">
               Check my own site
@@ -128,7 +128,7 @@ export default async function WorkCasePage({ params }: { params: Promise<Params>
             Want this kind of build for <span className="m-text-green">your business?</span>
           </>
         }
-        body="The diagnostic is $200 and produces written findings. If a build like this is the right answer, it is scoped and priced before anything starts."
+        body="The audit is $500 and produces written findings. If a build like this is the right answer, it is scoped and priced before anything starts."
       />
     </MarketingLayout>
   );

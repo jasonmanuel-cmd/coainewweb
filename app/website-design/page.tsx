@@ -17,7 +17,7 @@ import { breadcrumbJsonLd, faqPageJsonLd, launchOfferCatalogJsonLd, serviceJsonL
 export const metadata: Metadata = pageMetadata({
   title: "Website Design for Kern County Service Businesses",
   description:
-    "Call-first websites for Kern County trades and service businesses. Custom code you own, tested contact paths, and a $200 diagnostic before anyone proposes a rebuild.",
+    "Call-first websites for Kern County trades and service businesses. Custom code you own, tested contact paths, and a $500 audit before anyone proposes a rebuild.",
   path: "/website-design",
   modified: "2026-11-30"
 });
@@ -29,7 +29,7 @@ const HUB_FAQS: [string, string][] = [
   ],
   [
     "What does a site cost?",
-    "The diagnostic is $200, with a further $300 for the agreed repairs, $500 total. A full custom build is the COAI Revenue Engine at $1,997 plus $297 a month for management. Third-party hosting and phone service are paid directly by you, in your own accounts."
+    "The audit is $500 and is credited toward the repair package you choose. Each package is priced in writing after the audit. Third-party hosting and phone service are paid directly by you, in your own accounts."
   ],
   [
     "Why do you lead with a diagnostic instead of a proposal?",
@@ -80,8 +80,8 @@ export default function WebsiteDesignPage() {
             with Google, markup that never names the town the business serves.
           </p>
           <p>
-            So the first step is a $200 diagnostic with findings in writing. If you approve the repairs, they are $300
-            more, due on completion. If the honest answer is that the site needs replacing, that is a separate scope and
+            So the first step is a $500 audit with findings in writing. If you go ahead with a repair package, the $500 is
+            credited toward it. If the honest answer is that the site needs replacing, that is a separate scope and
             you get the number before anyone starts.
           </p>
         </div>
@@ -155,7 +155,7 @@ export default function WebsiteDesignPage() {
             Start with findings, <span className="m-text-green">not a pitch.</span>
           </>
         }
-        body="The diagnostic is $200 and you keep the report whether or not you hire us for the repairs."
+        body="The audit is $500 and you keep the report whether or not you hire us for the repairs."
       />
     </MarketingLayout>
   );

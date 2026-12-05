@@ -11,7 +11,7 @@ import { BOOKING_URL, CONTACT, SITE_URL } from "@/lib/site";
 export const metadata: Metadata = pageMetadata({
   title: "Run My Diagnostic",
   description:
-    "Request the $200 digital diagnostic or discuss a scoped COAI implementation. Pricing and timing are confirmed before work begins.",
+    "Request the $500 business audit or choose a repair package. Pricing and timing are confirmed before work begins.",
   path: "/intake"
 });
 

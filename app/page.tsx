@@ -25,14 +25,47 @@ import { LAUNCH_FAQS, LAUNCH_OFFERS } from "@/lib/coai-launch";
 import { launchFaqJsonLd, launchOfferCatalogJsonLd } from "@/lib/schema";
 import { BOOKING_URL, CONTACT, THIRD_PARTY_COSTS } from "@/lib/site";
 
-const CORE_OFFER_ID = "revenue-engine";
+const CORE_OFFER_ID = "audit";
 
 export const metadata: Metadata = {
   title: "Intelligent Business Infrastructure for Bakersfield Service Businesses",
   description:
-    "COAI finds and repairs gaps in websites, customer inquiries and follow-up. Three clear solutions for Bakersfield, Kern County and nationwide service businesses.",
+    "COAI finds and repairs gaps in websites, customer inquiries and follow-up. A $500 audit, then three repair packages, for Bakersfield, Kern County and nationwide service businesses.",
   alternates: { canonical: "/" }
 };
+
+type Offer = (typeof LAUNCH_OFFERS)[number];
+const [AUDIT, ...PACKAGES] = LAUNCH_OFFERS;
+
+function renderOffer(o: Offer) {
+  return (
+    <article
+      className={`cl-card${o.id === CORE_OFFER_ID ? " cl-core" : ""}`}
+      key={o.id}
+      id={o.id}
+    >
+      <p className="cl-stage">
+        {o.stage}
+        {o.id === CORE_OFFER_ID ? " · Start here" : ""}
+      </p>
+      <h3>{o.name}</h3>
+      <strong className="cl-price">{o.price}</strong>
+      <p className="cl-billing">{o.billing}</p>
+      <p>{o.description}</p>
+      <ul>
+        {o.includes.map((i) => (
+          <li key={i}>
+            <Check size={17} aria-hidden="true" />
+            <span>{i}</span>
+          </li>
+        ))}
+      </ul>
+      <Link className="cl-button" href={o.pkg ? `/intake?pkg=${o.pkg}` : "/intake"}>
+        {o.cta} <ArrowRight size={17} aria-hidden="true" />
+      </Link>
+    </article>
+  );
+}
 
 export default function HomePage() {
   return (
@@ -160,40 +193,18 @@ export default function HomePage() {
 
       <section className="cl-band coai-solutions-band" id="solutions">
         <div className="cl-shell cl-section">
-          <p className="cl-kicker">THREE SOLUTIONS</p>
-          <h2>Clear scope. Transparent pricing.</h2>
+          <p className="cl-kicker">THE AUDIT, THEN THE REPAIR</p>
+          <h2>Start with the audit. Then pick the repair.</h2>
           <p className="cl-intro">
-            Start with a $200 diagnostic or discuss an implementation sized for your team. Submitting an inquiry does not trigger any charge.
+            Start with the $500 audit. It is credited toward whichever repair package you choose, and each package is priced in writing after the audit. Submitting an inquiry does not trigger any charge.
           </p>
 
+          <div className="cl-audit-row">
+            {renderOffer(AUDIT)}
+          </div>
+
           <div className="cl-three">
-            {LAUNCH_OFFERS.map((o) => (
-              <article
-                className={`cl-card${o.id === CORE_OFFER_ID ? " cl-core" : ""}`}
-                key={o.id}
-                id={o.id}
-              >
-                <p className="cl-stage">
-                  {o.stage}
-                  {o.id === CORE_OFFER_ID ? " · Core Offer" : ""}
-                </p>
-                <h3>{o.name}</h3>
-                <strong className="cl-price">{o.price}</strong>
-                <p className="cl-billing">{o.billing}</p>
-                <p>{o.description}</p>
-                <ul>
-                  {o.includes.map((i) => (
-                    <li key={i}>
-                      <Check size={17} aria-hidden="true" />
-                      <span>{i}</span>
-                    </li>
-                  ))}
-                </ul>
-                <Link className="cl-button" href={o.pkg ? `/intake?pkg=${o.pkg}` : "/intake"}>
-                  {o.cta} <ArrowRight size={17} aria-hidden="true" />
-                </Link>
-              </article>
-            ))}
+            {PACKAGES.map((o) => renderOffer(o))}
           </div>
 
           <div className="coai-ledger" aria-label="Ownership and third-party billing transparency">
@@ -247,7 +258,7 @@ export default function HomePage() {
         <p className="cl-kicker">QUESTIONS</p>
         <h2>Know what you&apos;re buying.</h2>
         <p className="cl-intro">
-          The diagnostic is $200, and the $300 for agreed repairs is only due on completion, so a start costs $200.
+          The audit is $500 and the written findings are yours either way. If you go ahead with a repair package, the $500 is credited toward it.
           Monthly management, third-party costs and any work outside the written scope are agreed before they are billed.
           No engagement guarantees sales, rankings or AI recommendations.
         </p>

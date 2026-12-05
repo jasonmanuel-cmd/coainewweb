@@ -70,12 +70,12 @@ export const OFFERS = {
   /** Entry point — qualify the business and show real leaks before proposing a build. */
   scorecard: {
     stage: "Find the leak",
-    name: "Digital Diagnostic & Repair",
-    price: "$200 diagnostic",
-    alt: "$300 for agreed repairs, $500 total",
-    turnaround: "7–14 days for diagnostic and agreed repairs, subject to access",
+    name: "Business Audit",
+    price: "$500",
+    alt: "Credited toward the repair package you choose",
+    turnaround: "7–14 days for the audit, subject to access",
     summary:
-      "An evidence-backed diagnostic of the customer journey with prioritized findings and optional agreed repairs."
+      "An evidence-backed audit of the customer journey, listings and website with prioritized findings in writing. The fee is credited toward a repair package."
   },
   /** Foundation — the custom website every package is built on. */
   website: {

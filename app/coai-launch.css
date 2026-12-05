@@ -2719,3 +2719,16 @@ dialog.cl-intro video { width: 100%; height: 100%; object-fit: contain; position
 .cl-light .m-bottom-cta p {
   color: #cbd5e1;
 }
+
+/* Audit sits on its own row above the three repair packages. */
+.cl-audit-row {
+  margin-top: 32px;
+}
+
+.cl-audit-row + .cl-three {
+  margin-top: 22px;
+}
+
+.cl-audit-row .cl-card {
+  max-width: none;
+}

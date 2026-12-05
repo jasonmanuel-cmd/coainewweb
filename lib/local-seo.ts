@@ -41,13 +41,13 @@ export const PLACES: Place[] = [
     label: "Bakersfield, CA",
     title: "Website Design in Bakersfield, CA",
     description:
-      "Call-first websites, local schema and missed-call recovery for Bakersfield service businesses. The diagnostic is $200 and the findings are written down.",
+      "Call-first websites, local schema and missed-call recovery for Bakersfield service businesses. The audit is $500 and the findings are written down.",
     intro:
       "COAI is based in Bakersfield. We build call-first websites and connect the phone, the forms and the follow-up around them for trades and service businesses across the 661.",
     body: [
       "Bakersfield is the county seat and the largest market in Kern County, so most local search traffic in the county starts here. Oil and gas, agriculture, logistics and construction all still run on phone calls, and the businesses that win are the ones a buyer can reach in two taps.",
       "The problem is rarely the design. It is routing: a phone number buried under a template menu, a form that emails nobody, a schedule that only exists in one person's head. We test the path from search result to answered call, then fix the parts that break.",
-      "If you want an outside read before you spend money, the live check on our site reads your public markup and mobile speed in about a minute. It does not replace the $200 diagnostic, which also covers the call path, listing consistency and Google Business Profile."
+      "If you want an outside read before you spend money, the live check on our site reads your public markup and mobile speed in about a minute. It does not replace the $500 audit, which also covers the call path, listing consistency and Google Business Profile."
     ],
     industries: ["home-builders", "hauling", "food-service", "glass-glazing"],
     nearby: ["delano", "shafter", "tehachapi", "kern-county"],
@@ -62,7 +62,7 @@ export const PLACES: Place[] = [
         `Scope comes first. Once access and content are ready, a build typically lands in about ${DELIVERY_TIMELINE}. Anything outside the written scope is quoted before it starts.`
       ],
       [
-        "What does the $200 diagnostic actually include?",
+        "What does the $500 audit actually include?",
         "A website-to-quote and mobile journey test, a local visibility and listing consistency review, a comparison against competitors, prioritized findings, and a documented retest if you approve the repairs."
       ]
     ]
@@ -74,13 +74,13 @@ export const PLACES: Place[] = [
     label: "Delano, CA",
     title: "Website Design in Delano, CA",
     description:
-      "Websites and missed-call recovery for Delano businesses in Kern County's grape and citrus country. A $200 diagnostic first, repairs only if you approve them.",
+      "Websites and missed-call recovery for Delano businesses in Kern County's grape and citrus country. A $500 audit first, repairs only if you approve them.",
     intro:
       "Delano runs on relationships and word of mouth. A website should make the next call easier, not act as a brochure nobody opens on a phone.",
     body: [
       "Delano sits in the middle of Kern County's table grape and citrus country, and much of the local economy moves through family operations, farm services and trucking. Buyers here still check a business on a phone, often while standing in a field or beside a truck, and a site that takes six seconds to load has already lost them.",
       "The Delano sites we review fail in the same few ways: a carousel that pushes the phone number below the fold, a tap-to-call link that is only a line of text, and no local business markup, so search engines have to guess which town the business actually serves.",
-      "Our work starts with the $200 diagnostic. You get the findings in writing, including what to fix yourself if you would rather not hire us for the repairs."
+      "Our work starts with the $500 audit. You get the findings in writing, including what to fix yourself if you would rather not hire us for the repairs."
     ],
     industries: ["hauling", "food-service", "home-builders"],
     nearby: ["bakersfield", "shafter", "kern-county"],
@@ -96,7 +96,7 @@ export const PLACES: Place[] = [
       ],
       [
         "What is the difference between the diagnostic and the build?",
-        "The diagnostic is $200 and produces written findings plus agreed repairs for a further $300. A full build is a separate scope: the COAI Revenue Engine is $1,997 plus $297 a month for management."
+        "The audit is $500 and produces written findings, credited toward the repair package you choose. Each package is priced in writing after the audit."
       ]
     ]
   },
@@ -129,7 +129,7 @@ export const PLACES: Place[] = [
       ],
       [
         "How do I know what it costs before I commit?",
-        "The diagnostic is $200 and the agreed repairs are $300 more, due on completion. Any larger build is scoped and priced in writing first, and third-party costs such as hosting and phone service are listed before signature."
+        "The audit is $500 and is credited toward a package if you go ahead. Every package is scoped and priced in writing first, and third-party costs such as hosting and phone service are listed before signature."
       ]
     ]
   },
@@ -162,7 +162,7 @@ export const PLACES: Place[] = [
       ],
       [
         "What does it cost to find out?",
-        "The diagnostic is $200 and produces written findings. Agreed repairs are a further $300, due on completion. Two Tehachapi builds are published with their live URLs on our work page, so you can visit them yourself rather than take our word for it."
+        "The audit is $500 and produces written findings, credited toward a package if you go ahead. Two Tehachapi builds are published with their live URLs on our work page, so you can visit them yourself rather than take our word for it."
       ]
     ]
   },
@@ -195,7 +195,7 @@ export const PLACES: Place[] = [
       ],
       [
         "Do you charge differently for county-wide work?",
-        "Scope drives the price, not geography. The diagnostic is $200, agreed repairs are $300 more, and larger builds are quoted in writing before work starts."
+        "Scope drives the price, not geography. The audit is $500, credited toward a package, and every package is quoted in writing before work starts."
       ]
     ]
   }
@@ -259,7 +259,7 @@ export const INDUSTRIES: Industry[] = [
       ],
       [
         "Do you connect the site to a CRM?",
-        "If the scope includes it. Lead capture, CRM routing and missed-call recovery are part of the Revenue Engine scope, and each integration is confirmed in writing."
+        "If the scope includes it. Lead capture, CRM routing and missed-call recovery are part of the Missed-Call Text-Back + CRM package, and each integration is confirmed in writing."
       ]
     ]
   },

@@ -24,7 +24,8 @@ describe("one source of truth for business facts", () => {
 
   it("llms.txt matches the typed contact, price and timeline facts", () => {
     expect(llms).toContain(CONTACT.email);
-    for (const price of ["$200", "$1,997", "$297/month", "$4,997"]) expect(llms).toContain(price);
+    expect(llms).toContain("$500");
+    for (const retired of ["$200 diagnostic", "$1,997", "$297/month", "$4,997"]) expect(llms).not.toContain(retired);
     expect(llms).not.toMatch(/@coaibakersfield\.com/i);
   });
 

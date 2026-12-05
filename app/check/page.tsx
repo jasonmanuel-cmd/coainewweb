@@ -28,7 +28,7 @@ const CHECKS: [string, string][] = [
   ],
   [
     "What the check cannot see",
-    "Anything behind a login, Google Business Profile settings, call routing, voicemail, text-back behavior and what happens after a form is submitted. Those need the $200 diagnostic."
+    "Anything behind a login, Google Business Profile settings, call routing, voicemail, text-back behavior and what happens after a form is submitted. Those need the $500 audit."
   ],
   [
     "Why a low score is not a verdict",
@@ -36,7 +36,7 @@ const CHECKS: [string, string][] = [
   ],
   [
     "What happens after",
-    "Nothing, unless you ask. The check does not email you a report or add you to a list. If you want the full written diagnostic, that is a separate step and it costs $200."
+    "Nothing, unless you ask. The check does not email you a report or add you to a list. If you want the full written audit, that is a separate step and it costs $500, credited toward a package if you hire us."
   ]
 ];
 
@@ -70,7 +70,7 @@ export default function CheckPage() {
               Run the check
             </Link>
             <Link href="/intake" className="m-btn-ghost">
-              Request the $200 diagnostic
+              Request the $500 audit
             </Link>
           </>
         }
@@ -89,8 +89,8 @@ export default function CheckPage() {
       <Section label="Next step" heading="The parts software cannot check.">
         <Prose
           paragraphs={[
-            "A site can score well and still lose every call. The $200 diagnostic tests the actual path: call the number from a phone, submit the form on one bar of signal, check whether the reply arrives, and compare your Google Business Profile against what the site claims.",
-            "You get the findings in writing, prioritized. If you approve the repairs, they are $300 more, due on completion. You keep the report either way."
+            "A site can score well and still lose every call. The $500 audit tests the actual path: call the number from a phone, submit the form on one bar of signal, check whether the reply arrives, and compare your Google Business Profile against what the site claims.",
+            "You get the findings in writing, prioritized. If you go ahead with a repair package, the $500 is credited toward it. You keep the report either way."
           ]}
         />
         <div className="m-cta-row">
@@ -112,7 +112,7 @@ export default function CheckPage() {
             A score is a starting list, <span className="m-text-green">not a diagnosis.</span>
           </>
         }
-        body="The check tells you what is missing. The diagnostic tells you what it is costing, in writing, for $200."
+        body="The check tells you what is missing. The audit tells you what it is costing, in writing, for $500."
       />
     </MarketingLayout>
   );

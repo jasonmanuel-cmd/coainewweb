@@ -157,7 +157,7 @@ export default async function PlacePage({ params }: { params: Promise<Params> })
             {place.name} first, <span className="m-text-green">then the rebuild question.</span>
           </>
         }
-        body={`The $200 diagnostic produces written findings for a ${place.name} business, and you keep the report even if you fix it yourself.`}
+        body={`The $500 audit produces written findings for a ${place.name} business, and you keep the report even if you fix it yourself.`}
       />
     </MarketingLayout>
   );

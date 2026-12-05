@@ -109,7 +109,7 @@ export default function ReviewsPage() {
             Want to be <span className="m-text-green">the next one?</span>
           </>
         }
-        body="The diagnostic is $200 and produces written findings. You keep the report whether or not you hire us for the repairs."
+        body="The audit is $500 and produces written findings. You keep the report whether or not you hire us for the repairs, and the $500 is credited toward a package if you do."
       />
 
     </MarketingLayout>

@@ -82,7 +82,7 @@ export default function WorkIndexPage() {
             Want your site <span className="m-text-green">on this page next year?</span>
           </>
         }
-        body="Start with the $200 diagnostic. If a rebuild is the honest answer, you will hear that too, with the number attached before anything starts. Client names and live links are published with permission."
+        body="Start with the $500 audit. If a rebuild is the honest answer, you will hear that too, with the number attached before anything starts. Client names and live links are published with permission."
       />
       
     </MarketingLayout>

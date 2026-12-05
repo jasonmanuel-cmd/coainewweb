@@ -18,7 +18,7 @@ const SAMPLE_PROFILES: DiagnosticPreset[] = [
     id: "typical-leak",
     label: "Sample: Typical Unwired Trade Site",
     url: "example-local-contractor.com",
-    note: "Illustrative example showing gaps commonly found during $200 diagnostics.",
+    note: "Illustrative example showing gaps commonly found during $500 audits.",
     data: {
       performanceScore: 46,
       schemaScore: 25,
@@ -216,7 +216,7 @@ export function LiveLeakScanner() {
                 : `Findings (${displayIssueCount} ${displayIssueCount === 1 ? "gap" : "gaps"} detected)`}
             </span>
             <Link href="/intake" className="coai-findings-link">
-              Book full $200 audit <ArrowRight size={14} aria-hidden="true" />
+              Book full $500 audit <ArrowRight size={14} aria-hidden="true" />
             </Link>
           </div>
           <ul className="coai-findings-list">
@@ -238,7 +238,7 @@ export function LiveLeakScanner() {
             )}
           </ul>
           <p className="coai-scanner-disclaimer">
-            Automated scan reads public HTML tags and mobile speed signals. Call flow, missed-call recovery, and Google Business Profile verification happen inside the $200 diagnostic.
+            Automated scan reads public HTML tags and mobile speed signals. Call flow, missed-call recovery, and Google Business Profile verification happen inside the $500 audit.
           </p>
         </div>
       </div>
