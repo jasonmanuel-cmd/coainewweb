@@ -75,7 +75,11 @@ export function IntakeWizard({ packageInterest }: IntakeWizardProps) {
     close: 0
   });
 
-  const leak = useMemo(() => Math.round(data.calls * 30.4 * (data.close / 100) * data.ticket), [data]);
+  const grossAtRisk = useMemo(() => Math.round(data.calls * 30.4 * data.ticket), [data]);
+  const leak = useMemo(() => Math.round(grossAtRisk * (data.close / 100)), [grossAtRisk, data.close]);
+  // Never show $0 for a shop missing calls: until they set a closing rate,
+  // show gross revenue at risk; with a rate, show their expected leak.
+  const displayLeak = data.close > 0 ? leak : grossAtRisk;
 
   useEffect(() => {
     try {
@@ -134,7 +138,7 @@ export function IntakeWizard({ packageInterest }: IntakeWizardProps) {
     fd.set("missed_calls", String(data.calls));
     fd.set("ticket_value", String(data.ticket));
     fd.set("closing_rate", `${data.close}%`);
-    fd.set("revenue_leak", `$${leak.toLocaleString()}`);
+    fd.set("revenue_leak", `$${displayLeak.toLocaleString()}`);
     fd.set("intake_session_id", sessionId);
     fd.set("intake_started_step", "1");
     fd.set("intake_completed_step", "3");
@@ -358,8 +362,12 @@ export function IntakeWizard({ packageInterest }: IntakeWizardProps) {
 
             <div className="m-result-revenue">
               <div className="m-r-label">Revenue at risk per month</div>
-              <div className="m-r-num">${leak.toLocaleString()}</div>
-              <div className="m-r-sub">Based on the numbers you entered above</div>
+              <div className="m-r-num">${displayLeak.toLocaleString()}</div>
+              <div className="m-r-sub">
+                {data.close > 0
+                  ? "Based on the numbers you entered above"
+                  : "Before your closing rate. Set it above to see your expected leak."}
+              </div>
             </div>
 
             <div className="m-step-nav">
