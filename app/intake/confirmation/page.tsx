@@ -46,11 +46,11 @@ export default async function IntakeConfirmationPage({ searchParams }: { searchP
           <h1>
             You&apos;re in.
             <br />
-            <span className="m-text-green">{buildInquiry ? "We have your build inquiry." : "We have your audit request."}</span>
+            <span className="m-text-green">{buildInquiry ? "We have your build inquiry." : params.pkg === "audit" ? "We have your audit request." : "We have your Scorecard request."}</span>
           </h1>
           <p className="m-hero-sub">
             Jason will review your request and confirm eligibility, scope, and timing before work begins.
-            {buildInquiry ? ` No purchase or appointment has been made. ${interest?.name}: ${interest?.priceLine}.` : ` The audit is ${OFFERS.scorecard.price}. ${OFFERS.scorecard.alt}. Timing is confirmed before work begins.`}
+            {buildInquiry ? ` No purchase or appointment has been made. ${interest?.name}: ${interest?.priceLine}.` : ` ${interest?.name}: ${interest?.priceLine}. Timing is confirmed before work begins.`}
           </p>
           <p className="m-hero-sub">
             For a time-sensitive question, call or email directly.

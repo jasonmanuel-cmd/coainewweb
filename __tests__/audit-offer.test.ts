@@ -15,14 +15,21 @@ function files(dir: string): string[] {
   });
 }
 
-describe("the $500 audit and three repair packages", () => {
-  it("has one audit followed by the three packages, in order", () => {
-    expect(LAUNCH_OFFERS.map((o) => o.id)).toEqual(["audit", "missed-call", "organization", "presence"]);
-    expect(LAUNCH_OFFERS.map((o) => o.pkg)).toEqual(["", "1", "2", "3"]);
+describe("the free Scorecard, $500 audit and three repair packages", () => {
+  it("has the free Scorecard, one audit, then the three packages, in order", () => {
+    expect(LAUNCH_OFFERS.map((o) => o.id)).toEqual(["scorecard", "audit", "missed-call", "organization", "presence"]);
+    expect(LAUNCH_OFFERS.map((o) => o.pkg)).toEqual(["scorecard", "audit", "1", "2", "3"]);
+  });
+
+  it("keeps the Scorecard free with no obligation", () => {
+    const [scorecard] = LAUNCH_OFFERS;
+    expect(scorecard.name).toBe("Job-Call Leak Scorecard");
+    expect(scorecard.price).toBe("Free");
+    expect(scorecard.billing).toMatch(/no cost, no obligation/i);
   });
 
   it("prices only the audit and says the packages are quoted after it", () => {
-    const [audit, ...packages] = LAUNCH_OFFERS;
+    const [, audit, ...packages] = LAUNCH_OFFERS;
     expect(audit.price).toBe("$500");
     expect(AUDIT_PRICE).toBe("$500");
     expect(audit.billing).toMatch(/credited toward/i);
@@ -50,8 +57,10 @@ describe("the $500 audit and three repair packages", () => {
   });
 
   it("keeps the intake and site facts on the same audit price", () => {
-    expect(OFFERS.scorecard.price).toBe("$500");
-    expect(OFFERS.scorecard.name).toBe("Business Audit");
+    expect(OFFERS.scorecard.price).toBe("Free");
+    expect(OFFERS.scorecard.name).toBe("Job-Call Leak Scorecard");
+    expect(OFFERS.audit.price).toBe("$500");
+    expect(OFFERS.audit.name).toBe("Business Audit");
     for (const pkg of ["1", "2", "3"]) expect(describeInterest(pkg)?.priceLine).toMatch(/after your audit/);
   });
 

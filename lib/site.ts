@@ -67,9 +67,19 @@ export const CONTACT = {
  * Infrastructure Build, Revenue Continuity) are gone — do not reintroduce them.
  */
 export const OFFERS = {
-  /** Entry point — qualify the business and show real leaks before proposing a build. */
+  /** Entry point — the free door-opener: show real leaks before proposing anything paid. */
   scorecard: {
     stage: "Find the leak",
+    name: "Job-Call Leak Scorecard",
+    price: "Free",
+    alt: "No cost and no obligation",
+    turnaround: "24–48 hours",
+    summary:
+      "A free check of where job calls are slipping: missed calls, a slow or missing website, and whether AI search can find you. Prioritized findings in writing, yours either way."
+  },
+  /** Paid deep dive — the full audit, credited toward a repair package. */
+  audit: {
+    stage: "Measure the leak",
     name: "Business Audit",
     price: "$500",
     alt: "Credited toward the repair package you choose",

@@ -25,17 +25,17 @@ import { LAUNCH_FAQS, LAUNCH_OFFERS } from "@/lib/coai-launch";
 import { launchFaqJsonLd, launchOfferCatalogJsonLd } from "@/lib/schema";
 import { BOOKING_URL, CONTACT, THIRD_PARTY_COSTS } from "@/lib/site";
 
-const CORE_OFFER_ID = "audit";
+const CORE_OFFER_ID = "scorecard";
 
 export const metadata: Metadata = {
   title: "Intelligent Business Infrastructure for Bakersfield Service Businesses",
   description:
-    "COAI finds and repairs gaps in websites, customer inquiries and follow-up. A $500 audit, then three repair packages, for Bakersfield, Kern County and nationwide service businesses.",
+    "COAI finds and repairs gaps in websites, customer inquiries and follow-up. Start with a free Job-Call Leak Scorecard, then a $500 audit and three repair packages, for Bakersfield, Kern County and nationwide service businesses.",
   alternates: { canonical: "/" }
 };
 
 type Offer = (typeof LAUNCH_OFFERS)[number];
-const [AUDIT, ...PACKAGES] = LAUNCH_OFFERS;
+const [SCORECARD, AUDIT, ...PACKAGES] = LAUNCH_OFFERS;
 
 function renderOffer(o: Offer) {
   return (
@@ -107,13 +107,14 @@ export default function HomePage() {
 
       <section className="cl-band coai-solutions-band" id="solutions">
         <div className="cl-shell cl-section">
-          <p className="cl-kicker">THE AUDIT, THEN THE REPAIR</p>
-          <h2>Start with the audit. Then pick the repair.</h2>
+          <p className="cl-kicker">THE SCORECARD, THE AUDIT, THEN THE REPAIR</p>
+          <h2>Start free. Then pick the repair.</h2>
           <p className="cl-intro">
-            Start with the $500 audit. It is credited toward whichever repair package you choose, and each package is priced in writing after the audit. Submitting an inquiry does not trigger any charge.
+            Start with the free Job-Call Leak Scorecard. Want the deep dive? The $500 audit is credited toward whichever repair package you choose, and each package is priced in writing after the audit. Submitting an inquiry does not trigger any charge.
           </p>
 
           <div className="cl-audit-row">
+            {renderOffer(SCORECARD)}
             {renderOffer(AUDIT)}
           </div>
 

@@ -11,8 +11,9 @@ describe("home offer catalog (typed with schema-dts)", () => {
     expect(offers.map((o) => o.name)).toEqual(LAUNCH_OFFERS.map((o) => o.name));
   });
 
-  it("publishes the audit price and no invented price for the three packages", () => {
-    const [audit, ...packages] = offers;
+  it("publishes the audit price and no invented price for the Scorecard or packages", () => {
+    const [scorecard, audit, ...packages] = offers;
+    expect(scorecard.price).toBeUndefined();
     expect(audit).toMatchObject({ price: "500", priceCurrency: "USD" });
     expect(packages).toHaveLength(3);
     for (const pkg of packages) {
@@ -22,7 +23,7 @@ describe("home offer catalog (typed with schema-dts)", () => {
   });
 
   it("names the three repair packages the owner asked for", () => {
-    expect(offers.slice(1).map((o) => o.name)).toEqual([
+    expect(offers.slice(2).map((o) => o.name)).toEqual([
       "Missed-Call Text-Back + CRM",
       "Business Organization CRM",
       "Online Presence & Local Search"

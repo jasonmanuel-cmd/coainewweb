@@ -525,5 +525,7 @@ export function describeInterest(value: string | undefined | null): { name: stri
   if (value === "2" || value === "organization") return { name: "Business Organization CRM", priceLine: AFTER_AUDIT };
   if (value === "3" || value === "presence") return { name: "Online Presence & Local Search", priceLine: AFTER_AUDIT };
   if (value === "website") return { name: "Custom Website Build", priceLine: "$1,997" };
+  if (value === "scorecard") return { name: "Job-Call Leak Scorecard", priceLine: "Free, no obligation" };
+  if (value === "audit") return { name: "Business Audit", priceLine: "$500, credited toward a repair package" };
   return null;
 }
