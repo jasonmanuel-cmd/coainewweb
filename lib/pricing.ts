@@ -518,6 +518,13 @@ export function isBuildInterest(value: string | undefined | null): boolean {
   return !!value && (BUILD_INTERESTS as readonly string[]).includes(value);
 }
 
+/** Intake `?pkg=` values that select a plan (free Scorecard or $500 audit). */
+export const PLAN_INTERESTS = ["scorecard", "audit"] as const;
+
+export function isPlanInterest(value: string | undefined | null): boolean {
+  return !!value && (PLAN_INTERESTS as readonly string[]).includes(value);
+}
+
 /** Human description of an intake interest, for confirmation copy. */
 export function describeInterest(value: string | undefined | null): { name: string; priceLine: string } | null {
   const AFTER_AUDIT = "priced in writing after your audit";
