@@ -53,9 +53,10 @@ const WEBSITE_OPTIONS = [
 ];
 
 export function IntakeWizard({ packageInterest }: IntakeWizardProps) {
-  // The plan starts from ?pkg= and can be changed on the form, so the form offers the same four
-  // plans as the home page: the audit ("") and the three repair packages ("1", "2", "3").
-  const [plan, setPlan] = useState(packageInterest ?? "");
+  // The plan starts from ?pkg= and can be changed on the form, so the form offers the same five
+  // plans as the home page: the free Scorecard ("scorecard", the default), the audit ("audit")
+  // and the three repair packages ("1", "2", "3").
+  const [plan, setPlan] = useState(packageInterest ?? "scorecard");
   const buildInquiry = isBuildInterest(plan);
   const interest = describeInterest(plan);
   const router = useRouter();
@@ -176,7 +177,7 @@ export function IntakeWizard({ packageInterest }: IntakeWizardProps) {
 
     finishSubmission("intake");
     trackEvent("intake_submit", { intent: buildInquiry ? "build" : "scorecard" });
-    router.push(`/intake/confirmation?session=${encodeURIComponent(sessionId)}${buildInquiry ? "&intent=build" : ""}${buildInquiry && plan ? `&pkg=${encodeURIComponent(plan)}` : ""}`);
+    router.push(`/intake/confirmation?session=${encodeURIComponent(sessionId)}${buildInquiry ? "&intent=build" : ""}${plan ? `&pkg=${encodeURIComponent(plan)}` : ""}`);
   }
 
   const step1Complete = Boolean(data.industry && data.website);
@@ -250,7 +251,7 @@ export function IntakeWizard({ packageInterest }: IntakeWizardProps) {
                     className={`m-choice-card ${plan === offer.pkg ? "m-selected" : ""}`}
                   >
                     <span className="m-c-title">{offer.name}</span>
-                    <span className="m-c-sub">{offer.pkg ? offer.billing : `${offer.price} · ${offer.billing}`}</span>
+                    <span className="m-c-sub">{offer.price === "Quoted after audit" ? offer.billing : `${offer.price} · ${offer.billing}`}</span>
                   </button>
                 ))}
               </div>

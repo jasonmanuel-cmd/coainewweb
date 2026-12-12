@@ -33,22 +33,22 @@ afterEach(async () => {
   vi.restoreAllMocks();
 });
 
-describe("the intake form offers the same four plans as the home page", () => {
-  it("lists the audit and the three repair packages, audit selected by default", async () => {
+describe("the intake form offers the same five plans as the home page", () => {
+  it("lists the Scorecard, audit and three repair packages, Scorecard selected by default", async () => {
     await mount();
     expect(plans().map((p) => p.querySelector(".m-c-title")?.textContent)).toEqual(LAUNCH_OFFERS.map((o) => o.name));
-    expect(plans().map((p) => p.getAttribute("aria-checked"))).toEqual(["true", "false", "false", "false"]);
+    expect(plans().map((p) => p.getAttribute("aria-checked"))).toEqual(["true", "false", "false", "false", "false"]);
   });
 
   it("preselects the package from the link the visitor came from", async () => {
     await mount("2");
-    expect(plans().map((p) => p.getAttribute("aria-checked"))).toEqual(["false", "false", "true", "false"]);
+    expect(plans().map((p) => p.getAttribute("aria-checked"))).toEqual(["false", "false", "false", "true", "false"]);
   });
 
   it("lets the visitor change plan on the form", async () => {
     await mount();
-    await act(async () => plans()[3].click());
-    expect(plans().map((p) => p.getAttribute("aria-checked"))).toEqual(["false", "false", "false", "true"]);
+    await act(async () => plans()[4].click());
+    expect(plans().map((p) => p.getAttribute("aria-checked"))).toEqual(["false", "false", "false", "false", "true"]);
     expect(host.textContent).toContain("Online Presence & Local Search");
   });
 });
