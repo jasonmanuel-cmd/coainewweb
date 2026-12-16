@@ -17,6 +17,7 @@ type Result = {
   reasons: Reason[];
   suggestedOffers: Array<"presence" | "missed-call">;
   scanned: boolean;
+  consistency: Array<{ id: string; status: "match" | "mismatch" | "missing" | "unknown"; label: string; evidence: string }>;
   scan: { platform: string; scores: { overall: number }; llmsTxt: boolean; robots: boolean } | null;
 };
 
@@ -69,6 +70,11 @@ export function ProspectFinder() {
               <p className="hq-small">{r.address}{r.phone ? ` · ${r.phone}` : ""}{r.rating !== null ? ` · ${r.rating}★ (${r.reviewCount})` : ` · ${r.reviewCount} reviews`}</p>
               <p className="hq-small">{r.websiteKind === "none" ? "No website listed" : r.websiteKind === "social" ? `Social or directory page: ${r.website}` : r.scan ? `${r.website} · ${r.scan.platform} · checklist ${r.scan.scores.overall}/100` : `${r.website} · not scanned (limit reached)`}</p>
               {r.reasons.length > 0 && <ul className="hq-prospect-reasons">{r.reasons.slice(0, 5).map((x) => <li key={x.code}><strong>{x.label}.</strong> {x.evidence}</li>)}</ul>}
+              {r.consistency.length > 0 && (
+                <ul className="hq-prospect-consistency" aria-label="Google listing vs website">
+                  {r.consistency.map((c) => <li key={c.id} className={`is-${c.status}`}><strong>{c.label}:</strong> {c.status === "match" ? "matches" : c.status === "mismatch" ? "differs" : c.status === "missing" ? "not on site" : "n/a"}. {c.evidence}</li>)}
+                </ul>
+              )}
               {r.suggestedOffers.length > 0 && <p className="hq-small">Possible fit (our inference from public data): {r.suggestedOffers.map((o) => OFFER_LABEL[o]).join(", ")}</p>}
               {r.mapsUrl && <a href={r.mapsUrl} target="_blank" rel="noopener noreferrer">Open on Google Maps</a>}
             </li>

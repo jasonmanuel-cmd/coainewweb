@@ -1,5 +1,7 @@
 /** Pure analysis helpers: no network, fully testable with fixtures. */
 
+import { extractNap, type NapFacts } from "./nap";
+
 export type Platform = "wordpress" | "wix" | "squarespace" | "godaddy" | "shopify" | "weebly" | "webflow" | "nextjs" | "custom";
 
 export const PLATFORM_LABEL: Record<Platform, string> = {
@@ -102,6 +104,7 @@ export type OnPage = {
   wordCount: number;
   imageCount: number;
   imagesMissingAlt: number;
+  nap: NapFacts;
 };
 
 const SOCIAL = /(facebook\.com|instagram\.com|linkedin\.com|youtube\.com|tiktok\.com|x\.com|twitter\.com|yelp\.com|nextdoor\.com)/i;
@@ -127,10 +130,13 @@ export function analyzeHtml(html: string): OnPage {
   const title = /<title[^>]*>([\s\S]*?)<\/title>/i.exec(html)?.[1]?.replace(/\s+/g, " ").trim() ?? "";
   const metaDescription = /<meta[^>]+name=["']description["'][^>]+content=["']([^"']*)["']/i.exec(html)?.[1]?.trim() ?? /<meta[^>]+content=["']([^"']*)["'][^>]+name=["']description["']/i.exec(html)?.[1]?.trim() ?? "";
   const types = new Set<string>();
+  const jsonLdNodes: unknown[] = [];
   const flags = { address: false, phone: false, hours: false, sameAs: false };
   for (const m of html.matchAll(/<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
     try {
-      collectTypes(JSON.parse(m[1]), types, flags);
+      const parsed = JSON.parse(m[1]);
+      jsonLdNodes.push(parsed);
+      collectTypes(parsed, types, flags);
     } catch {
       /* malformed JSON-LD counts as absent */
     }
@@ -164,6 +170,7 @@ export function analyzeHtml(html: string): OnPage {
     noindex: /<meta[^>]+name=["']robots["'][^>]+content=["'][^"']*noindex/i.test(html),
     wordCount: text.split(/\s+/).filter((w) => w.length > 1).length,
     imageCount: imgs.length,
-    imagesMissingAlt: imgs.filter((i) => !/\balt=["'][^"']+["']/i.test(i)).length
+    imagesMissingAlt: imgs.filter((i) => !/\balt=["'][^"']+["']/i.test(i)).length,
+    nap: extractNap(html, jsonLdNodes, text)
   };
 }
