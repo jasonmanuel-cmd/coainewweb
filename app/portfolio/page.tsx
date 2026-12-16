@@ -65,8 +65,8 @@ export default function PortfolioPage() {
           <div className="m-lbl">Industries Served</div>
         </div>
         <div className="m-stat-pill">
-          <div className="m-num">100%</div>
-          <div className="m-lbl">Client-Owned Builds</div>
+          <div className="m-num">Yours</div>
+          <div className="m-lbl">Code and Accounts Owned by the Client</div>
         </div>
         <div className="m-stat-pill">
           <div className="m-num">661</div>

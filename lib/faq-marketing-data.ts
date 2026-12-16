@@ -1,5 +1,5 @@
 import { ADDON_COUNT, CARE_PLANS, PACKAGES, getAddOn } from "./pricing";
-import { BUSINESS_HOURS_LABEL, CONTACT, FOUNDER, OFFERS, THIRD_PARTY_COSTS } from "./site";
+import { BUSINESS_HOURS_LABEL, CONTACT, FOUNDER, FOUNDER_TRADE_YEARS, OFFERS, THIRD_PARTY_COSTS } from "./site";
 
 /**
  * Marketing FAQ — visible copy AND FAQPage JSON-LD come from this one array.
@@ -224,7 +224,7 @@ export const FAQ_MARKETING_SECTIONS: FaqMarketingSection[] = [
       {
         question: "Who runs COAI and builds the contractor systems?",
         answer:
-          `COAI was founded and is led by ${FOUNDER.name}, ${FOUNDER.role}, a former licensed building contractor with 9 years of multi-trade field experience who now builds web and AI systems. Clients work directly with Jason via his direct phone line at ${CONTACT.phoneDisplay}, with no account managers or gatekeepers.`
+          `COAI was founded and is led by ${FOUNDER.name}, ${FOUNDER.role}, a former construction and trades professional with ${FOUNDER_TRADE_YEARS} years in the field who now builds web and AI systems. Clients work directly with Jason via his direct phone line at ${CONTACT.phoneDisplay}, with no account managers or gatekeepers.`
       },
       {
         question: "How does COAI differ from a standard marketing agency or website builder?",

@@ -26,7 +26,7 @@ import { PACKAGES } from "./pricing";
  */
 export const CLIENT_REVIEWS = [
   { author: "Ryan & Ted", body: "Jason is genuinely extremely impressive. He is an adept coder, he can design websites and AI systems in weeks. He has transformed our business." },
-  { author: "Edwin Ward", body: "Jason did an amazing job building my website from live results to sleek design he did it all. Also more affordable than 85% of the other companies out there." },
+  { author: "Edwin Ward", body: "Jason did an amazing job building my website from live results to sleek design he did it all." },
   { author: "Matthew Hoover", body: "Jason just completed a website for our Record Label. He did professional, technical, amazing job on our website." },
   { author: "Christopher Moore", body: "Jason at Chaotically Organized AI helped our business build a great website that helped give us better online presence." },
   { author: "Los boricuas", body: "Great professional work and talented. I started making money with the website he built me." },
@@ -87,7 +87,7 @@ export function organizationJsonLd(): Graph {
         email: FOUNDER.email,
         url: `${SITE_URL}/about`,
         sameAs: [...FOUNDER_SAME_AS],
-        description: "Founder of Chaotically Organized AI, Bakersfield CA. 15+ years in operations, trades, and events.",
+        description: "Founder of Chaotically Organized AI, Bakersfield CA. 13 years in construction and the trades.",
         worksFor: { "@id": ORG_ID }
       }
     ]
