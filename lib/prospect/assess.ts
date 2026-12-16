@@ -1,4 +1,5 @@
 import type { ScanReport } from "../scan/deep-scan";
+import { checkConsistency, type ConsistencyCheck } from "./consistency";
 import type { Prospect } from "./places";
 
 export type Reason = { code: string; weight: number; label: string; evidence: string };
@@ -9,6 +10,7 @@ export type Assessment = {
   /** Inference from public signals only. A human decides what to pitch. */
   suggestedOffers: Array<"presence" | "missed-call">;
   scanned: boolean;
+  consistency: ConsistencyCheck[];
 };
 
 const clamp = (n: number) => Math.max(0, Math.min(100, Math.round(n)));
@@ -32,6 +34,12 @@ export function assessProspect(p: Prospect, scan?: ScanReport | null): Assessmen
       if (scan.platform === "wix" || scan.platform === "godaddy" || scan.platform === "weebly") add("builder-site", 5, `Built on ${scan.platformLabel}`, "Detected from page source markers.");
     }
   }
+  const consistency = checkConsistency(p, scan ?? null);
+  const weights: Record<string, number> = { phone: 15, "schema-phone": 8, address: 12, name: 4 };
+  for (const c of consistency) {
+    if (c.status === "mismatch") add(`inconsistent-${c.id}`, weights[c.id] ?? 5, `${c.label} differs between Google and the website`, c.evidence);
+    else if (c.status === "missing" && (c.id === "phone" || c.id === "address")) add(`missing-${c.id}`, 6, `${c.label} not shown on the website`, c.evidence);
+  }
   if (p.rating !== null && p.reviewCount >= 10 && p.rating < 3.5) add("poor-reputation", 25, "Low review rating", `${p.rating} stars across ${p.reviewCount} Google reviews.`);
   else if (p.rating !== null && p.reviewCount >= 10 && p.rating < 4.0) add("soft-reputation", 12, "Review rating below 4.0", `${p.rating} stars across ${p.reviewCount} Google reviews.`);
   if (p.reviewCount < 5) add("few-reviews", 10, "Very few Google reviews", `${p.reviewCount} reviews on the listing.`);
@@ -39,13 +47,14 @@ export function assessProspect(p: Prospect, scan?: ScanReport | null): Assessmen
 
   const tapToCall = scan?.findings.some((f) => f.id === "no-tel");
   const suggested = new Set<"presence" | "missed-call">();
-  if (reasons.some((r) => /no-website|social-only|site-|weak-site|builder-site|few-reviews|soft-reputation|poor-reputation/.test(r.code))) suggested.add("presence");
+  if (reasons.some((r) => /no-website|social-only|site-|weak-site|builder-site|few-reviews|soft-reputation|poor-reputation|inconsistent-|missing-/.test(r.code))) suggested.add("presence");
   if (!p.phone || tapToCall) suggested.add("missed-call");
 
   return {
     score: clamp(reasons.reduce((s, r) => s + r.weight, 0)),
     reasons: reasons.sort((a, b) => b.weight - a.weight),
     suggestedOffers: [...suggested],
-    scanned: Boolean(scan)
+    scanned: Boolean(scan),
+    consistency
   };
 }
