@@ -35,6 +35,9 @@ export const FOUNDER = {
   email: "chaoticallyorganizedai@gmail.com"
 } as const;
 
+/** The one published figure for the founder's years in construction and the trades. Change it here only. */
+export const FOUNDER_TRADE_YEARS = 13;
+
 /**
  * The one published phone number and location for the business.
  *

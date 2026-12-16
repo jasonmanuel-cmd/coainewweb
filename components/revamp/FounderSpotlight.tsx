@@ -1,7 +1,7 @@
 import { ArrowRight, Calendar, Phone, Shield } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { BOOKING_URL, CONTACT, FOUNDER } from "@/lib/site";
+import { BOOKING_URL, CONTACT, FOUNDER, FOUNDER_TRADE_YEARS } from "@/lib/site";
 
 export function FounderSpotlight() {
   return (
@@ -25,9 +25,9 @@ export function FounderSpotlight() {
 
         <div className="coai-founder-copy">
           <p className="cl-kicker">MEET THE FOUNDER</p>
-          <h2 id="founder-spotlight-title">Built from 15+ years of real field operations.</h2>
+          <h2 id="founder-spotlight-title">Built from {FOUNDER_TRADE_YEARS} years in construction and the trades.</h2>
           <p className="coai-founder-lead">
-            Before building software or AI workflows, Jason spent <strong>15+ years in live operations</strong> across event production at Insomniac Events, construction, retail, and trades. In the field, missed communication stalls crews and loses real work.
+            Before building software or AI workflows, Jason spent <strong>{FOUNDER_TRADE_YEARS} years in construction and the trades</strong>, with event production at Insomniac Events and retail along the way. In the field, missed communication stalls crews and loses real work.
           </p>
           <p className="coai-founder-sub">
             At COAI, you work directly with Jason from the first diagnostic through tested handoff. Your website, phone routing, and customer records stay in accounts your business owns outright.
@@ -36,7 +36,7 @@ export function FounderSpotlight() {
           <div className="coai-protocol-pills">
             <span><Shield size={14} aria-hidden="true" /> Straight Scope</span>
             <span><Shield size={14} aria-hidden="true" /> Tested Before Launch</span>
-            <span><Shield size={14} aria-hidden="true" /> 100% Client-Owned</span>
+            <span><Shield size={14} aria-hidden="true" /> Client-Owned Builds</span>
           </div>
 
           <div className="coai-founder-actions">

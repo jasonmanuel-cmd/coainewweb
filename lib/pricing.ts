@@ -33,7 +33,7 @@ export type AddOnCategory = {
 
 /** What the base website build includes. */
 export const BUILD_INCLUDED = [
-  "Custom-coded, call-first, mobile-first website — you own 100% of the source",
+  "Custom-coded, call-first, mobile-first website — you own the source code",
   "One aligned business identity on the site: name, address, phone, hours, services, service areas",
   "Click-to-call, form capture, an owner email alert, and a tested contact path",
   "Essential on-page SEO: titles, descriptions, sitemap, and canonical tags",

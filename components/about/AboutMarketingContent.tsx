@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { PORTFOLIO_STATS } from "@/lib/portfolio-stats";
-import { BRAND_TAGLINE, CONTACT, FOUNDER, LEGAL_NAME } from "@/lib/site";
+import { BRAND_TAGLINE, CONTACT, FOUNDER, FOUNDER_TRADE_YEARS, LEGAL_NAME } from "@/lib/site";
 
 export function AboutMarketingContent() {
   return (
@@ -11,9 +11,9 @@ export function AboutMarketingContent() {
         <div className="m-page-hero-inner">
           <div className="m-section-label">About COAI</div>
           <h1>
-            Built from 15 years
+            Built from {FOUNDER_TRADE_YEARS} years
             <br />
-            <span className="m-text-steel">of live operations.</span>
+            <span className="m-text-steel">in construction and the trades.</span>
           </h1>
           <p className="m-hero-sub">
             Jason Manuel worked event production, construction, retail, and trades before he wrote code for local
@@ -37,8 +37,8 @@ export function AboutMarketingContent() {
                   </span>
                 </div>
                 <div className="m-f-stat">
-                  <span className="m-f-stat-label">Years in Operations</span>
-                  <span className="m-f-stat-val">15+</span>
+                  <span className="m-f-stat-label">Years in Construction and Trades</span>
+                  <span className="m-f-stat-val">{FOUNDER_TRADE_YEARS}</span>
                 </div>
                 <div className="m-f-stat">
                   <span className="m-f-stat-label">Industries Worked</span>
@@ -61,10 +61,10 @@ export function AboutMarketingContent() {
             <div className="m-founder-story">
               <div className="m-story-block">
                 <div className="m-story-year">The Foundation</div>
-                <h3>15 Years in the Field</h3>
+                <h3>{FOUNDER_TRADE_YEARS} Years in the Field</h3>
                 <p>
-                  Before building websites, Jason spent <strong>15+ years in operations</strong>: event production at
-                  Insomniac Events, construction, retail, and trades. Work where a missed call or a broken schedule costs
+                  Before building websites, Jason spent <strong>{FOUNDER_TRADE_YEARS} years in construction and the trades</strong>, plus event production at
+                  Insomniac Events and retail. Work where a missed call or a broken schedule costs
                   money the same day. COAI diagnoses the same way. Start with the job site, then look at the website.
                 </p>
               </div>

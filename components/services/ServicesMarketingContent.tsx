@@ -188,7 +188,7 @@ export function ServicesMarketingContent() {
             </div>
             <div className="services-scope-card">
               <span className="section-index">[ OWNERSHIP ]</span>
-              <strong>100%</strong>
+              <strong>Yours</strong>
               <p>You receive the delivered code, account map, data access, and handoff documentation.</p>
             </div>
           </div>
