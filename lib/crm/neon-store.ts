@@ -4,7 +4,7 @@ import { PublicError } from "@/lib/public-error";
 import type { CrmLead } from "./types";
 import { type FollowUpQueue, utcToday } from "./follow-up";
 export const usesNeonCrm=()=>process.env.CRM_STORAGE==="neon";
-function sql() {
+export function sql() {
   const url=process.env.DATABASE_URL;
   if(!url) throw new PublicError("HQ database is not configured.",503);
   return neon(url);

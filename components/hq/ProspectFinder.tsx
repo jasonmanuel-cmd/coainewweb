@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { SavedProspects } from "./SavedProspects";
 
 type Reason = { code: string; label: string; evidence: string };
 type Result = {
@@ -29,6 +30,9 @@ export function ProspectFinder() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [results, setResults] = useState<Result[] | null>(null);
+  const [savedVersion, setSavedVersion] = useState(0);
+  const [savedIds, setSavedIds] = useState<Set<string>>(new Set());
+  const [saveError, setSaveError] = useState("");
 
   async function search(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -47,6 +51,23 @@ export function ProspectFinder() {
     }
   }
 
+  async function saveResult(r: Result) {
+    setSaveError("");
+    try {
+      const response = await fetch("/api/hq/prospects/saved", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ place_id: r.placeId, name: r.name, address: r.address, phone: r.phone, website: r.website, score: r.score, reasons: r.reasons, consistency: r.consistency, suggested_offers: r.suggestedOffers }),
+        cache: "no-store"
+      });
+      if (!response.ok) throw new Error((await response.json().catch(() => ({}))).error || "Could not save that prospect.");
+      setSavedIds((ids) => new Set(ids).add(r.placeId));
+      setSavedVersion((v) => v + 1);
+    } catch (e) {
+      setSaveError(e instanceof Error ? e.message : "Could not save that prospect.");
+    }
+  }
+
   return (
     <section className="hq-prospects" aria-label="Find businesses">
       <span className="hq-eyebrow">PROSPECT FINDER</span>
@@ -58,6 +79,7 @@ export function ProspectFinder() {
         <button className="hq-primary" disabled={busy || query.trim().length < 3}>{busy ? "Searching and scanning…" : "Find businesses"}</button>
       </form>
       {error && <p role="alert" className="hq-error">{error}</p>}
+      {saveError && <p role="alert" className="hq-error">{saveError}</p>}
       {results && !results.length && <p role="status">No operating businesses came back for that search.</p>}
       {results && results.length > 0 && (
         <ol className="hq-prospect-list">
@@ -76,11 +98,13 @@ export function ProspectFinder() {
                 </ul>
               )}
               {r.suggestedOffers.length > 0 && <p className="hq-small">Possible fit (our inference from public data): {r.suggestedOffers.map((o) => OFFER_LABEL[o]).join(", ")}</p>}
+              <button type="button" onClick={() => saveResult(r)} disabled={savedIds.has(r.placeId)}>{savedIds.has(r.placeId) ? "Saved" : "Save to shortlist"}</button>
               {r.mapsUrl && <a href={r.mapsUrl} target="_blank" rel="noopener noreferrer">Open on Google Maps</a>}
             </li>
           ))}
         </ol>
       )}
+      <SavedProspects version={savedVersion} onChanged={() => setSavedVersion((v) => v + 1)} />
     </section>
   );
 }
