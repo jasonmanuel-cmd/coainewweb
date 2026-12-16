@@ -7,51 +7,8 @@ import type { AuditResult } from "@/lib/audit/run-audit";
 import type { ScanReport } from "@/lib/scan/deep-scan";
 import { SiteScanPanel } from "./SiteScanPanel";
 
-type DiagnosticPreset = {
-  id: string;
-  label: string;
-  url: string;
-  note: string;
-  data: AuditResult;
-};
-
-const SAMPLE_PROFILES: DiagnosticPreset[] = [
-  {
-    id: "typical-leak",
-    label: "Sample: Typical Unwired Trade Site",
-    url: "example-local-contractor.com",
-    note: "Illustrative example showing gaps commonly found during $500 audits.",
-    data: {
-      performanceScore: 46,
-      schemaScore: 25,
-      issueCount: 4,
-      recommendations: [
-        "Missing JSON-LD schema layer.",
-        "No ProfessionalService/LocalBusiness entity found.",
-        "Missing canonical tag.",
-        "Mobile bundle blocks instant tap-to-call rendering."
-      ],
-      raw: {}
-    }
-  },
-  {
-    id: "coai-build",
-    label: "Benchmark: COAI-Built Infrastructure",
-    url: "www.chaoticallyorganizedai.com",
-    note: "Verified structural baseline shipped on COAI custom builds.",
-    data: {
-      performanceScore: 96,
-      schemaScore: 100,
-      issueCount: 0,
-      recommendations: [
-        "JSON-LD Organization + LocalBusiness + OfferCatalog verified.",
-        "Canonical origin, metadata, and mobile CTA routes intact.",
-        "Zero external platform lock-in or bloated page-builder scripts."
-      ],
-      raw: {}
-    }
-  }
-];
+/** The one site we can scan honestly without anyone's permission: our own. */
+const OWN_SITE = "www.chaoticallyorganizedai.com";
 
 /** Must stay below the route's 60s maxDuration, with room for the JSON round trip. */
 const SCAN_TIMEOUT_MS = 50_000;
@@ -95,29 +52,18 @@ export function LiveLeakScanner() {
   const [pendingUrl, setPendingUrl] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [activeLabel, setActiveLabel] = useState(SAMPLE_PROFILES[0].label);
-  const [targetShown, setTargetShown] = useState(SAMPLE_PROFILES[0].url);
-  const [note, setNote] = useState(SAMPLE_PROFILES[0].note);
-  const [result, setResult] = useState<AuditResult>(SAMPLE_PROFILES[0].data);
+  const [targetShown, setTargetShown] = useState("");
+  const [result, setResult] = useState<AuditResult | null>(null);
   const [scan, setScan] = useState<ScanReport | null>(null);
 
-  function selectPreset(preset: DiagnosticPreset) {
-    setError(null);
-    setActiveLabel(preset.label);
-    setTargetShown(preset.url);
-    setNote(preset.note);
-    setResult(preset.data);
-    setScan(null);
-  }
-
-  async function onScanSubmit(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const trimmed = urlInput.trim();
+  async function runScan(target: string) {
+    const trimmed = target.trim();
     if (!trimmed || loading) return;
     setError(null);
     setPendingUrl(trimmed);
     setLoading(true);
     setScan(null);
+    setResult(null);
     const post = (path: string, ms: number) =>
       fetch(path, {
         method: "POST",
@@ -132,17 +78,20 @@ export function LiveLeakScanner() {
       if (scanRes.status === "fulfilled" && scanRes.value.ok) {
         scanBody = (await scanRes.value.json().catch(() => null)) as ScanReport | null;
       }
-      if (auditRes.status === "rejected") throw auditRes.reason;
-      const res = auditRes.value;
-      const body = (await res.json().catch(() => null)) as (AuditResult & { error?: string }) | null;
       if (scanBody) setScan(scanBody);
-      if (!res.ok || !body) {
-        setError(body?.error || "Could not inspect that domain right now. Check the URL or try a sample below.");
+      if (auditRes.status === "rejected") {
+        if (!scanBody) throw auditRes.reason;
+        setTargetShown(trimmed);
         return;
       }
-      setActiveLabel("Live domain check");
+      const res = auditRes.value;
+      const body = (await res.json().catch(() => null)) as (AuditResult & { error?: string }) | null;
+      if (!res.ok || !body) {
+        if (!scanBody) setError(body?.error || "Could not inspect that domain right now. Check the URL and try again.");
+        setTargetShown(trimmed);
+        return;
+      }
       setTargetShown(trimmed);
-      setNote("Public HTML and mobile speed check, run just now.");
       setResult(body);
     } catch (scanError) {
       setError(scanErrorMessage(scanError));
@@ -151,28 +100,30 @@ export function LiveLeakScanner() {
     }
   }
 
-  const speedUnavailable = Boolean(result.raw?.auditError) && result.performanceScore === 0;
+  function onScanSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    void runScan(urlInput);
+  }
+
+  function scanOwnSite() {
+    setUrlInput(OWN_SITE);
+    void runScan(OWN_SITE);
+  }
+
+  const speedUnavailable = Boolean(result?.raw?.auditError) && result?.performanceScore === 0;
+  const recommendations = result?.recommendations ?? [];
   const visibleRecommendations = speedUnavailable
-    ? result.recommendations.filter(
-        (rec) => rec !== "Performance below 90." && !rec.startsWith("Performance API issue:")
-      )
-    : result.recommendations;
-  const displayIssueCount = speedUnavailable ? visibleRecommendations.length : result.issueCount;
+    ? recommendations.filter((rec) => rec !== "Performance below 90." && !rec.startsWith("Performance API issue:"))
+    : recommendations;
+  const displayIssueCount = result ? (speedUnavailable ? visibleRecommendations.length : result.issueCount) : 0;
 
   return (
     <div className="coai-scanner">
       <div className="coai-scanner-head">
-        <div className="coai-scanner-presets" role="group" aria-label="Sample diagnostic presets">
-          {SAMPLE_PROFILES.map((preset) => (
-            <button
-              key={preset.id}
-              type="button"
-              className={`coai-scanner-chip${activeLabel === preset.label ? " is-active" : ""}`}
-              onClick={() => selectPreset(preset)}
-            >
-              {preset.label}
-            </button>
-          ))}
+        <div className="coai-scanner-presets" role="group" aria-label="Try the check on our own site">
+          <button type="button" className="coai-scanner-chip" onClick={scanOwnSite} disabled={loading}>
+            See a real result: scan our own site
+          </button>
         </div>
         <form className="coai-scanner-form" onSubmit={onScanSubmit}>
           <label htmlFor="coai-scan-url" className="coai-sr-only">Website URL to check</label>
@@ -211,11 +162,13 @@ export function LiveLeakScanner() {
         </p>
       ) : (
       <div className="coai-scanner-grid" aria-live="polite">
+        {result ? (
+        <>
         <div className="coai-scanner-scores">
           <div className="coai-scanner-target">
-            <span className="coai-mono-tag">{activeLabel}</span>
+            <span className="coai-mono-tag">Live domain check</span>
             <strong>{targetShown}</strong>
-            <small>{note}</small>
+            <small>Public HTML and mobile speed check, run just now.</small>
           </div>
           <div className="coai-rings-row">
             <ScoreRing label="Mobile Speed" score={result.performanceScore} unavailable={speedUnavailable} />
@@ -256,6 +209,12 @@ export function LiveLeakScanner() {
             Automated scan reads public HTML tags and mobile speed signals. Call flow, missed-call recovery, and Google Business Profile verification happen inside the $500 audit.
           </p>
         </div>
+        </>
+        ) : scan ? null : (
+          <p className="coai-scanner-empty">
+            Type your website above and run the check. You get a real read of your own public pages, not a sample.
+          </p>
+        )}
       </div>
       )}
       {!loading && scan ? <SiteScanPanel report={scan} /> : null}

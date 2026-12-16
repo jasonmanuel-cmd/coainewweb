@@ -4,6 +4,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type FormEvent, type RefO
 import { LEAD_STAGES, type CrmLead } from "@/lib/crm/types";
 import { FOLLOW_UP_QUEUES, followUpLabel, inFollowUpQueue, utcToday } from "@/lib/crm/follow-up";
 import { NotificationJournal } from "./NotificationJournal";
+import { ProspectFinder } from "./ProspectFinder";
 
 
 async function api(path: string, init?: RequestInit) {
@@ -81,6 +82,7 @@ export function HqWorkspace() {
       </section>
       <section className="hq-detail" aria-label="Lead details">{selected ? <LeadEditor key={`${selected.id}:${selected.updated_at}`} lead={selected} locked={busy} leaveEditor={leaveEditor} onSaved={() => setRevision(v => v + 1)} /> : <div className="hq-empty"><h2>Select an inquiry</h2><p>Contact details, consent, notes and follow-up live here.</p></div>}</section></div>
     </>}
+    {ready && <ProspectFinder />}
     {ready && <section className="hq-activity"><h2>Website activity</h2><p>{activity ? `${activity.reduce((sum, day) => sum + Number(day.views), 0)} page views in the last 30 UTC calendar days.` : "Activity totals unavailable until storage is connected."}</p>{activity && <ul>{["/", "/demo", "/pricing", "/intake", "/contact"].map(path => <li key={path}>{path === "/" ? "Homepage" : path}: {activity.filter(row => row.page === path).reduce((sum, row) => sum + Number(row.views), 0)}</li>)}</ul>}<p>Aggregate page views only, not unique visitors. No names, contact details, query strings or browsing histories are collected by this counter. DNT and Global Privacy Control are honored. Bot traffic and repeat visits may affect totals.</p></section>}
     {ready && <NotificationJournal revision={revision} />}
     <footer>COAI HQ · Owner review required before outreach. SMS permission applies only to the request described in the form.</footer>
