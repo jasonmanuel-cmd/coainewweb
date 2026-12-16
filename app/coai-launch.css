@@ -2802,3 +2802,179 @@ dialog.cl-intro video { width: 100%; height: 100%; object-fit: contain; position
 .cl-three .cl-card:nth-child(3) {
   border-top: 4px solid var(--cl-cyan);
 }
+
+/* Search and AI readiness panel (live scan result) */
+.coai-scan-panel {
+  margin-top: 20px;
+  padding: clamp(16px, 3vw, 24px);
+  border-radius: 12px;
+  background: rgba(8, 20, 36, 0.72);
+  border: 1px solid rgba(148, 197, 232, 0.22);
+  display: grid;
+  gap: 16px;
+}
+
+.coai-scan-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.coai-scan-head > div:first-child {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.coai-scan-head strong {
+  overflow-wrap: anywhere;
+  color: #f1f5f9;
+}
+
+.coai-scan-head small {
+  color: #8ba0b7;
+}
+
+.coai-scan-scores {
+  display: flex;
+  gap: 10px;
+}
+
+.coai-scan-score {
+  min-width: 78px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  text-align: center;
+  display: grid;
+  border: 1px solid rgba(148, 197, 232, 0.25);
+}
+
+.coai-scan-score strong {
+  font-size: 24px;
+  line-height: 1.1;
+}
+
+.coai-scan-score span {
+  font-size: 11px;
+  color: #a9bdd1;
+}
+
+.coai-scan-score.is-pass strong {
+  color: #34d399;
+}
+
+.coai-scan-score.is-warn strong {
+  color: #fbbf24;
+}
+
+.coai-scan-score.is-fail strong {
+  color: #fb923c;
+}
+
+.coai-scan-panel .coai-scan-chips {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.coai-scan-chip {
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  border: 1px solid rgba(148, 197, 232, 0.25);
+}
+
+.coai-scan-chip.is-on {
+  color: #d1fae5;
+  background: rgba(6, 78, 59, 0.3);
+}
+
+.coai-scan-chip.is-off {
+  color: #ffedd5;
+  background: rgba(124, 45, 18, 0.3);
+}
+
+.coai-scan-panel .coai-scan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.coai-scan-finding {
+  display: flex;
+  gap: 10px;
+  padding: 11px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.coai-scan-finding svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.coai-scan-finding.is-issue {
+  background: rgba(124, 45, 18, 0.24);
+  border: 1px solid rgba(249, 115, 22, 0.35);
+  color: #ffedd5;
+}
+
+.coai-scan-finding.is-issue svg {
+  color: #fb923c;
+}
+
+.coai-scan-finding.is-ok {
+  background: rgba(6, 78, 59, 0.22);
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  color: #d1fae5;
+}
+
+.coai-scan-finding.is-ok svg {
+  color: #34d399;
+}
+
+.coai-scan-panel .coai-scan-finding p,
+.coai-scan-panel .coai-scan-disclaimer {
+  margin: 0;
+  color: inherit;
+}
+
+.coai-scan-panel .coai-scan-disclaimer {
+  color: #8ba0b7;
+}
+
+.coai-scan-finding-title {
+  font-weight: 700;
+}
+
+.coai-scan-panel .coai-scan-finding-evidence,
+.coai-scan-panel .coai-scan-finding-fix {
+  font-size: 13px;
+  opacity: 0.9;
+}
+
+.coai-scan-sev {
+  margin-left: 8px;
+  padding: 1px 7px;
+  border-radius: 6px;
+  font-size: 11px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.coai-scan-sev.sev-high {
+  background: rgba(220, 38, 38, 0.35);
+}
+
+.coai-scan-cat {
+  margin-left: 6px;
+  font-size: 11px;
+  font-weight: 400;
+  opacity: 0.7;
+}
