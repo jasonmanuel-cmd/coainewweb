@@ -60,6 +60,9 @@ These are paid by the client directly to the provider, in the client's own accou
 
 ## Questions and answers
 
+Q: Is the Scorecard really free?
+A: Yes. The Job-Call Leak Scorecard is free, the findings are yours either way, and there is no obligation. If you want the deep dive, the Business Audit is $500 and credited toward a repair package.
+
 Q: Can I start with just the audit?
 A: Yes. The audit is $500 and the written findings are yours either way. If you choose a repair package, the $500 is credited toward it.
 
