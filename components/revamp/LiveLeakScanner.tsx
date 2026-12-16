@@ -4,6 +4,8 @@ import { AlertCircle, ArrowRight, CheckCircle2, Globe, Loader2, ShieldAlert } fr
 import Link from "next/link";
 import { useState } from "react";
 import type { AuditResult } from "@/lib/audit/run-audit";
+import type { ScanReport } from "@/lib/scan/deep-scan";
+import { SiteScanPanel } from "./SiteScanPanel";
 
 type DiagnosticPreset = {
   id: string;
@@ -97,6 +99,7 @@ export function LiveLeakScanner() {
   const [targetShown, setTargetShown] = useState(SAMPLE_PROFILES[0].url);
   const [note, setNote] = useState(SAMPLE_PROFILES[0].note);
   const [result, setResult] = useState<AuditResult>(SAMPLE_PROFILES[0].data);
+  const [scan, setScan] = useState<ScanReport | null>(null);
 
   function selectPreset(preset: DiagnosticPreset) {
     setError(null);
@@ -104,6 +107,7 @@ export function LiveLeakScanner() {
     setTargetShown(preset.url);
     setNote(preset.note);
     setResult(preset.data);
+    setScan(null);
   }
 
   async function onScanSubmit(event: React.FormEvent<HTMLFormElement>) {
@@ -113,14 +117,25 @@ export function LiveLeakScanner() {
     setError(null);
     setPendingUrl(trimmed);
     setLoading(true);
-    try {
-      const res = await fetch("/api/audit", {
+    setScan(null);
+    const post = (path: string, ms: number) =>
+      fetch(path, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ url: trimmed }),
-        signal: AbortSignal.timeout(SCAN_TIMEOUT_MS)
+        signal: AbortSignal.timeout(ms)
       });
+    try {
+      // Speed test and the search/AI readiness read run side by side; either can fail alone.
+      const [auditRes, scanRes] = await Promise.allSettled([post("/api/audit", SCAN_TIMEOUT_MS), post("/api/scan", 35_000)]);
+      let scanBody: ScanReport | null = null;
+      if (scanRes.status === "fulfilled" && scanRes.value.ok) {
+        scanBody = (await scanRes.value.json().catch(() => null)) as ScanReport | null;
+      }
+      if (auditRes.status === "rejected") throw auditRes.reason;
+      const res = auditRes.value;
       const body = (await res.json().catch(() => null)) as (AuditResult & { error?: string }) | null;
+      if (scanBody) setScan(scanBody);
       if (!res.ok || !body) {
         setError(body?.error || "Could not inspect that domain right now. Check the URL or try a sample below.");
         return;
@@ -190,7 +205,7 @@ export function LiveLeakScanner() {
         <p className="coai-scanner-loading" role="status">
           <Loader2 size={16} className="coai-spin" aria-hidden="true" />
           <span>
-            Scanning {pendingUrl}. Reading public HTML and running a mobile speed test. This can take up to 40
+            Scanning {pendingUrl}. Reading public HTML, robots.txt and llms.txt, and running a mobile speed test. This can take up to 40
             seconds.
           </span>
         </p>
@@ -243,6 +258,7 @@ export function LiveLeakScanner() {
         </div>
       </div>
       )}
+      {!loading && scan ? <SiteScanPanel report={scan} /> : null}
     </div>
   );
 }
