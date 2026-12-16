@@ -1,4 +1,9 @@
 import { describe, it, expect, afterEach, vi } from "vitest";
+
+// Hermetic DNS: public names resolve to a public IP; "rebind.test" resolves to a private one.
+vi.mock("node:dns/promises", () => ({
+  lookup: async (host: string) => (host === "rebind.test" ? [{ address: "10.0.0.5", family: 4 }] : [{ address: "93.184.216.34", family: 4 }])
+}));
 import { analyzeHtml, detectPlatform, parseRobots } from "@/lib/scan/analyze";
 import { buildFindings, deepScan, scoreFindings } from "@/lib/scan/deep-scan";
 
@@ -80,5 +85,12 @@ describe("deepScan", () => {
     expect(r.robots.present).toBe(false);
     expect(r.sitemap).toBe(false);
     expect(r.platform).toBe("wordpress");
+  });
+  it("refuses a public-looking name that resolves to a private address", async () => {
+    const spy = vi.fn();
+    vi.stubGlobal("fetch", spy);
+    const r = await deepScan("rebind.test");
+    expect(r.reachable).toBe(false);
+    expect(spy).not.toHaveBeenCalled();
   });
 });

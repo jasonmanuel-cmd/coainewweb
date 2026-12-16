@@ -15,16 +15,18 @@ export const PLATFORM_LABEL: Record<Platform, string> = {
 };
 
 export function detectPlatform(html: string, headers: Record<string, string> = {}): Platform {
-  const h = html.toLowerCase();
-  const gen = /<meta[^>]+name=["']generator["'][^>]+content=["']([^"']+)["']/i.exec(html)?.[1]?.toLowerCase() ?? "";
-  if (gen.includes("wordpress") || h.includes("/wp-content/") || h.includes("/wp-includes/")) return "wordpress";
-  if (gen.includes("wix") || h.includes("static.parastorage.com") || h.includes("wixstatic.com") || "x-wix-request-id" in headers) return "wix";
-  if (gen.includes("squarespace") || h.includes("static1.squarespace.com") || h.includes("squarespace-cdn.com")) return "squarespace";
-  if (h.includes("img1.wsimg.com") || h.includes("godaddy.com/websites") || gen.includes("godaddy")) return "godaddy";
-  if (h.includes("cdn.shopify.com") || gen.includes("shopify") || "x-shopid" in headers) return "shopify";
-  if (h.includes("editmysite.com") || gen.includes("weebly")) return "weebly";
-  if (h.includes("webflow.com") || gen.includes("webflow") || h.includes("data-wf-page")) return "webflow";
-  if (h.includes("/_next/static/") || "x-nextjs-cache" in headers) return "nextjs";
+  // Fingerprinting page source, not validating URLs: regexes keep the intent explicit.
+  const gen = /<meta[^>]+name=["']generator["'][^>]+content=["']([^"']+)["']/i.exec(html)?.[1] ?? "";
+  const has = (re: RegExp) => re.test(html);
+  const genIs = (re: RegExp) => re.test(gen);
+  if (genIs(/wordpress/i) || has(/\/wp-(content|includes)\//i)) return "wordpress";
+  if (genIs(/wix/i) || has(/static\.parastorage\.com|wixstatic\.com/i) || "x-wix-request-id" in headers) return "wix";
+  if (genIs(/squarespace/i) || has(/static1\.squarespace\.com|squarespace-cdn\.com/i)) return "squarespace";
+  if (genIs(/godaddy/i) || has(/img1\.wsimg\.com|godaddy\.com\/websites/i)) return "godaddy";
+  if (genIs(/shopify/i) || has(/cdn\.shopify\.com/i) || "x-shopid" in headers) return "shopify";
+  if (genIs(/weebly/i) || has(/editmysite\.com/i)) return "weebly";
+  if (genIs(/webflow/i) || has(/webflow\.com|data-wf-page/i)) return "webflow";
+  if (has(/\/_next\/static\//i) || "x-nextjs-cache" in headers) return "nextjs";
   return "custom";
 }
 

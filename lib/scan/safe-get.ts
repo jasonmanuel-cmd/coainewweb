@@ -1,4 +1,6 @@
+import { lookup } from "node:dns/promises";
 import { assertUrlSafeForServerFetch } from "../utils/safe-fetch-url";
+import { PublicError } from "../public-error";
 
 export type SafeGetResult = {
   ok: boolean;
@@ -9,6 +11,23 @@ export type SafeGetResult = {
 };
 
 const MAX_HOPS = 4;
+
+/**
+ * Resolve the hostname and refuse private, loopback or link-local answers, so a public
+ * name that points at an internal address (or rebinds to one) cannot reach the network.
+ * Residual risk: a rebind between this lookup and fetch's own lookup; the endpoint is
+ * also rate limited, returns no raw bodies, and only parses markers.
+ */
+async function assertResolvesPublic(urlString: string): Promise<void> {
+  const host = new URL(urlString).hostname.replace(/^\[|\]$/g, "");
+  const addrs = await lookup(host, { all: true });
+  if (!addrs.length) throw new PublicError("Host not allowed");
+  for (const { address, family } of addrs) {
+    const mapped = /^::ffff:(\d+\.\d+\.\d+\.\d+)$/i.exec(address)?.[1];
+    const probe = mapped ?? address;
+    assertUrlSafeForServerFetch(family === 6 && !mapped ? `http://[${probe}]/` : `http://${probe}/`);
+  }
+}
 const MAX_BYTES = 1_500_000;
 
 /**
@@ -21,6 +40,7 @@ export async function safeGet(url: string, timeoutMs = 10_000): Promise<SafeGetR
   try {
     for (let hop = 0; hop <= MAX_HOPS; hop++) {
       assertUrlSafeForServerFetch(current);
+      await assertResolvesPublic(current);
       const res = await fetch(current, {
         redirect: "manual",
         signal: AbortSignal.timeout(timeoutMs),
