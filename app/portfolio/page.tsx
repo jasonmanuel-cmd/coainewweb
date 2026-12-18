@@ -84,7 +84,7 @@ export default function PortfolioPage() {
           <span className="m-text-green">digital infrastructure?</span>
         </h2>
         <p>
-          Every business here started with a 30-minute diagnostic call and a clear scope. No fluff, no retainers. Just a
+          Every business here started with a conversation and a clear scope. No fluff, no retainers. Just a
           system you own outright.
         </p>
         <div className="m-cta-actions">

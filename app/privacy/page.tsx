@@ -39,7 +39,7 @@ export default function PrivacyPage() {
 
         <section className="m-legal-section">
           <h2>2. Information We Collect</h2>
-          <p>When you contact us, request a diagnostic, or engage our services, we may collect:</p>
+          <p>When you contact us, request an audit, or engage our services, we may collect:</p>
           <ul>
             <li>Name, business name, phone number, email address, website URL, and service-area details.</li>
             <li>Messages, project requirements, and business metrics you choose to submit.</li>
@@ -56,7 +56,7 @@ export default function PrivacyPage() {
         <section className="m-legal-section">
           <h2>3. How We Use Information</h2>
           <ul>
-            <li>Respond to inquiries, prepare diagnostics, and provide requested services.</li>
+            <li>Respond to inquiries, prepare audits, and provide requested services.</li>
             <li>Operate, secure, debug, and improve this website.</li>
             <li>Measure aggregate traffic and site performance.</li>
             <li>Maintain inquiry records, owner notes, pipeline stages, and follow-up dates in a private CRM.</li>

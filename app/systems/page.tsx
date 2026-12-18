@@ -136,7 +136,7 @@ export default function SystemsPage() {
             <h2 id="systems-scope-title">A catalog is not a promise that every module is included.</h2>
             <p>
               The {OFFERS.website.name} is {OFFERS.website.price}, and the packages and add-ons built on it are priced on the
-              pricing page. Advanced integrations and lifecycle modules are quoted only when the diagnostic finds a real use
+              pricing page. Advanced integrations and lifecycle modules are quoted only when the audit finds a real use
               for them. Your statement of work names every included system before you approve it.
             </p>
           </div>

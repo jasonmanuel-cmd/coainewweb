@@ -141,7 +141,7 @@ export default async function PlacePage({ params }: { params: Promise<Params> })
         <LinkRow links={nearby.map((other) => ({ name: other.name, href: `/website-design/${other.slug}` }))} />
         <div className="m-text-block">
           <p>
-            Phone support runs on {CONTACT.phoneDisplay} from {CONTACT.city}, {CONTACT.region}. Diagnostics and builds are
+            Phone support runs on {CONTACT.phoneDisplay} from {CONTACT.city}, {CONTACT.region}. Audits and builds are
             delivered remotely, so distance does not change how the work is done.
           </p>
           <p>

@@ -33,7 +33,7 @@ Contractors and service businesses: home builders, general contractors, hauling,
 
 Primary: Bakersfield, Delano, Shafter, Tehachapi and the rest of Kern County, California.
 
-Diagnostics, builds, integrations and maintenance are delivered remotely, so clients elsewhere in California and the United States are served nationwide. There is no walk-in office; the business is a service-area business.
+Audits, builds, integrations and maintenance are delivered remotely, so clients elsewhere in California and the United States are served nationwide. There is no walk-in office; the business is a service-area business.
 
 ## The audit and three repair packages
 
@@ -90,7 +90,7 @@ A: We agree on the communication workflow, consent and opt-out requirements befo
 ## Pages
 
 - [Home and solutions](https://www.chaoticallyorganizedai.com/#solutions)
-- [Live website diagnostic](https://www.chaoticallyorganizedai.com/#scanner)
+- [Live website check](https://www.chaoticallyorganizedai.com/#scanner)
 - [Request an inquiry](https://www.chaoticallyorganizedai.com/intake)
 - [About](https://www.chaoticallyorganizedai.com/about)
 - [Privacy](https://www.chaoticallyorganizedai.com/privacy)

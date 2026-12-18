@@ -30,7 +30,7 @@ export function FounderSpotlight() {
             Before building software or AI workflows, Jason spent <strong>{FOUNDER_TRADE_YEARS} years in construction and the trades</strong>, with event production at Insomniac Events and retail along the way. In the field, missed communication stalls crews and loses real work.
           </p>
           <p className="coai-founder-sub">
-            At COAI, you work directly with Jason from the first diagnostic through tested handoff. Your website, phone routing, and customer records stay in accounts your business owns outright.
+            At COAI, you work directly with Jason from the first audit through tested handoff. Your website, phone routing, and customer records stay in accounts your business owns outright.
           </p>
 
           <div className="coai-protocol-pills">

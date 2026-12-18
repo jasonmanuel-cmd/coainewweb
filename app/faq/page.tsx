@@ -49,7 +49,7 @@ export default function FaqPage() {
           </h1>
           <p className="m-hero-sub">
             No fluff. No sales language. If you have a question that isn&apos;t here, call {CONTACT.phoneDisplay} or run
-            the diagnostic - that&apos;s where the real conversation starts.
+            the free scan - that&apos;s where the real conversation starts.
           </p>
         </div>
       </div>
@@ -62,7 +62,7 @@ export default function FaqPage() {
           Call us. <span className="m-text-green">No script, no pitch.</span>
         </h2>
         <p>
-          Jason picks up or calls back same day. Or run the diagnostic - that 30-minute session answers most questions
+          Jason picks up or calls back same day. Or run the free scan - it answers most questions
           with actual data about your specific situation.
         </p>
         <div className="m-cta-row">

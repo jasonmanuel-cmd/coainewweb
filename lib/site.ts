@@ -117,7 +117,7 @@ export const GEO = {
   longitude: -119.0187
 } as const;
 
-export const SITE_DESCRIPTION = "COAI provides intelligent business infrastructure for contractors and service businesses: digital diagnostics, connected customer inquiry and follow-up systems, and advanced operational integrations in Bakersfield, Kern County and nationwide."
+export const SITE_DESCRIPTION = "COAI provides intelligent business infrastructure for contractors and service businesses: digital audits, connected customer inquiry and follow-up systems, and advanced operational integrations in Bakersfield, Kern County and nationwide."
 
 /** Category descriptor. Sits beneath the buyer-facing outcome line, never in front of it. */
 export const CATEGORY = "Intelligent Business Infrastructure";
