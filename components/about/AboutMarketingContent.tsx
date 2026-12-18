@@ -84,7 +84,7 @@ export function AboutMarketingContent() {
                   COAI is founder-led. Jason scopes the work, talks to the client, makes the architecture decisions, and
                   stays accountable through handoff. AI tools help with research, testing, and implementation. They do not
                   replace a named person on the account.{" "}
-                  <strong>You work directly with Jason from the first diagnostic through launch.</strong>
+                  <strong>You work directly with Jason from the first audit through launch.</strong>
                 </p>
               </div>
               <div className="m-story-block">

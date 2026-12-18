@@ -56,7 +56,7 @@ export default function IndustriesIndexPage() {
       <Section label="Coverage" heading="Where the work happens." tinted>
         <Prose
           paragraphs={[
-            "Most clients are in Bakersfield, Delano, Shafter and Tehachapi, with the rest of Kern County covered from Bakersfield. Diagnostics and builds are delivered remotely, so the same process applies anywhere in the United States."
+            "Most clients are in Bakersfield, Delano, Shafter and Tehachapi, with the rest of Kern County covered from Bakersfield. Audits and builds are delivered remotely, so the same process applies anywhere in the United States."
           ]}
         />
         <LinkRow links={PLACES.map((place) => ({ name: place.name, href: `/website-design/${place.slug}` }))} />

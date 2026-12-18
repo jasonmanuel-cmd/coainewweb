@@ -27,7 +27,7 @@ export const FAQ_MARKETING_SECTIONS: FaqMarketingSection[] = [
     items: [
       {
         question: "What does it cost to work with COAI?",
-        answer: `Every project starts with a custom website. The ${OFFERS.website.name} is ${OFFERS.website.price} flat — ${OFFERS.website.terms}. From there you choose a package or individual add-ons: ${PACKAGES.map((pkg) => `${pkg.name} ${pkg.total}`).join(", ")} (each includes the website). The ${OFFERS.scorecard.name} is free for qualified owner-operators; ${OFFERS.scorecard.alt.toLowerCase()}.\n\nThe diagnostic call and the proposal are free. You only pay once a written scope is agreed and work begins. The pricing page lists every package and all ${ADDON_COUNT} add-ons and is the single source of truth for every number.`
+        answer: `Every project starts with a custom website. The ${OFFERS.website.name} is ${OFFERS.website.price} flat — ${OFFERS.website.terms}. From there you choose a package or individual add-ons: ${PACKAGES.map((pkg) => `${pkg.name} ${pkg.total}`).join(", ")} (each includes the website). The ${OFFERS.scorecard.name} is free for qualified owner-operators; ${OFFERS.scorecard.alt.toLowerCase()}.\n\nThe call and the proposal are free. You only pay once a written scope is agreed and work begins. The pricing page lists every package and all ${ADDON_COUNT} add-ons and is the single source of truth for every number.`
       },
       {
         question: "Are there monthly fees or retainers?",
@@ -132,7 +132,7 @@ export const FAQ_MARKETING_SECTIONS: FaqMarketingSection[] = [
       {
         question: "Do you only work with Bakersfield businesses?",
         answer:
-          "Bakersfield and Kern County are the primary focus because the market is underserved and Jason knows it from the inside. The portfolio does include work outside the area. If you are outside Bakersfield the same systems and the same diagnostic process apply."
+          "Bakersfield and Kern County are the primary focus because the market is underserved and Jason knows it from the inside. The portfolio does include work outside the area. If you are outside Bakersfield the same systems and the same audit process apply."
       },
       {
         question: "Do you offer Spanish-language builds?",

@@ -8,7 +8,7 @@ import { CONTACT, LEGAL_NAME, SITE_URL } from "@/lib/site";
 export const metadata: Metadata = pageMetadata({
   title: "Terms of Service",
   description:
-    "Terms of service for Chaotically Organized AI: scope agreements, payment, IP ownership, diagnostics disclaimer, and California law.",
+    "Terms of service for Chaotically Organized AI: scope agreements, payment, IP ownership, tool disclaimer, and California law.",
   path: "/terms"
 });
 
@@ -105,12 +105,12 @@ export default function TermsPage() {
         </div>
 
         <div className="m-legal-section">
-          <h2>7. Diagnostic Tools</h2>
+          <h2>7. Scanner and Calculator Tools</h2>
           <p>
-            The diagnostic and ROI calculator tools on this Site provide estimates based on user-provided inputs.
+            The site scanner and ROI calculator tools on this Site provide estimates based on user-provided inputs.
             Results are illustrative and not guaranteed. Actual revenue recovery depends on many factors including
             business operations, market conditions, and implementation quality. COAI makes no warranty as to the
-            accuracy of diagnostic estimates.
+            accuracy of scanner and calculator estimates.
           </p>
         </div>
 

@@ -55,7 +55,7 @@ export const PLACES: Place[] = [
     faqs: [
       [
         "Do you only work with Bakersfield businesses?",
-        "No. Bakersfield is home base and most clients are in Kern County, but diagnostics, builds and maintenance are delivered remotely, so businesses elsewhere in California and the rest of the United States are served the same way."
+        "No. Bakersfield is home base and most clients are in Kern County, but audits, builds and maintenance are delivered remotely, so businesses elsewhere in California and the rest of the United States are served the same way."
       ],
       [
         "How long does a site take to build?",
@@ -95,7 +95,7 @@ export const PLACES: Place[] = [
         "No. Access is set up in accounts you own, work happens remotely, and the handoff is documented. The only reason to meet in person is if you want to."
       ],
       [
-        "What is the difference between the diagnostic and the build?",
+        "What is the difference between the audit and the build?",
         "The audit is $500 and produces written findings, credited toward the repair package you choose. Each package is priced in writing after the audit."
       ]
     ]
@@ -107,7 +107,7 @@ export const PLACES: Place[] = [
     label: "Shafter, CA",
     title: "Website Design in Shafter, CA",
     description:
-      "Website diagnostics and builds for Shafter businesses along the 43 and 99 corridor, with mobile speed, schema and call routing tested before handoff.",
+      "Website audits and builds for Shafter businesses along the 43 and 99 corridor, with mobile speed, schema and call routing tested before handoff.",
     intro:
       "Shafter is a working town on a busy corridor. When someone searches for a service here, they usually want a phone answered today.",
     body: [
@@ -125,7 +125,7 @@ export const PLACES: Place[] = [
       ],
       [
         "Can you fix a slow site without rebuilding it?",
-        "Often, yes. The diagnostic identifies what is actually costing load time and lost taps before anyone proposes a rebuild. Some findings are repairs; some are rebuilds; the report says which is which."
+        "Often, yes. The audit identifies what is actually costing load time and lost taps before anyone proposes a rebuild. Some findings are repairs; some are rebuilds; the report says which is which."
       ],
       [
         "How do I know what it costs before I commit?",
@@ -179,7 +179,7 @@ export const PLACES: Place[] = [
     body: [
       "Energy, agriculture, logistics and construction dominate different corners of Kern County, and the buyer in Delano is not the buyer in Tehachapi. A single homepage that vaguely claims to serve everyone is how a business ends up ranking for nothing in particular.",
       "We handle that with real pages for the towns and trades that matter, accurate service-area markup, and contact paths tested on a phone rather than a desktop. Where a business genuinely covers the whole county, the site says so and links the towns.",
-      "Diagnostics and builds are delivered remotely from Bakersfield, with phone support on the published number and a documented handoff so the accounts and code stay in your name."
+      "Audits and builds are delivered remotely from Bakersfield, with phone support on the published number and a documented handoff so the accounts and code stay in your name."
     ],
     industries: ["home-builders", "hauling", "food-service", "glass-glazing"],
     nearby: ["bakersfield", "delano", "shafter", "tehachapi"],
@@ -296,7 +296,7 @@ export const INDUSTRIES: Industry[] = [
       ],
       [
         "Can you work with my existing phone number?",
-        "Usually. The diagnostic checks how calls are currently routed before anything changes."
+        "Usually. The audit checks how calls are currently routed before anything changes."
       ]
     ]
   },

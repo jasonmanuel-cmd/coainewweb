@@ -193,7 +193,7 @@ export default function HomePage() {
       <section className="coai-lab-band" id="scanner" aria-labelledby="live-scanner-title">
         <div className="cl-shell cl-section">
           <div className="coai-lab-head">
-            <p className="cl-kicker">WEBSITE DIAGNOSTIC</p>
+            <p className="cl-kicker">WEBSITE CHECK</p>
             <h2 id="live-scanner-title">See what search engines and mobile buyers actually hit.</h2>
             <p className="cl-intro">
               Run a live public markup and mobile speed check on your domain, or compare the baseline examples below before booking the full call-path audit.
@@ -240,14 +240,14 @@ export default function HomePage() {
             <p className="cl-kicker">SERVICE AREA</p>
             <h2>Local to Bakersfield. Available nationwide.</h2>
             <p className="cl-intro">
-              Based in Bakersfield, California, serving trades and service businesses in Delano, Shafter, Tehachapi, and across Kern County. Diagnostics and builds are delivered remotely, so distance is never a blocker.
+              Based in Bakersfield, California, serving trades and service businesses in Delano, Shafter, Tehachapi, and across Kern County. Audits and builds are delivered remotely, so distance is never a blocker.
             </p>
           </div>
           <div className="coai-area-card">
             <MapPin size={26} aria-hidden="true" />
             <h3>Bakersfield &amp; Kern County Home Base</h3>
             <p>
-              Diagnostics, custom builds, CRM integrations, and ongoing maintenance are handled remotely with direct phone support on {CONTACT.phoneDisplay}.
+              Audits, custom builds, CRM integrations, and ongoing maintenance are handled remotely with direct phone support on {CONTACT.phoneDisplay}.
             </p>
             <Link href="/privacy" className="coai-area-link">
               Privacy and data handling <ArrowRight size={14} aria-hidden="true" />
@@ -302,7 +302,7 @@ export default function HomePage() {
           </p>
           <div className="cl-actions">
             <Link className="cl-button" href="/intake">
-              Request My Diagnostic <ArrowRight size={18} aria-hidden="true" />
+              Request My Audit <ArrowRight size={18} aria-hidden="true" />
             </Link>
             <a className="cl-button cl-outline" href={`tel:${CONTACT.phoneE164}`}>
               <PhoneIncoming size={18} aria-hidden="true" /> {CONTACT.phoneDisplay}

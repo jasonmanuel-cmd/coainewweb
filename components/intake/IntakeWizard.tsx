@@ -239,7 +239,7 @@ export function IntakeWizard({ packageInterest }: IntakeWizardProps) {
             <div className="m-step-label">Quick Snapshot</div>
             <h2 className="m-step-title">Tell us about your business</h2>
             <p className="m-step-sub">
-              {buildInquiry ? "Share your setup, then leave your contact details. Jason will review the fit and scope before you commit. The revenue estimate is optional." : <>Finish this in about <strong>60 seconds</strong>. Use your own inputs to estimate revenue at risk, or skip ahead to request a diagnostic.</>}
+              {buildInquiry ? "Share your setup, then leave your contact details. Jason will review the fit and scope before you commit. The revenue estimate is optional." : <>Finish this in about <strong>60 seconds</strong>. Use your own inputs to estimate revenue at risk, or skip ahead to request an audit.</>}
             </p>
 
             <div className="m-intake-field-group">
@@ -393,7 +393,7 @@ export function IntakeWizard({ packageInterest }: IntakeWizardProps) {
 
         {step === 3 ? (
           <div className="m-step-panel">
-            <div className="m-step-label">{buildInquiry ? "Discuss Your Build" : "Request Your Diagnostic"}</div>
+            <div className="m-step-label">{buildInquiry ? "Discuss Your Build" : "Request Your Audit"}</div>
             <h2 className="m-step-title">{buildInquiry ? "Tell us where to follow up about your build." : "Where should we send your baseline report?"}</h2>
             <p className="m-step-sub">
               You get a confirmation once the request goes through.{" "}

@@ -25,14 +25,14 @@ export const metadata: Metadata = pageMetadata({
 const HUB_FAQS: [string, string][] = [
   [
     "Do I have to replace my website?",
-    "No. The diagnostic identifies what is actually costing you calls and inquiries. Some findings are repairs to the existing site, some are rebuilds, and the written report says which is which before you spend anything."
+    "No. The audit identifies what is actually costing you calls and inquiries. Some findings are repairs to the existing site, some are rebuilds, and the written report says which is which before you spend anything."
   ],
   [
     "What does a site cost?",
     "The audit is $500 and is credited toward the repair package you choose. Each package is priced in writing after the audit. Third-party hosting and phone service are paid directly by you, in your own accounts."
   ],
   [
-    "Why do you lead with a diagnostic instead of a proposal?",
+    "Why do you lead with an audit instead of a proposal?",
     "Because most businesses are told to rebuild before anyone has tested their phone, forms or listings. A written set of findings is a cheaper first step than a new website that solves the wrong problem."
   ]
 ];
@@ -44,7 +44,7 @@ export default function WebsiteDesignPage() {
   ]);
   const service = serviceJsonLd(
     "Website design for service businesses",
-    "Call-first website builds, diagnostics and repair for trades and service businesses in Bakersfield, Kern County and remotely across the United States.",
+    "Call-first website builds, audits and repair for trades and service businesses in Bakersfield, Kern County and remotely across the United States.",
     "/website-design"
   );
 
