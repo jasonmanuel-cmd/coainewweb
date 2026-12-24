@@ -1,5 +1,7 @@
 import {
   CONTACT,
+  SITE_DESCRIPTION,
+  FOUNDER_TRADE_YEARS,
   FOUNDER,
   GEO,
   HAS_MAP_URL,
@@ -43,6 +45,7 @@ export function organizationJsonLd(): Graph {
         "@id": ORG_ID,
         name: ORG_NAME,
         legalName: LEGAL_NAME,
+        description: SITE_DESCRIPTION,
         url: SITE_URL,
         logo: `${SITE_URL}/coai-logo-square.png`,
         telephone: CONTACT.phoneE164,
@@ -87,7 +90,7 @@ export function organizationJsonLd(): Graph {
         email: FOUNDER.email,
         url: `${SITE_URL}/about`,
         sameAs: [...FOUNDER_SAME_AS],
-        description: "Founder of Chaotically Organized AI, Bakersfield CA. 13 years in construction and the trades.",
+        description: `Founder of Chaotically Organized AI, Bakersfield CA. ${FOUNDER_TRADE_YEARS} years in construction and the trades, now helping small trade businesses set up and learn practical AI workflows.`,
         worksFor: { "@id": ORG_ID }
       }
     ]
@@ -104,6 +107,7 @@ export function webSiteJsonLd(): WithContext<WebSite> {
     name: ORG_NAME,
     url: SITE_URL,
     publisher: { "@id": ORG_ID },
+    description: SITE_DESCRIPTION,
     inLanguage: "en-US"
     // No SearchAction: this site has no site search, so advertising one in
     // schema would mislead crawlers (God Mode audit, SEO fixes #2).

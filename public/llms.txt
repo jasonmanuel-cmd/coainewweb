@@ -1,18 +1,18 @@
 # Chaotically Organized AI (COAI)
 
-> Chaotically Organized AI, LLC is a service-area business based in Bakersfield, California. It finds and repairs the gaps where contractors and service businesses lose inquiries: broken or slow websites, missing or wrong structured data, unanswered calls, and follow-up that never happens.
+> Chaotically Organized AI, LLC is a service-area business based in Bakersfield, California. It helps contractors and small trade businesses choose, set up and learn practical AI workflows. COAI founder Jason Manuel has 13 years of construction and trades experience.
 
-Last updated: 2026-12-23
+Last updated: 2026-12-24
 
 ## What COAI does
 
-COAI works in three stages: find the leak, fix the leak, run the system.
+COAI works in three stages: understand the work, set it up, teach the crew. Start with a repetitive task such as job notes, quote follow-up, calls or paperwork, define human approval boundaries, test it, and document the handoff.
 
 - Find the leak: trace a real buyer path across Google Search, AI answers, the website, phone routing and quote follow-up, then document where inquiries are lost.
 - Fix the leak: repair the agreed priority problems, including mobile speed, structured data, lead capture and missed-call recovery.
 - Run the system: monitor the agreed workflows, report verified inquiry activity, and maintain the stack.
 
-Work is written to a scope before it starts. Each engagement is delivered in about 2 to 3 weeks once scope and access are confirmed, and the client keeps ownership of the code repositories and accounts.
+Work is written to a scope before it starts. Timing depends on scope and access. Clients retain control of accounts and business data and own paid bespoke code and deliverables under the agreement. Third-party licenses, reusable COAI tools, subscriptions and ongoing support are disclosed separately.
 
 ## Who COAI serves
 
@@ -25,6 +25,8 @@ Contractors and service businesses: home builders, general contractors, hauling,
 - Email: chaoticallyorganizedai@gmail.com
 - Booking: https://calendar.app.google/EPr6vGFuVZ7e7pEa7
 - Website: https://www.chaoticallyorganizedai.com/
+- Practical guide: https://www.chaoticallyorganizedai.com/ai-for-small-business
+- Workflow finder: https://www.chaoticallyorganizedai.com/#ai-fit
 - Inquiry form: https://www.chaoticallyorganizedai.com/intake
 - Published client builds: https://www.chaoticallyorganizedai.com/work
 - Client testimonials: https://www.chaoticallyorganizedai.com/reviews

@@ -9,13 +9,15 @@ export function RevampFooter() {
         <div className="cl-footer-grid">
           <div className="cl-footer-brand">
             <CoaiBanner />
-            <p className="cl-footer-tagline">Intelligent Business Infrastructure · Where Chaos Meets Clarity</p>
-            <p>Find the leak. Fix the leak. Run the system. Custom-engineered websites, call recovery, and workflows you own outright.</p>
+            <p className="cl-footer-tagline">Practical AI for the Trades · Where Chaos Meets Clarity</p>
+            <p>Tradesman-led AI setup and teaching. We build around your day and hand off the paid custom work, accounts and data under a clear agreement.</p>
             <p className="cl-footer-loc">Bakersfield &amp; Kern County · Remote services nationwide</p>
           </div>
 
           <div>
             <h3>Solutions</h3>
+            <p><Link href="/ai-for-small-business">Start with AI</Link></p>
+            <p><Link href="/#ownership">Own your build</Link></p>
             <p><Link href="/#audit">01 · Business Audit ($500)</Link></p>
             <p><Link href="/missed-call-text-back">02 · Missed-Call Text-Back + CRM</Link></p>
             <p><Link href="/#organization">03 · Business Organization CRM</Link></p>

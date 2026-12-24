@@ -18,21 +18,21 @@ import { ClientWorkShowcase } from "@/components/revamp/ClientWorkShowcase";
 import { CoaiIntro } from "@/components/revamp/CoaiIntro";
 import { FounderSpotlight } from "@/components/revamp/FounderSpotlight";
 import { HeroSignalField } from "@/components/revamp/HeroSignalField";
-import { JourneyCommandConsole } from "@/components/revamp/JourneyCommandConsole";
+import { AiWorkflowFinder } from "@/components/revamp/AiWorkflowFinder";
 import { LiveLeakScanner } from "@/components/revamp/LiveLeakScanner";
 import { RevenueCalculator } from "@/components/revamp/RevenueCalculator";
 import { LAUNCH_FAQS, LAUNCH_OFFERS } from "@/lib/coai-launch";
 import { launchFaqJsonLd, launchOfferCatalogJsonLd } from "@/lib/schema";
 import { pageMetadata } from "@/lib/metadata";
-import { BOOKING_URL, CONTACT, THIRD_PARTY_COSTS } from "@/lib/site";
+import { BOOKING_URL, CONTACT, THIRD_PARTY_COSTS, FOUNDER_TRADE_YEARS } from "@/lib/site";
 
 const CORE_OFFER_ID = "scorecard";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Bakersfield Website Design & AI Phone Systems",
-  description: "Custom websites, local SEO and missed-call text-back for Bakersfield service businesses. Start with a free Scorecard and see real client work.",
+  title: "AI Setup for Contractors & Small Businesses in Bakersfield",
+  description: "Get practical AI setup and training from a tradesman turned software builder. COAI helps Bakersfield contractors and small businesses put AI to work, keep control and learn.",
   path: "/",
-  modified: "2026-12-23"
+  modified: "2026-12-24"
 });
 
 type Offer = (typeof LAUNCH_OFFERS)[number];
@@ -80,23 +80,25 @@ export default function HomePage() {
         <HeroSignalField />
         <div className="cl-shell cl-hero-grid">
           <div className="coai-hero-copy">
-            <p className="cl-eyebrow">INTELLIGENT BUSINESS INFRASTRUCTURE</p>
-            <h1>Bakersfield Website Design &amp; AI Phone Systems</h1>
+            <p className="cl-eyebrow">BUILT IN THE TRADES. BUILT FOR THE TRADES.</p>
+            <h1>Put AI to work in your trade business.</h1>
             <p className="cl-lede">
-              Stop losing the customers you have already earned. We build and repair websites, connect missed-call follow-up, and help local service businesses get found. You own the systems.
+              You know your trade. We know what it takes to run one. After {FOUNDER_TRADE_YEARS} years in construction and the trades, Jason builds practical AI workflows around the way small crews actually work, then teaches you how to use them. From plumbers and electricians to roofers and small crews, we make the technology fit the work.
             </p>
 
             <div className="cl-actions">
-              <Link className="cl-button" href="/intake?pkg=scorecard">
-                Get my free Scorecard <ArrowRight size={18} aria-hidden="true" />
+              <Link className="cl-button" href="#ai-fit">
+                Find my first AI workflow <ArrowRight size={18} aria-hidden="true" />
               </Link>
-              <Link className="cl-button cl-outline" href="/work">
-                See real client work
+              <Link className="cl-button cl-outline" href="#callback">
+                Talk to Jason
               </Link>
             </div>
 
+            <p className="ai-hero-proof">Hands-on setup &amp; training · Client-owned paid custom code · Direct support</p>
             <p className="cl-location">Bakersfield &amp; Kern County · Remote services nationwide</p>
             <p className="cl-hero-contact">
+              <Link href="/ai-for-small-business">How to start with AI</Link> ·{" "}
               <Link href="/website-design/bakersfield">Website design and repairs</Link> ·{" "}
               <Link href="/missed-call-text-back">Missed-call text-back</Link>
             </p>
@@ -106,16 +108,16 @@ export default function HomePage() {
             </p>
           </div>
 
-          <JourneyCommandConsole />
+          <AiWorkflowFinder />
         </div>
       </section>
 
       <section className="cl-band coai-solutions-band" id="solutions">
         <div className="cl-shell cl-section">
-          <p className="cl-kicker">THE SCORECARD, THE AUDIT, THEN THE REPAIR</p>
-          <h2>Start free. Then pick the repair.</h2>
+          <p className="cl-kicker">START WITH YOUR BUSINESS, NOT A TOOL</p>
+          <h2>Start with one problem. Build the right solution.</h2>
           <p className="cl-intro">
-            Start with the free Job-Call Leak Scorecard. Want the deep dive? The $500 audit is credited toward whichever repair package you choose, and each package is priced in writing after the audit. Submitting an inquiry does not trigger any charge.
+            Talk through the task with us, or <Link href="/intake?pkg=scorecard">Get my free Scorecard</Link> to check missed calls and online visibility. If a deeper audit makes sense, the $500 audit is credited toward the repair package you choose. Every paid project has a written scope and price.
           </p>
 
           <div className="cl-audit-row">
@@ -155,29 +157,29 @@ export default function HomePage() {
       <section className="coai-process-band" id="process">
         <div className="cl-shell cl-section">
           <p className="cl-kicker">HOW WE WORK</p>
-          <h2>Find the leak. Fix the leak. Run the system.</h2>
+          <h2>Understand the work. Set it up. Teach the crew.</h2>
           <p className="cl-intro">
-            Every engagement starts with a written scope and a testable customer path from first search to signed job.
+            You work directly with Jason. Ask questions without jargon or judgment; we agree on the task, data boundaries, scope and proof before implementation.
           </p>
           <div className="cl-three">
             {[
               {
                 num: "01",
                 icon: Search,
-                title: "Find the leak",
-                text: "Trace your real buyer path across Google Search, AI answers, your website, phone routing, and quote follow-up to establish an honest baseline."
+                title: "Understand your day",
+                text: "Show us the calls, notes, paperwork or follow-ups taking up your day. We look at what already works and decide what should stay human."
               },
               {
                 num: "02",
                 icon: Workflow,
-                title: "Fix the leak",
-                text: "Repair priority bottlenecks, improve mobile speed and schema structure, connect missed-call capture, and test every inquiry route before handoff."
+                title: "Set it up together",
+                text: "Choose one practical workflow and the right tools. Agree on scope and approvals, then configure or build it and test it against a real task."
               },
               {
                 num: "03",
                 icon: ChartNoAxesCombined,
-                title: "Run the system",
-                text: "Monitor agreed workflows, report verified inquiry activity, and maintain your stack while every code repository and account stays in your name."
+                title: "Learn it. Keep it.",
+                text: "Practice the workflow together and receive written handoff instructions. Your accounts and business data stay yours; paid bespoke code and deliverables transfer under the agreement. Ongoing support is agreed separately."
               }
             ].map(({ num, icon: Icon, title, text }) => (
               <article className="cl-process" key={title}>
@@ -195,11 +197,13 @@ export default function HomePage() {
 
       <FounderSpotlight />
 
+      <section className="cl-band" id="ownership"><div className="cl-shell cl-section cl-split"><div><p className="cl-kicker">YOUR BUSINESS STAYS YOURS</p><h2>We build it with you. You are not renting your business from us.</h2><p className="cl-intro">You keep control of your accounts, business data and paid bespoke code and deliverables under the written agreement. If you move on, we document how to hand off your build.</p></div><div className="coai-console ai-ownership"><p className="coai-console-id">CLEAR HANDOFF</p><ul><li><Check aria-hidden="true" size={18} /> Client-controlled accounts and data</li><li><Check aria-hidden="true" size={18} /> Paid custom deliverables, as agreed</li><li><Check aria-hidden="true" size={18} /> Documentation and hands-on teaching</li><li><Check aria-hidden="true" size={18} /> Third-party licenses and reusable tools explained</li></ul><p className="coai-console-foot">Support, subscriptions and usage costs are scoped in advance. No surprise lock-in promises.</p><Link href="/about" className="cl-button">Meet the person behind COAI <ArrowRight aria-hidden="true" size={16} /></Link></div></div></section>
+
       <section className="coai-lab-band" id="scanner" aria-labelledby="live-scanner-title">
         <div className="cl-shell cl-section">
           <div className="coai-lab-head">
-            <p className="cl-kicker">WEBSITE CHECK</p>
-            <h2 id="live-scanner-title">See what search engines and mobile buyers actually hit.</h2>
+            <p className="cl-kicker">TOOLS YOU CAN ACTUALLY TRY</p>
+            <h2 id="live-scanner-title">A website check is one useful starting point.</h2>
             <p className="cl-intro">
               Run a live public markup and mobile speed check on your domain, or compare the baseline examples below before booking the full call-path audit.
             </p>
@@ -211,7 +215,7 @@ export default function HomePage() {
               <p className="cl-kicker">MISSED-CALL RECOVERY EXAMPLE</p>
               <h3>What happens at 4:15 PM when your crew can&apos;t pick up?</h3>
               <p className="cl-intro">
-                Step through this interactive example to see how an unanswered ring can collect job details and hand off a clear owner callback summary.
+                Step through a simulated example of how an unanswered ring could collect job details and hand off an owner callback summary. No real calls or messages are sent.
               </p>
             </div>
             <LeadResponseDemo />
@@ -227,7 +231,7 @@ export default function HomePage() {
 
       <section className="cl-shell cl-section cl-split coai-calc-section" id="calculator">
         <div>
-          <p className="cl-kicker">THE COST OF DOING NOTHING</p>
+          <p className="cl-kicker">ONE EXAMPLE: MISSED CALLS</p>
           <h2>What could a missed ring be worth?</h2>
           <p className="cl-intro">
             Pick a trade preset or adjust the numbers below to estimate monthly revenue at risk. Calculations assume 40% unanswered inquiries and 25% booking intent, rather than promising guaranteed sales.
@@ -263,7 +267,7 @@ export default function HomePage() {
 
       <section className="cl-shell cl-section coai-faq-section" id="faq">
         <p className="cl-kicker">QUESTIONS</p>
-        <h2>Know what you&apos;re buying.</h2>
+        <h2>Ask questions before you commit.</h2>
         <p className="cl-intro">
           The audit is $500 and the written findings are yours either way. If you go ahead with a repair package, the $500 is credited toward it.
           Monthly management, third-party costs and any work outside the written scope are agreed before they are billed.
@@ -301,13 +305,13 @@ export default function HomePage() {
       <section className="cl-end" id="contact">
         <div className="cl-shell cl-section">
           <p className="cl-eyebrow">START HERE</p>
-          <h2>Find out what is costing you opportunities.</h2>
+          <h2>Let&apos;s find a useful place to start.</h2>
           <p>
-            Tell us about your business in two minutes. We will confirm the right scope, pricing, and next steps before you commit.
+            Tell us what your team struggles with, even if you do not know which tools you need. We can help choose a practical next step.
           </p>
           <div className="cl-actions">
-            <Link className="cl-button" href="/intake?pkg=audit">
-              Request My Audit <ArrowRight size={18} aria-hidden="true" />
+            <Link className="cl-button" href="#callback">
+              Talk to Jason <ArrowRight size={18} aria-hidden="true" />
             </Link>
             <a className="cl-button cl-outline" href={`tel:${CONTACT.phoneE164}`}>
               <PhoneIncoming size={18} aria-hidden="true" /> {CONTACT.phoneDisplay}

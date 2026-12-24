@@ -19,6 +19,8 @@ export const LAUNCH_OFFERS = [
 ] as const;
 
 export const LAUNCH_FAQS = [
+ ["Can you help me use AI even if I am not a computer person?", "Yes. We start with a task your business already does, choose tools that fit, and set it up with you. You get hands-on practice and written handoff instructions; ongoing support is agreed separately."],
+ ["What kind of trades do you work with?", "COAI is tradesman-led and works with small service firms such as plumbers, electricians, roofers, builders and other local contractors. We tailor the work to your actual business."],
  ["Is the Scorecard really free?", "Yes. The Job-Call Leak Scorecard is free, the findings are yours either way, and there is no obligation. If you want the deep dive, the Business Audit is $500 and credited toward a repair package."],
  ["Can I start with just the audit?", "Yes. The audit is $500 and the written findings are yours either way. If you choose a repair package, the $500 is credited toward it."],
  ["Which repair package do I need?", "The audit decides. It shows whether the leak is missed calls, disorganized customers and paperwork, or how you appear online, and we recommend the package that fits. Some businesses need more than one."],
@@ -26,6 +28,6 @@ export const LAUNCH_FAQS = [
  ["Do I have to replace my website?", "No. We assess your existing site and tools first. We reuse working infrastructure wherever practical."],
  ["Is there a monthly fee?", "Some packages include ongoing management or software costs. They are written into the scope and price you approve before work starts, with third-party charges disclosed. Nothing recurs without your agreement."],
  ["Will this guarantee more sales?", "No. We test and document the systems we implement. Results depend on demand, customer behavior, your offer and your team's follow-up. We do not promise rankings or AI recommendations."],
- ["Who owns the systems and data?", "Your business data and account access remain yours. The agreement specifies ownership of deliverables, third-party licenses, reusable COAI technology and the handoff process."],
+ ["Who owns the systems and data?", "Your business data and account access remain yours. Paid bespoke code and deliverables transfer under the written agreement, which also explains third-party licenses, reusable COAI components and the handoff process."],
  ["How do calls and texts work?", "We agree on the communication workflow, consent and opt-out requirements before activation. Carrier approval and third-party availability may affect timing."]
 ] as const;

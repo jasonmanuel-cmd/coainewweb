@@ -17,7 +17,7 @@ export function AboutMarketingContent() {
           </h1>
           <p className="m-hero-sub">
             Jason Manuel worked event production, construction, retail, and trades before he wrote code for local
-            businesses. He still scopes, builds, and hands off every project himself.
+            businesses. He brings that firsthand perspective to setting up practical AI tools and teaching trade business owners how to use them.
           </p>
         </div>
       </div>
@@ -89,7 +89,7 @@ export function AboutMarketingContent() {
               </div>
               <div className="m-story-block">
                 <div className="m-story-year">The Mission</div>
-                <h3>Catch. Convert. Keep.</h3>
+                <h3>Build it together. Teach it. Hand it off.</h3>
                 <p>
                   Most local businesses already get inquiries. What they lose is the gap between a raised hand and a booked
                   job, and the gap between a finished job and the next one. COAI builds that path:
@@ -126,7 +126,7 @@ export function AboutMarketingContent() {
               {
                 code: "03 · Ownership",
                 title: "You own the build",
-                text: "Code, hosting credentials, and customer data transfer to your business. Accounts stay in your name, and nothing is held back at handoff."
+                text: "Your accounts and business data stay yours. Paid bespoke code and deliverables transfer under the written agreement. Third-party services and reusable COAI tools have their own licensing terms."
               },
               {
                 code: "04 · Precision",
@@ -147,7 +147,7 @@ export function AboutMarketingContent() {
             <p className="m-protocol-text">
               <strong>&ldquo;{BRAND_TAGLINE}&rdquo;</strong> Every business COAI takes on has some version of the same
               problems: missed calls, broken schema, slow pages, systems that nobody fully owns. The job is to find the
-              specific failure, fix it in order, and keep it working. Clients keep the accounts, the code, and the data.
+              specific task, test a useful setup, and teach your team. The agreement spells out the paid code, account access, data and ongoing support.
             </p>
           </div>
         </div>

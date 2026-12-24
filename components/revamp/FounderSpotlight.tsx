@@ -30,12 +30,12 @@ export function FounderSpotlight() {
             Before building software or AI workflows, Jason spent <strong>{FOUNDER_TRADE_YEARS} years in construction and the trades</strong>, with event production at Insomniac Events and retail along the way. In the field, missed communication stalls crews and loses real work.
           </p>
           <p className="coai-founder-sub">
-            At COAI, you work directly with Jason from the first audit through tested handoff. Your website, phone routing, and customer records stay in accounts your business owns outright.
+            At COAI, you work directly with Jason. We walk through your day, choose the right tool, set it up and teach you how to use it. You can ask questions without knowing the technical language. Your business keeps control of its accounts and data, and owns its paid bespoke code and deliverables as specified in the agreement.
           </p>
 
           <div className="coai-protocol-pills">
-            <span><Shield size={14} aria-hidden="true" /> Straight Scope</span>
-            <span><Shield size={14} aria-hidden="true" /> Tested Before Launch</span>
+            <span><Shield size={14} aria-hidden="true" /> Plain-English Scope</span>
+            <span><Shield size={14} aria-hidden="true" /> Hands-On Teaching</span>
             <span><Shield size={14} aria-hidden="true" /> Client-Owned Builds</span>
           </div>
 

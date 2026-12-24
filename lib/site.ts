@@ -117,15 +117,15 @@ export const GEO = {
   longitude: -119.0187
 } as const;
 
-export const SITE_DESCRIPTION = "COAI provides intelligent business infrastructure for contractors and service businesses: digital audits, connected customer inquiry and follow-up systems, and advanced operational integrations in Bakersfield, Kern County and nationwide."
+export const SITE_DESCRIPTION = "COAI provides practical AI setup and hands-on training for contractors and small trade businesses in Bakersfield, Kern County and nationwide. Tradesman-led workflows, websites, customer inquiry capture and follow-up, with clear scope and client ownership."
 
 /** Category descriptor. Sits beneath the buyer-facing outcome line, never in front of it. */
-export const CATEGORY = "Intelligent Business Infrastructure";
+export const CATEGORY = "Practical AI for the Trades";
 
 /** Buyer-facing outcome line. Lead with this — a contractor does not shop for "infrastructure". */
-export const BUYER_OUTCOME = "Stop losing the customers you have already earned.";
+export const BUYER_OUTCOME = "Put AI to work in your trade business.";
 
-export const BRAND_TAGLINE = "Find the leak. Fix the leak. Run the system.";
+export const BRAND_TAGLINE = "Understand the work. Set it up. Teach the crew.";
 
 /** Google Business Profile (Maps / share link). Keep in sync with GBP dashboard. */
 export const GOOGLE_BUSINESS_PROFILE_URL = "https://share.google/QASlHnjE2K6FzdNfJ";

@@ -98,7 +98,7 @@ export function CoaiIntro() {
           Close film ×
         </button>
       </div>
-      <p className="cl-intro-note">Find the leak. Fix the leak. Run the system.</p>
+      <p className="cl-intro-note">Understand the work. Set it up. Teach the crew.</p>
     </dialog>
   );
 }

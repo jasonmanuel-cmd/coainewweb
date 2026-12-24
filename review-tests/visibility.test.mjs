@@ -4,8 +4,8 @@ import assert from 'node:assert/strict';
 const read = (path) => readFileSync(path,'utf8');
 test('home search title, visible heading and free entry are aligned', () => {
   const page = read('app/page.tsx');
-  assert.match(page, /title:\s*"Bakersfield Website Design & AI Phone Systems"/);
-  assert.match(page, /<h1>Bakersfield Website Design &amp; AI Phone Systems<\/h1>/);
+  assert.match(page, /title:\s*"AI Setup for Contractors & Small Businesses in Bakersfield"/);
+  assert.match(page, /<h1>Put AI to work in your trade business.<\/h1>/);
   assert.match(page, /href="\/intake\?pkg=scorecard">\s*Get my free Scorecard/);
   assert.match(page, /href="\/website-design\/bakersfield"/);
   assert.match(page, /href="\/missed-call-text-back"/);

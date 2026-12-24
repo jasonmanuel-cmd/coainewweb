@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     description: SITE_DESCRIPTION,
     url: SITE_URL,
     siteName: "Chaotically Organized AI",
-    images: [{ url: "/og-default.png", width: 1200, height: 630, alt: "COAI revenue infrastructure for contractors" }]
+    images: [{ url: "/og-default.png", width: 1200, height: 630, alt: "COAI practical technology for local contractors" }]
   },
   twitter: {
     card: "summary_large_image",
