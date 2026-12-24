@@ -1,4 +1,5 @@
 import {
+  BUSINESS_HOURS,
   CONTACT,
   SITE_DESCRIPTION,
   FOUNDER_TRADE_YEARS,
@@ -70,6 +71,12 @@ export function organizationJsonLd(): Graph {
           longitude: GEO.longitude
         },
         hasMap: HAS_MAP_URL,
+        openingHoursSpecification: {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: [...BUSINESS_HOURS.days],
+          opens: BUSINESS_HOURS.weekday.opens,
+          closes: BUSINESS_HOURS.weekday.closes
+        },
         sameAs: [...SAME_AS],
         founder: { "@id": FOUNDER_ID },
         areaServed: [...AREA_SERVED],

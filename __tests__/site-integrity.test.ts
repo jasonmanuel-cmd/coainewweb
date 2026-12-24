@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { BUSINESS_HOURS_LABEL, CONTACT, DELIVERY_TIMELINE, FOUNDER, OFFERS, SITE_URL } from "@/lib/site";
+import { BUSINESS_HOURS, BUSINESS_HOURS_LABEL, CONTACT, DELIVERY_TIMELINE, FOUNDER, OFFERS, SITE_URL } from "@/lib/site";
 import { SYSTEM_CAPABILITY_COUNT, SYSTEM_CHAPTERS, SYSTEM_CHAPTER_COUNT } from "@/lib/systems";
 
 const ROOT = path.resolve(process.cwd());
@@ -43,7 +43,9 @@ describe("public site integrity", () => {
   it("keeps canonical contact and hours facts coherent", () => {
     expect(CONTACT.phoneE164).toBe("+16616830228");
     expect(CONTACT.email).toBe("chaoticallyorganizedai@gmail.com");
-    expect(BUSINESS_HOURS_LABEL).toBe("Contact us to arrange a time");
+    expect(BUSINESS_HOURS_LABEL).toBe("Daily, 9 AM–9 PM Pacific");
+    expect(BUSINESS_HOURS.weekday).toEqual({ opens: "09:00", closes: "21:00" });
+    expect(BUSINESS_HOURS.days).toEqual(["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]);
   });
 
   it("keeps offer and timeline facts in one typed source", () => {

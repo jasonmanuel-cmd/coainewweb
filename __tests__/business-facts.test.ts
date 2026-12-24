@@ -46,6 +46,11 @@ describe("one source of truth for business facts", () => {
   it("schema carries the typed phone number", () => {
     const json = JSON.stringify(organizationJsonLd());
     expect(json).toContain(CONTACT.phoneE164);
+    expect(json).toContain("61584775744622");
+    expect(json).toContain('"opens":"09:00"');
+    expect(json).toContain('"closes":"21:00"');
+    expect(json).toContain("Sunday");
+    expect(llms).toContain("Daily, 9 AM–9 PM Pacific");
   });
 
   it("publishes no 24-hour availability claim", () => {

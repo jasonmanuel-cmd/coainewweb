@@ -144,7 +144,7 @@ export const BOOKING_URL = "https://calendar.app.google/EPr6vGFuVZ7e7pEa7";
 /** Microsoft Clarity project (session recordings and heatmaps). */
 export const CLARITY_PROJECT_ID = "zkbwp1z1cu";
 
-const FACEBOOK_URL = "https://www.facebook.com/profile.php?id=61584598503488";
+const FACEBOOK_URL = "https://www.facebook.com/profile.php?id=61584775744622";
 const INSTAGRAM_URL = "https://www.instagram.com/chaoticallyorganizedai661/";
 const FOUNDER_LINKEDIN_URL = "https://www.linkedin.com/in/jason-manuel-52a2963b4/";
 
@@ -173,13 +173,13 @@ export const HAS_MAP_URL = GOOGLE_BUSINESS_PROFILE_URL;
 export const BUSINESS_HOURS = {
   /** IANA timezone for Bakersfield */
   timeZone: "America/Los_Angeles",
-  /** Weekday blocks shown in UI + schema */
-  weekday: { opens: "09:00", closes: "17:00" },
-  days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"] as const
+  /** Daily blocks shown in UI + schema */
+  weekday: { opens: "09:00", closes: "21:00" },
+  days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"] as const
 } as const;
 
 /** Human-readable hours — keep aligned with GBP and `BUSINESS_HOURS`. */
-export const BUSINESS_HOURS_LABEL = "Contact us to arrange a time";
+export const BUSINESS_HOURS_LABEL = "Daily, 9 AM–9 PM Pacific";
 
 /** Canonical delivery language. Never publish a faster range without a signed scope. */
 export const DELIVERY_TIMELINE = "2–3 weeks";

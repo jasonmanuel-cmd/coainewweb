@@ -26,8 +26,8 @@ describe("COAI 2.0 conversion pieces", () => {
     expect(read("public", "llms.txt")).toContain(BOOKING_URL);
   });
 
-  it("does not splice the hours label into callback, email or legal sentences", () => {
-    for (const file of ["components/forms/CallbackForm.tsx", "lib/autoreply.ts", "app/sms-terms/page.tsx", "app/ai-disclosure/page.tsx"]) {
+  it("uses the current hours as a standalone disclosure instead of splicing them into sentences", () => {
+    for (const file of ["components/forms/CallbackForm.tsx", "lib/autoreply.ts", "app/sms-terms/page.tsx"]) {
       expect(read(file), file).not.toContain("BUSINESS_HOURS_LABEL");
     }
   });
