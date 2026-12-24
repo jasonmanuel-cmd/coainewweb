@@ -1,9 +1,9 @@
 // Orthographic model. X runs along the shop, Y toward the street, Z up.
 // Draw back to front within a constrained orbit so we only need three faces per box.
-export function drawYard(c: CanvasRenderingContext2D, yaw: number, pitch: number, ready: boolean) {
+export function drawYard(c: CanvasRenderingContext2D, yaw: number, pitch: number, choice: number | null) {
   const cos = Math.cos(yaw), sin = Math.sin(yaw), rise = Math.sin(pitch), up = Math.cos(pitch);
   const point = (x:number,y:number,z:number) => [
-    320 + cos*x - sin*y, 256 + rise*(sin*x + cos*y) - up*z
+    320 + cos*x - sin*y, 266 + rise*(sin*x + cos*y) - up*z
   ] as const;
   type P = ReturnType<typeof point>;
   function poly(color:string,...pts:P[]) {
@@ -37,7 +37,9 @@ export function drawYard(c: CanvasRenderingContext2D, yaw: number, pitch: number
     g.addColorStop(0,color);g.addColorStop(1,'transparent');
     c.fillStyle=g;c.fillRect(u-r,v-r,r*2,r*2);
   }
-  const accent=ready?'#73ffc7':'#ff984d', glass=ready?'#74eced':'#ffcc89';
+  const ready = choice === 2;
+  const accent = choice === null ? '#75e6ff' : ['#ff887a','#ffd26c','#73ffc7'][choice];
+  const glass = choice === null ? '#ffda9e' : ['#ffb399','#ffe186','#74eced'][choice];
   c.clearRect(0,0,640,456);
   box(-218,-151,-23,436,302,18,'#476079','#182939','#0c1724');
   box(-218,-151,-9,436,302,3,'#91bacc','#5ed6e5','#258fa5');
@@ -119,5 +121,5 @@ export function drawYard(c: CanvasRenderingContext2D, yaw: number, pitch: number
   const [u,v]=path[1];
   glow(140,14,161,42,ready?'#64ffda77':'#ff9d4888');
   c.fillStyle='#071827';c.strokeStyle=accent;c.beginPath();c.arc(u,v,19,0,Math.PI*2);c.fill();c.stroke();
-  c.font='bold 23px Arial';c.textAlign='center';c.fillStyle=accent;c.fillText(ready?'✓':'!',u,v+8);c.textAlign='start';
+  c.font='bold 23px Arial';c.textAlign='center';c.fillStyle=accent;c.fillText(choice === null ? '?' : ['!', '…', '✓'][choice],u,v+8);c.textAlign='start';
 }

@@ -18,14 +18,14 @@ export default function Transition() {
         <h1>Take a day off <span>without taking the office with you.</span></h1>
         <p className="cl-lede">Pick one routine that stalls when you’re out. We watch a backup try it, fix the instructions and run it again.</p>
         <div className="yard-offer"><strong>{AUDIT_PRICE}</strong><span>Owner-Away Test · One fixed fee</span></div>
-        <div className="cl-actions"><a className="cl-button" href="#callback">Request a free fit call</a>
+        <div className="cl-actions"><a className="cl-button" href="#callback">Request a free call</a>
         <a className="cl-button cl-outline" href={"tel:" + CONTACT.phoneE164}>{CONTACT.phoneDisplay}</a></div>
       </div>
       <OwnerYard />
     </div></section>
     <section className="cl-band"><div className="cl-shell cl-section cl-split">
-      <div><p className="cl-kicker">WHAT YOU TAKE HOME</p><h2>A guide your backup has actually tried.</h2><p className="cl-intro">Keep the guide, both scripts and your results. Use them the next time someone covers the desk.</p></div>
-      <article className="cl-card cl-core"><p className="cl-stage">BUSINESS AUDIT · HANDOFF OPTION</p>
+      <div><p className="cl-kicker">WHAT YOU TAKE HOME</p><h2>A step-by-step guide your team has tested.</h2><p className="cl-intro">Keep the guide, both scripts and your results. Use them the next time someone covers the desk.</p></div>
+      <article className="cl-card cl-core"><p className="cl-stage">WHAT THE $500 COVERS</p>
         <h2>The Owner-Away Test</h2><strong className="cl-price">{AUDIT_PRICE}</strong>
         <p>We agree on the task and scope in writing before you pay. The audit fee is credited toward a follow-on repair package you choose.</p>
         <ol style={{display:"grid",gap:"1rem",paddingLeft:"1.25rem"}}>
@@ -55,7 +55,7 @@ export default function Transition() {
       <p>Implementation, data migration and ongoing support are quoted separately. We provide operational help only. Valuations, brokerage, legal and tax advice are outside our scope.</p></div>
     </div></section>
     <section className="cl-band coai-callback-band" id="callback"><div className="cl-shell cl-section cl-split">
-      <div><p className="cl-kicker">START WITH A CALL</p><h2 id="callback-title">What waits for you every day?</h2>
+      <div><p className="cl-kicker">START WITH A CALL</p><h2 id="callback-title">What gets stuck when you’re away?</h2>
       <p className="cl-intro">Tell us where work slows down. Only your name and number are required. Leave out private details.</p>
       <Link href="/">Explore other COAI services</Link></div>
       <div className="cl-callback"><CallbackForm transition /></div>

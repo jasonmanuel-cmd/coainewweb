@@ -27,57 +27,62 @@ function Spotlight() {
 }
 
 const answers = [
-  ["Only me", "Start with the next call.", "Name a backup. Give them the quote, last contact and a date to check in. Keep price changes with you."],
-  ["Someone, with help", "Write down the approval limit.", "Give your backup a reply they can use now and a rule for when a discount or a new start date needs your approval."],
-  ["My team can", "Try one exception.", "Ask for 10% off and a Monday start. If your backup records both and routes them without making a promise, pick a harder task to test."]
+  ["Only me", "The quote waits for you.", "Name a backup. Give them the estimate, the last message and a follow-up date. Keep price changes with you."],
+  ["With my help", "Set an approval limit.", "Write down what your teammate can offer and when to ask you about a discount or a new start date."],
+  ["My team can", "Try one exception.", "Pretend the customer wants 10% off and a Monday start. Can your team log both requests without promising either?"]
 ];
 
 export function OwnerYard({home=false}:{home?:boolean}) {
-  const canvas=useRef<HTMLCanvasElement>(null);
-  const [choice,setChoice]=useState<number|null>(null);
-  const answered=choice!==null;
-  const ready=choice===2;
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const drag = useRef<{id:number; x:number; start:number} | null>(null);
+  const [angle,setAngle] = useState(0);
+  const [choice,setChoice] = useState<number|null>(null);
+  const [available,setAvailable] = useState(true);
+  const clamp = (n:number) => Math.max(-1, Math.min(1,n));
+
   useEffect(()=>{
-    const el=canvas.current;
-    if(!el)return;
-    const ctx=el.getContext("2d");
-    if(!ctx)return;
-    let frame=0;
-    const reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
-    const paint=(dx=0,dy=0)=>{
-      cancelAnimationFrame(frame);
-      frame=requestAnimationFrame(()=>{
-        ctx.setTransform(2,0,0,2,0,0);
-        drawYard(ctx,.55+dx*.27,.49+dy*.12,ready);
-      });
-    };
-    const move=(e:PointerEvent)=>{
-      if(reduced.matches)return;
-      const r=el.getBoundingClientRect();
-      paint((e.clientX-r.left)/r.width*2-1,(e.clientY-r.top)/r.height*2-1);
-    };
-    const reset=()=>paint();
-    paint();
-    el.addEventListener("pointermove",move);
-    el.addEventListener("pointerleave",reset);
-    return ()=>{cancelAnimationFrame(frame);el.removeEventListener("pointermove",move);el.removeEventListener("pointerleave",reset)};
-  },[ready]);
+    const ctx = canvas.current?.getContext("2d");
+    if (!ctx) { setAvailable(false); return; }
+    ctx.setTransform(2,0,0,2,0,0);
+    drawYard(ctx, .62 + angle * .51, .49, choice);
+  },[angle,choice]);
+
   return <aside className="yard" aria-label="Owner-Away Test preview" id="owner-demo">
     <Spotlight />
-    <div className="yard-cap"><span>COAI / FIELD DEMO</span><span><MoveHorizontal size={15}/> 3D VIEW</span></div>
-    <canvas ref={canvas} width="1280" height="912" aria-hidden="true" />
+    {available && <>
+      <div className="yard-cap">
+        <button type="button" aria-label="Rotate left" disabled={angle<=-1} onClick={()=>setAngle(v=>clamp(v-.5))}>←</button>
+        <span><MoveHorizontal size={18}/> Drag to turn the shop</span>
+        <button type="button" aria-label="Rotate right" disabled={angle>=1} onClick={()=>setAngle(v=>clamp(v+.5))}>→</button>
+      </div>
+      <canvas ref={canvas} width="1280" height="912" aria-hidden="true"
+        onPointerDown={e=>{
+          if (!e.isPrimary || e.button!==0) return;
+          e.currentTarget.setPointerCapture(e.pointerId);
+          drag.current={id:e.pointerId,x:e.clientX,start:angle};
+        }}
+        onPointerMove={e=>{
+          const d=drag.current;
+          if (d?.id===e.pointerId) setAngle(clamp(d.start+(e.clientX-d.x)*3/e.currentTarget.clientWidth));
+        }}
+        onLostPointerCapture={()=>{drag.current=null}}
+        onPointerCancel={()=>{drag.current=null}}
+      />
+    </>}
     <div className="yard-panel">
-      <div className="yard-cap"><span>OWNER-AWAY TEST</span>
-        <button type="button" disabled={!answered} onClick={()=>setChoice(null)}><RotateCcw size={14}/> Reset</button>
+      <div className="yard-cap"><span>Owner-Away Test</span>
+        <button type="button" disabled={choice===null && angle===0} onClick={()=>{setChoice(null);setAngle(0)}}><RotateCcw size={16}/> Reset</button>
       </div>
-      <div aria-live="polite">
-        {choice===null ? <p>A quote went quiet three days ago. Who can follow up while you’re out?</p> :
-          <><p>{answers[choice][1]}</p><div className="yard-tip">{answers[choice][2]}</div></>}
-      </div>
-      <div className="yard-options" role="group" aria-label="Who can follow up?">
+      <p id="quote-question">You sent an estimate three days ago. Who can follow up while you’re out?</p>
+      <div className="yard-options" role="group" aria-labelledby="quote-question">
         {answers.map(([label],i)=><button key={label} type="button" aria-pressed={choice===i} onClick={()=>setChoice(i)}>{label}</button>)}
       </div>
-      {answered && <a href={home?"/business-transition":"#callback"}>{home?"See the $500 test":"Request a free fit call"} <ArrowRight size={16}/></a>}
+      <div aria-live="polite" aria-atomic="true">
+        {choice!==null && <div className="yard-tip">
+          <strong>{answers[choice][1]}</strong>{answers[choice][2]}
+          <a href={home?"/business-transition":"#callback"}>{home?"See the $500 test":"Request a free call"} <ArrowRight size={16}/></a>
+        </div>}
+      </div>
     </div>
   </aside>;
 }

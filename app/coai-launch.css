@@ -9,7 +9,7 @@
   --cl-paper: #f4f6fa;
   --cl-ink: #0f172a;
   --cl-slate: #475569;
-  --cl-orange: #ea580c;
+  --cl-orange: #ad390b;
   --cl-orange-bright: #f97316;
   --cl-teal: #0e7490;
   --cl-cyan: #22d3ee;
@@ -210,7 +210,7 @@
   align-items: center;
   justify-content: center;
   gap: 9px;
-  background: linear-gradient(135deg, #f97316 0%, #c2410c 100%);
+  background: linear-gradient(135deg, #ba3c08 0%, #942708 100%);
   color: #ffffff !important;
   font-family: var(--font-body);
   font-size: 15px;
@@ -3010,3 +3010,11 @@ dialog.cl-intro video { width: 100%; height: 100%; object-fit: contain; position
   .ai-fit-console .coai-console-row { padding: 9px; }
   .ai-fit-console .coai-row-text small { line-height: 1.35; }
 }
+
+.coai-launch .coai-callback-band a:not(.cl-button) {color:#084f73;text-decoration:underline;text-underline-offset:3px}
+.coai-launch .cb-check label {color:#102e46;font-weight:600}
+.coai-launch .cb-form :is(input,textarea)::placeholder {color:#485869;opacity:1}
+.cl-calculator .signal-calc__output small {color:#45566b}
+.coai-launch .cl-hero .cl-location,.coai-launch .cl-hero .cl-hero-contact {font-size:15px;color:#e2edf7;line-height:1.6}
+.coai-launch .coai-solutions-band .cl-kicker {color:#075570}
+@media(max-width:760px){.cl-nav{position:relative}.cl-nav .cl-nav-links{gap:10px 14px}.cl-nav .cl-nav-links .cl-button{width:auto;flex:1;padding:10px 8px;font-size:14px}.cl-nav .cl-nav-phone{padding:8px}.coai-launch [id]{scroll-margin-top:16px}}

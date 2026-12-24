@@ -83,7 +83,7 @@ export default function HomePage() {
             <p className="cl-eyebrow">BUILT IN THE TRADES. BUILT FOR THE TRADES.</p>
             <h1>Keep jobs moving <span>while you’re on site.</span></h1>
             <p className="cl-lede">
-              Missed calls, open estimates, a crew waiting for answers. We set up practical AI tools and teach your team to handle the next step.
+              We set up AI tools that help your crew return missed calls and follow up on estimates while you're on the job.
             </p>
 
             <div className="cl-actions">
@@ -98,7 +98,7 @@ export default function HomePage() {
             <p className="ai-hero-proof">Built by Jason Manuel · {FOUNDER_TRADE_YEARS} years in the trades</p>
             <p className="cl-location">Bakersfield &amp; Kern County · Remote services nationwide</p>
             <p className="cl-hero-contact">
-              <Link href="#ai-fit">Find an AI workflow</Link> · <Link href="/ai-for-small-business">How to start with AI</Link> ·{" "}
+              <Link href="#ai-fit">Find the right AI tool</Link> · <Link href="/ai-for-small-business">How to start with AI</Link> ·{" "}
               <Link href="/website-design/bakersfield">Website design and repairs</Link> ·{" "}
               <Link href="/missed-call-text-back">Missed-call text-back</Link>
             </p>
