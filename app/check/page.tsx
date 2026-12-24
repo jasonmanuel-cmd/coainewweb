@@ -69,7 +69,7 @@ export default function CheckPage() {
             <Link href="#scanner" className="m-btn-primary">
               Run the check
             </Link>
-            <Link href="/intake" className="m-btn-ghost">
+            <Link href="/intake?pkg=audit" className="m-btn-ghost">
               Request the $500 audit
             </Link>
           </>

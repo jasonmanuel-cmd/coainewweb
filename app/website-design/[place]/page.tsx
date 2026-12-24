@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
     title: record.title,
     description: record.description,
     path: `/website-design/${record.slug}`,
-    modified: "2026-11-30"
+    modified: record.slug === "bakersfield" ? "2026-12-23" : "2026-11-30"
   });
 }
 
@@ -86,6 +86,13 @@ export default async function PlacePage({ params }: { params: Promise<Params> })
           </>
         }
         sub={place.intro}
+        actions={place.slug === "bakersfield" ? (
+          <>
+            <Link href="/intake?pkg=scorecard" className="m-btn-primary">Get my free Scorecard</Link>
+            <Link href="/work/t-m-hauling" className="m-btn-ghost">See a local website build</Link>
+            <a href={"tel:" + CONTACT.phoneE164} className="m-btn-ghost">Call {CONTACT.phoneDisplay}</a>
+          </>
+        ) : undefined}
       />
 
       <Section
@@ -145,7 +152,7 @@ export default async function PlacePage({ params }: { params: Promise<Params> })
             delivered remotely, so distance does not change how the work is done.
           </p>
           <p>
-            Want the city pages listed together? See{" "}
+            Need to catch missed calls too? See <Link href="/missed-call-text-back">missed-call text-back and lead capture</Link>. Want the city pages listed together? See{" "}
             <Link href="/website-design">website design for Kern County businesses</Link>.
           </p>
         </div>

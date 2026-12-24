@@ -2,7 +2,7 @@
 
 > Chaotically Organized AI, LLC is a service-area business based in Bakersfield, California. It finds and repairs the gaps where contractors and service businesses lose inquiries: broken or slow websites, missing or wrong structured data, unanswered calls, and follow-up that never happens.
 
-Last updated: 2026-11-30
+Last updated: 2026-12-23
 
 ## What COAI does
 
@@ -35,8 +35,9 @@ Primary: Bakersfield, Delano, Shafter, Tehachapi and the rest of Kern County, Ca
 
 Audits, builds, integrations and maintenance are delivered remotely, so clients elsewhere in California and the United States are served nationwide. There is no walk-in office; the business is a service-area business.
 
-## The audit and three repair packages
+## Free Scorecard, audit and three repair packages
 
+- Job-Call Leak Scorecard: free, no obligation. Request a short written check of website visibility, missed-call follow-up and listing consistency at https://www.chaoticallyorganizedai.com/intake?pkg=scorecard.
 - Business Audit: $500, credited toward the repair package the client chooses. Includes a website-to-quote and mobile journey test, a local visibility and listing consistency review, competitor comparison, and prioritized findings in writing. The client keeps the report whether or not they hire COAI.
 - Missed-Call Text-Back + CRM: an automatic text to callers the business missed, and a CRM to manage missed calls and see the activity. Priced in writing after the audit.
 - Business Organization CRM: a CRM that organizes customers, appointments and paperwork, so scheduling, records and follow-up live in one place. Priced in writing after the audit.
@@ -90,6 +91,8 @@ A: We agree on the communication workflow, consent and opt-out requirements befo
 ## Pages
 
 - [Home and solutions](https://www.chaoticallyorganizedai.com/#solutions)
+- [Bakersfield website design and repairs](https://www.chaoticallyorganizedai.com/website-design/bakersfield)
+- [Missed-call text-back and lead capture](https://www.chaoticallyorganizedai.com/missed-call-text-back)
 - [Live website check](https://www.chaoticallyorganizedai.com/#scanner)
 - [Request an inquiry](https://www.chaoticallyorganizedai.com/intake)
 - [About](https://www.chaoticallyorganizedai.com/about)

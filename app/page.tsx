@@ -23,16 +23,17 @@ import { LiveLeakScanner } from "@/components/revamp/LiveLeakScanner";
 import { RevenueCalculator } from "@/components/revamp/RevenueCalculator";
 import { LAUNCH_FAQS, LAUNCH_OFFERS } from "@/lib/coai-launch";
 import { launchFaqJsonLd, launchOfferCatalogJsonLd } from "@/lib/schema";
+import { pageMetadata } from "@/lib/metadata";
 import { BOOKING_URL, CONTACT, THIRD_PARTY_COSTS } from "@/lib/site";
 
 const CORE_OFFER_ID = "scorecard";
 
-export const metadata: Metadata = {
-  title: "Intelligent Business Infrastructure for Bakersfield Service Businesses",
-  description:
-    "COAI finds and repairs gaps in websites, customer inquiries and follow-up. Start with a free Job-Call Leak Scorecard, then a $500 audit and three repair packages, for Bakersfield, Kern County and nationwide service businesses.",
-  alternates: { canonical: "/" }
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Bakersfield Website Design & AI Phone Systems",
+  description: "Custom websites, local SEO and missed-call text-back for Bakersfield service businesses. Start with a free Scorecard and see real client work.",
+  path: "/",
+  modified: "2026-12-23"
+});
 
 type Offer = (typeof LAUNCH_OFFERS)[number];
 const [SCORECARD, AUDIT, ...PACKAGES] = LAUNCH_OFFERS;
@@ -80,21 +81,25 @@ export default function HomePage() {
         <div className="cl-shell cl-hero-grid">
           <div className="coai-hero-copy">
             <p className="cl-eyebrow">INTELLIGENT BUSINESS INFRASTRUCTURE</p>
-            <h1>Stop losing the customers you&apos;ve already earned.</h1>
+            <h1>Bakersfield Website Design &amp; AI Phone Systems</h1>
             <p className="cl-lede">
-              Missed calls. Broken websites. Unanswered inquiries. COAI finds where your business is losing opportunities, fixes the gaps, and wires reliable follow-up you own outright.
+              Stop losing the customers you have already earned. We build and repair websites, connect missed-call follow-up, and help local service businesses get found. You own the systems.
             </p>
 
             <div className="cl-actions">
-              <Link className="cl-button" href="/intake">
-                Find My Revenue Leaks <ArrowRight size={18} aria-hidden="true" />
+              <Link className="cl-button" href="/intake?pkg=scorecard">
+                Get my free Scorecard <ArrowRight size={18} aria-hidden="true" />
               </Link>
-              <a className="cl-button cl-outline" href="#solutions">
-                Explore Solutions
-              </a>
+              <Link className="cl-button cl-outline" href="/work">
+                See real client work
+              </Link>
             </div>
 
             <p className="cl-location">Bakersfield &amp; Kern County · Remote services nationwide</p>
+            <p className="cl-hero-contact">
+              <Link href="/website-design/bakersfield">Website design and repairs</Link> ·{" "}
+              <Link href="/missed-call-text-back">Missed-call text-back</Link>
+            </p>
             <p className="cl-hero-contact">
               Prefer to talk directly? <a href={`tel:${CONTACT.phoneE164}`}>Call {CONTACT.phoneDisplay}</a> ·{" "}
               <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">Book a 30-min call</a>
@@ -301,7 +306,7 @@ export default function HomePage() {
             Tell us about your business in two minutes. We will confirm the right scope, pricing, and next steps before you commit.
           </p>
           <div className="cl-actions">
-            <Link className="cl-button" href="/intake">
+            <Link className="cl-button" href="/intake?pkg=audit">
               Request My Audit <ArrowRight size={18} aria-hidden="true" />
             </Link>
             <a className="cl-button cl-outline" href={`tel:${CONTACT.phoneE164}`}>

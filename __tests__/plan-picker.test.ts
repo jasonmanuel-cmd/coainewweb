@@ -64,3 +64,23 @@ describe("home page order", () => {
     expect(offers).toBeLessThan(howWeWork);
   });
 });
+
+describe("selected intake offer stays clear through the last step", () => {
+  it.each([
+    ["scorecard", "Skip the estimate and request my free Scorecard", "Request Your Free Scorecard", "Request my free Scorecard", "No charge for the free Scorecard"],
+    ["audit", "Skip the estimate and request my audit", "Request Your Audit", "Request my audit", "audit fee are confirmed"]
+  ])("retains the correct wording for %s", async (plan, skip, label, submit, scope) => {
+    await mount(plan);
+    const click = async (text: string) => {
+      const button = [...host.querySelectorAll("button")].find((item) => item.textContent?.includes(text));
+      expect(button).toBeDefined();
+      await act(async () => button!.click());
+    };
+    await click("Trades & Contractors");
+    await click("No website");
+    await click(skip);
+    expect(host.querySelector(".m-step-label")?.textContent).toBe(label);
+    expect(host.querySelector('button[type="submit"]')?.textContent).toContain(submit);
+    expect(host.querySelector(".m-intake-urgency")?.textContent).toContain(scope);
+  });
+});

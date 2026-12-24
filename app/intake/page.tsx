@@ -9,9 +9,9 @@ import { breadcrumbJsonLd } from "@/lib/schema";
 import { BOOKING_URL, CONTACT, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Book My Audit",
+  title: "Request a Free Scorecard or Business Audit",
   description:
-    "Request the $500 business audit or choose a repair package. Pricing and timing are confirmed before work begins.",
+    "Request a free Scorecard, a $500 business audit, or a repair package. No charge for submitting an inquiry; pricing is confirmed before work.",
   path: "/intake"
 });
 
@@ -28,13 +28,13 @@ export default async function IntakePage({
 
   const crumbs = breadcrumbJsonLd([
     { name: "Home", path: "/" },
-    { name: "Business audit", path: "/intake" }
+    { name: "Request a Scorecard or audit", path: "/intake" }
   ]);
 
   const webPage = {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    name: "Book My Audit",
+    name: "Request a Free Scorecard or Business Audit",
     url: `${SITE_URL}/intake`
   };
 
@@ -46,9 +46,9 @@ export default async function IntakePage({
       <section className="cl-intake-hero">
         <div className="cl-intake-hero-inner">
           <p className="cl-intake-hero-kicker">Start here</p>
-          <h1>Choose your plan. Book your audit.</h1>
+          <h1>Choose your free Scorecard, audit or repair.</h1>
           <p className="cl-intake-hero-lede">
-            Two short steps. Answer a few questions about your setup, view an optional revenue estimate, then leave
+            Answer a few questions about your setup, view an optional revenue estimate, then leave
             contact details. Jason reads every request before any work begins.
           </p>
           <p className="cl-intake-hero-meta">
@@ -69,7 +69,7 @@ export default async function IntakePage({
 
       <div className="m-cta-row m-cta-row--centered">
         <Link href="/#solutions" className="m-btn-ghost">
-          See the three offers
+          See all offers
         </Link>
         <a href={`tel:${CONTACT.phoneE164}`} className="m-btn-ghost">
           Call {CONTACT.phoneDisplay}

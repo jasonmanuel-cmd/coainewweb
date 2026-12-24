@@ -3,12 +3,13 @@ import { SITE_URL } from "@/lib/site";
 
 /** Real content-change dates (from each page's last commit); update the entry when a page's content changes. */
 const PAGES: Array<[path: string, lastModified: string]> = [
-  ["/", "2026-11-30"],
-  ["/intake", "2026-11-27"],
+  ["/", "2026-12-23"],
+  ["/intake", "2026-12-23"],
   ["/about", "2026-11-27"],
   ["/check", "2026-11-30"],
   ["/website-design", "2026-11-30"],
-  ["/website-design/bakersfield", "2026-11-30"],
+  ["/website-design/bakersfield", "2026-12-23"],
+  ["/missed-call-text-back", "2026-12-23"],
   ["/website-design/delano", "2026-11-30"],
   ["/website-design/shafter", "2026-11-30"],
   ["/website-design/tehachapi", "2026-11-30"],

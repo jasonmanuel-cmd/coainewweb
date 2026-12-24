@@ -34,7 +34,7 @@ describe("responsive navigation", () => {
 
     expect(host.querySelectorAll('nav[aria-label="Primary navigation"]')).toHaveLength(1);
     expect(host.querySelector('a[href^="tel:"]')).not.toBeNull();
-    expect(host.querySelector('a[href="/intake"]')).not.toBeNull();
+    expect(host.querySelector('a[href="/intake?pkg=scorecard"]')?.textContent).toContain("Free Scorecard");
 
     await act(async () => root.unmount());
   });

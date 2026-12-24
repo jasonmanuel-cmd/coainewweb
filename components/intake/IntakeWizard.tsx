@@ -58,6 +58,7 @@ export function IntakeWizard({ packageInterest }: IntakeWizardProps) {
   // and the three repair packages ("1", "2", "3").
   const [plan, setPlan] = useState(packageInterest ?? "scorecard");
   const buildInquiry = isBuildInterest(plan);
+  const scorecardInquiry = plan === "scorecard";
   const interest = describeInterest(plan);
   const router = useRouter();
   const [sessionId, setSessionId] = useState(newSessionId);
@@ -239,7 +240,7 @@ export function IntakeWizard({ packageInterest }: IntakeWizardProps) {
             <div className="m-step-label">Quick Snapshot</div>
             <h2 className="m-step-title">Tell us about your business</h2>
             <p className="m-step-sub">
-              {buildInquiry ? "Share your setup, then leave your contact details. Jason will review the fit and scope before you commit. The revenue estimate is optional." : <>Finish this in about <strong>60 seconds</strong>. Use your own inputs to estimate revenue at risk, or skip ahead to request an audit.</>}
+              {buildInquiry ? "Share your setup, then leave your contact details. Jason will review the fit and scope before you commit. The revenue estimate is optional." : <>Finish this in about <strong>60 seconds</strong>. Use your own inputs to estimate revenue at risk, or skip ahead to request your selected plan.</>}
             </p>
 
             <div className="m-intake-field-group">
@@ -305,7 +306,7 @@ export function IntakeWizard({ packageInterest }: IntakeWizardProps) {
             </button>
 
             <button type="button" className={buildInquiry ? "m-btn-next m-btn-next--block" : "m-btn-back"} disabled={!step1Complete} onClick={() => goStep(3)}>
-              {buildInquiry ? "Continue to my build inquiry →" : "Skip the estimate and request my audit"}
+              {buildInquiry ? "Continue to my build inquiry →" : scorecardInquiry ? "Skip the estimate and request my free Scorecard" : "Skip the estimate and request my audit"}
             </button>
 
             {/* Trust bar */}
@@ -393,7 +394,7 @@ export function IntakeWizard({ packageInterest }: IntakeWizardProps) {
 
         {step === 3 ? (
           <div className="m-step-panel">
-            <div className="m-step-label">{buildInquiry ? "Discuss Your Build" : "Request Your Audit"}</div>
+            <div className="m-step-label">{buildInquiry ? "Discuss Your Build" : scorecardInquiry ? "Request Your Free Scorecard" : "Request Your Audit"}</div>
             <h2 className="m-step-title">{buildInquiry ? "Tell us where to follow up about your build." : "Where should we send your baseline report?"}</h2>
             <p className="m-step-sub">
               You get a confirmation once the request goes through.{" "}
@@ -403,7 +404,7 @@ export function IntakeWizard({ packageInterest }: IntakeWizardProps) {
 
             {/* Urgency banner */}
             <div className="m-intake-urgency">
-              <strong>Scope check:</strong> qualification, timing, and the audit fee are confirmed before work begins.
+              <strong>Scope check:</strong> {scorecardInquiry ? "No charge for the free Scorecard. You are not booking or paying for an audit." : "Qualification, timing, and the audit fee are confirmed before work begins."}
               {interest ? <p>{interest.name}: {interest.priceLine}. This is an inquiry, not a purchase or booking.</p> : null}
             </div>
 
@@ -486,7 +487,7 @@ export function IntakeWizard({ packageInterest }: IntakeWizardProps) {
                   className="m-btn-next m-btn-next--block"
                   disabled={submitting || (Boolean(siteKey) && !turnstileToken)}
                 >
-                  {submitting ? "Submitting..." : buildInquiry ? "Discuss my build →" : "Request my leak score →"}
+                  {submitting ? "Submitting..." : buildInquiry ? "Discuss my build →" : scorecardInquiry ? "Request my free Scorecard →" : "Request my audit →"}
                 </button>
               </div>
             </form>

@@ -39,11 +39,11 @@ export const PLACES: Place[] = [
     name: "Bakersfield",
     type: "City",
     label: "Bakersfield, CA",
-    title: "Website Design in Bakersfield, CA",
+    title: "Bakersfield Website Design & Repair",
     description:
-      "Call-first websites, local schema and missed-call recovery for Bakersfield service businesses. The audit is $500 and the findings are written down.",
+      "Custom website design and repairs for Bakersfield businesses. See real local builds and start with a free Scorecard; the full audit is $500.",
     intro:
-      "COAI is based in Bakersfield. We build call-first websites and connect the phone, the forms and the follow-up around them for trades and service businesses across the 661.",
+      "COAI builds and repairs websites for Bakersfield trades and local businesses. Get a free Scorecard to identify what needs fixing, see our published local work, and decide whether you need a repair or a new website.",
     body: [
       "Bakersfield is the county seat and the largest market in Kern County, so most local search traffic in the county starts here. Oil and gas, agriculture, logistics and construction all still run on phone calls, and the businesses that win are the ones a buyer can reach in two taps.",
       "The problem is rarely the design. It is routing: a phone number buried under a template menu, a form that emails nobody, a schedule that only exists in one person's head. We test the path from search result to answered call, then fix the parts that break.",
