@@ -38,6 +38,16 @@ describe("callback route", () => {
     expect(deliverCapturedForm).toHaveBeenCalledOnce();
   });
 
+  it("routes the optional handoff assessment to CRM and delivery", async () => {
+    const answers = {service:"Business Transition", team:"2–5 people", goal:"Hand off a task", obstacle:"No time", budget:"Exploring", task:"Estimate calls"};
+    const fields = {first_name:"Sam",phone:"6615550100",...answers};
+    expect((await callback(request("callback", fields))).status).toBe(200);
+    expect(vi.mocked(captureCrmLead).mock.calls[0][1]).toMatchObject(answers);
+    expect(JSON.stringify(vi.mocked(deliverCapturedForm).mock.calls)).toContain("Estimate calls");
+    expect((await callback(request("callback", {...fields,task:"x".repeat(241)}))).status).toBeGreaterThanOrEqual(400);
+    expect(captureCrmLead).toHaveBeenCalledOnce();
+  });
+
   it("rejects a missing or short phone number", async () => {
     expect((await callback(request("callback", { first_name: "Sam", phone: "12" }))).status).toBeGreaterThanOrEqual(400);
     expect(captureCrmLead).not.toHaveBeenCalled();

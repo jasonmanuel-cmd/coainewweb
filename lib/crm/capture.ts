@@ -12,7 +12,7 @@ export async function captureCrmLead(source: "intake" | "contact" | "audit" | "w
   if (process.env.COAI_CRM_ENABLED !== "true") return;
   const db = getSupabaseAdmin();
   if (!db && !usesRedisCrm() && !usesNeonCrm()) throw new PublicError("We couldn't save your inquiry. Please contact us directly.", 503);
-  const detailKeys = ["package_interest", "website_type", "missed_calls", "ticket_value", "closing_rate", "revenue_leak"];
+  const detailKeys = ["package_interest", "website_type", "missed_calls", "ticket_value", "closing_rate", "revenue_leak", "service", "team", "goal", "obstacle", "budget", "task"];
   const details = { ...Object.fromEntries(detailKeys.filter(k => fields[k]).map(k => [k, fields[k]])), ...sanitizeAttribution(fields) };
   const lead = {
     first_name: fields.first_name ?? "", business_name: fields.business_name ?? "",

@@ -10,7 +10,7 @@ import { BOOKING_URL, CONTACT } from "@/lib/site";
 import "./callback-form.css";
 
 /** Two-field "call me back" request: the shortest path from a visitor to Jason's phone. */
-export function CallbackForm({ headingId = "callback-title" }: { headingId?: string }) {
+export function CallbackForm({ headingId = "callback-title", transition = false }: { headingId?: string; transition?: boolean }) {
   const [done, setDone] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -82,6 +82,17 @@ export function CallbackForm({ headingId = "callback-title" }: { headingId?: str
           <label htmlFor="cb-reference">Leave this field blank</label>
           <input id="cb-reference" name="contact_reference" type="text" tabIndex={-1} autoComplete="off" data-lpignore="true" data-1p-ignore="true" />
         </div>
+        {transition && <input type="hidden" name="service" value="Business Transition" />}
+        <details className="cb-check" open={transition || undefined}>
+          <summary>Five optional questions before we call</summary>
+          {[
+            ["team", "Who runs the business?", "Just me", "2–5 people", "6–15 people", "16+ people"],
+            ["goal", "What would help most?", "Catch missed calls", "Follow up on quotes", "Improve my website", "Hand off a task", "Prepare for a change of owner"],
+            ["obstacle", "What gets in the way?", "No time", "Only I know how", "Scattered records", "Tools don’t work together", "Other"],
+            ["budget", "What budget makes sense?", "Exploring", "Under $500", "$500–$1,500", "Above $1,500"]
+          ].map(([name,label,...options]) => <label key={name}>{label}<select name={name}><option value="">Skip</option>{options.map(o => <option key={o}>{o}</option>)}</select></label>)}
+          <label>What task would you hand off first?<textarea name="task" maxLength={240} placeholder="No customer data or passwords" /></label>
+        </details>
         <div className="cb-row">
           <div className="cb-field">
             <label htmlFor="cb-name">Name</label>

@@ -81,17 +81,17 @@ export default function HomePage() {
         <div className="cl-shell cl-hero-grid">
           <div className="coai-hero-copy">
             <p className="cl-eyebrow">BUILT IN THE TRADES. BUILT FOR THE TRADES.</p>
-            <h1>Put AI to work in your trade business.</h1>
+            <h1>Keep jobs moving while you’re on site.</h1>
             <p className="cl-lede">
-              You know your trade. We know what it takes to run one. After {FOUNDER_TRADE_YEARS} years in construction and the trades, Jason builds practical AI workflows around the way small crews actually work, then teaches you how to use them. From plumbers and electricians to roofers and small crews, we make the technology fit the work.
+              After {FOUNDER_TRADE_YEARS} years in construction and the trades, Jason knows why calls go unanswered. COAI helps your crew catch missed inquiries, follow up on quotes and handle the next job without waiting for you. We set up the tools and teach your team to use them.
             </p>
 
             <div className="cl-actions">
-              <Link className="cl-button" href="#ai-fit">
-                Find my first AI workflow <ArrowRight size={18} aria-hidden="true" />
+              <Link className="cl-button" href="#callback">
+                Check where jobs get stuck <ArrowRight size={18} aria-hidden="true" />
               </Link>
-              <Link className="cl-button cl-outline" href="#callback">
-                Talk to Jason
+              <Link className="cl-button cl-outline" href="/business-transition">
+                Business Transition Services
               </Link>
             </div>
 
@@ -197,6 +197,15 @@ export default function HomePage() {
 
       <FounderSpotlight />
 
+      <section className="cl-band" id="transition">
+        <div className="cl-shell cl-section cl-split">
+          <div><p className="cl-kicker">BUSINESS TRANSITION SERVICES</p>
+            <h2>Could your crew run Monday without you?</h2>
+            <p className="cl-intro">Pick one job only you know how to do. We document it and watch a backup person try it. Useful before a vacation, a new hire or a change of ownership.</p></div>
+          <div className="cl-card"><h3>Try the estimate test</h3><p>Can someone find yesterday’s open estimates, see what was promised and schedule the next call without asking you?</p>
+            <Link href="/business-transition" className="cl-button">See the handoff audit <ArrowRight size={17} /></Link></div>
+        </div>
+      </section>
       <section className="cl-band" id="ownership"><div className="cl-shell cl-section cl-split"><div><p className="cl-kicker">YOUR BUSINESS STAYS YOURS</p><h2>We build it with you. You are not renting your business from us.</h2><p className="cl-intro">You keep control of your accounts, business data and paid bespoke code and deliverables under the written agreement. If you move on, we document how to hand off your build.</p></div><div className="coai-console ai-ownership"><p className="coai-console-id">CLEAR HANDOFF</p><ul><li><Check aria-hidden="true" size={18} /> Client-controlled accounts and data</li><li><Check aria-hidden="true" size={18} /> Paid custom deliverables, as agreed</li><li><Check aria-hidden="true" size={18} /> Documentation and hands-on teaching</li><li><Check aria-hidden="true" size={18} /> Third-party licenses and reusable tools explained</li></ul><p className="coai-console-foot">Support, subscriptions and usage costs are scoped in advance. No surprise lock-in promises.</p><Link href="/about" className="cl-button">Meet the person behind COAI <ArrowRight aria-hidden="true" size={16} /></Link></div></div></section>
 
       <section className="coai-lab-band" id="scanner" aria-labelledby="live-scanner-title">
@@ -289,7 +298,7 @@ export default function HomePage() {
             <p className="cl-kicker">PREFER A PHONE CALL?</p>
             <h2 id="callback-title">Leave a number. We&apos;ll call you back.</h2>
             <p className="cl-intro">
-              Name and phone number is all we need. Or{" "}
+              Only your name and number are required. Add five optional details to help Jason prepare. Or{" "}
               <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
                 book a time that works for you
               </a>
