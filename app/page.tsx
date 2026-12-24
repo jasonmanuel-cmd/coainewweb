@@ -80,10 +80,10 @@ export default function HomePage() {
 
         <div className="cl-shell cl-hero-grid">
           <div className="coai-hero-copy">
-            <p className="cl-eyebrow">BUILT IN THE TRADES. BUILT FOR THE TRADES.</p>
-            <h1>Keep jobs moving <span>while you’re on site.</span></h1>
+            <p className="cl-eyebrow">BAKERSFIELD, CA · AI FOR THE TRADES</p>
+            <h1>On the job? <span>Keep the office moving.</span></h1>
             <p className="cl-lede">
-              We set up AI tools that help your crew return missed calls and follow up on estimates so customers hear back sooner.
+              We build websites and set up AI tools that help your crew return missed calls, follow up on estimates and keep jobs on schedule.
             </p>
 
             <div className="cl-actions">
@@ -91,14 +91,14 @@ export default function HomePage() {
                 Talk to Jason <ArrowRight size={18} aria-hidden="true" />
               </Link>
               <Link className="cl-button cl-outline" href="#owner-demo">
-                Get my free independence score
+                Take the free test
               </Link>
             </div>
 
-            <p className="ai-hero-proof">Built by Jason Manuel · {FOUNDER_TRADE_YEARS} years in the trades</p>
-            <p className="cl-location">Bakersfield &amp; Kern County · Remote services nationwide</p>
+            <p className="ai-hero-proof">Jason Manuel · {FOUNDER_TRADE_YEARS} years in the trades</p>
+            <p className="cl-location">Serving Kern County and working remotely nationwide.</p>
             <p className="cl-hero-contact">
-              Prefer to talk directly? <a href={`tel:${CONTACT.phoneE164}`}>Call {CONTACT.phoneDisplay}</a> ·{" "}
+              <a href={`tel:${CONTACT.phoneE164}`}>Call {CONTACT.phoneDisplay}</a> ·{" "}
               <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">Book a 30-min call</a>
             </p>
           </div>
@@ -107,6 +107,14 @@ export default function HomePage() {
         </div>
       </section>
 
+      <nav className="site-shortcuts" aria-label="Explore COAI">
+        <div className="cl-shell">
+          <Link href="/business-transition">Owner-Away Test <ArrowRight size={17}/></Link>
+          <Link href="#call-simulator">Missed call demo <ArrowRight size={17}/></Link>
+          <Link href="#scanner">Website check <ArrowRight size={17}/></Link>
+          <Link href="/work">Client projects <ArrowRight size={17}/></Link>
+        </div>
+      </nav>
       <section className="cl-band coai-solutions-band" id="solutions">
         <div className="cl-shell cl-section">
           <p className="cl-kicker">COAI SERVICES</p>
@@ -159,9 +167,9 @@ export default function HomePage() {
       <section className="coai-process-band" id="process">
         <div className="cl-shell cl-section">
           <p className="cl-kicker">HOW WE WORK</p>
-          <h2>Understand the work. Set it up. Teach the crew.</h2>
+          <h2>From the first call to a crew that can run it.</h2>
           <p className="cl-intro">
-            You work directly with Jason. Ask questions without jargon or judgment; we agree on the task, data boundaries, scope and proof before implementation.
+            You work directly with Jason. Together you decide what to change, what stays private and how to tell if the fix works.
           </p>
           <div className="cl-three">
             {[
@@ -181,7 +189,7 @@ export default function HomePage() {
                 num: "03",
                 icon: ChartNoAxesCombined,
                 title: "Learn it. Keep it.",
-                text: "Practice the workflow together and receive written handoff instructions. Your accounts and business data stay yours; paid bespoke code and deliverables transfer under the agreement. Ongoing support is agreed separately."
+                text: "Practice the workflow together and receive written handoff instructions. Your accounts and business data stay yours; paid custom work transfer under the agreement. Ongoing support is agreed separately."
               }
             ].map(({ num, icon: Icon, title, text }) => (
               <article className="cl-process" key={title}>
@@ -208,15 +216,15 @@ export default function HomePage() {
             <Link href="/business-transition" className="cl-button">See the Owner-Away Test <ArrowRight size={17} /></Link></div>
         </div>
       </section>
-      <section className="cl-band" id="ownership"><div className="cl-shell cl-section cl-split"><div><p className="cl-kicker">YOUR BUSINESS STAYS YOURS</p><h2>We build it with you. You are not renting your business from us.</h2><p className="cl-intro">You keep control of your accounts, business data and paid bespoke code and deliverables under the written agreement. If you move on, we document how to hand off your build.</p></div><div className="coai-console ai-ownership"><p className="coai-console-id">CLEAR HANDOFF</p><ul><li><Check aria-hidden="true" size={18} /> Client-controlled accounts and data</li><li><Check aria-hidden="true" size={18} /> Paid custom deliverables, as agreed</li><li><Check aria-hidden="true" size={18} /> Documentation and hands-on teaching</li><li><Check aria-hidden="true" size={18} /> Third-party licenses and reusable tools explained</li></ul><p className="coai-console-foot">Support, subscriptions and usage costs are scoped in advance. No surprise lock-in promises.</p><Link href="/about" className="cl-button">Meet the person behind COAI <ArrowRight aria-hidden="true" size={16} /></Link></div></div></section>
+      <section className="cl-band" id="ownership"><div className="cl-shell cl-section cl-split"><div><p className="cl-kicker">YOUR BUSINESS STAYS YOURS</p><h2>You keep the keys.</h2><p className="cl-intro">You keep control of your accounts, business data and paid custom work under the written agreement. If you move on, we document how to hand off your build.</p></div><div className="coai-console ai-ownership"><p className="coai-console-id">CLEAR HANDOFF</p><ul><li><Check aria-hidden="true" size={18} /> Client-controlled accounts and data</li><li><Check aria-hidden="true" size={18} /> Paid custom deliverables, as agreed</li><li><Check aria-hidden="true" size={18} /> Documentation and hands-on teaching</li><li><Check aria-hidden="true" size={18} /> Third-party licenses and reusable tools explained</li></ul><p className="coai-console-foot">Support, subscriptions and usage costs are scoped in advance.</p><Link href="/about" className="cl-button">Meet the person behind COAI <ArrowRight aria-hidden="true" size={16} /></Link></div></div></section>
 
       <section className="coai-lab-band" id="scanner" aria-labelledby="live-scanner-title">
         <div className="cl-shell cl-section">
           <div className="coai-lab-head">
             <p className="cl-kicker">TOOLS YOU CAN ACTUALLY TRY</p>
-            <h2 id="live-scanner-title">A website check is one useful starting point.</h2>
+            <h2 id="live-scanner-title">Can customers reach you online?</h2>
             <p className="cl-intro">
-              Run a live public markup and mobile speed check on your domain, or compare the baseline examples below before booking the full call-path audit.
+              Check how quickly your site loads on a phone and whether search engines can read your business details.
             </p>
           </div>
           <LiveLeakScanner />
@@ -243,7 +251,7 @@ export default function HomePage() {
       <section className="cl-shell cl-section cl-split coai-calc-section" id="calculator">
         <div>
           <p className="cl-kicker">ONE EXAMPLE: MISSED CALLS</p>
-          <h2>What could a missed ring be worth?</h2>
+          <h2>What could missed calls cost you?</h2>
           <p className="cl-intro">
             Pick a trade preset or adjust the numbers below to estimate monthly revenue at risk. Calculations assume 40% unanswered inquiries and 25% booking intent, rather than promising guaranteed sales.
           </p>
@@ -278,7 +286,7 @@ export default function HomePage() {
 
       <section className="cl-shell cl-section coai-faq-section" id="faq">
         <p className="cl-kicker">QUESTIONS</p>
-        <h2>Ask questions before you commit.</h2>
+        <h2>Questions before you start</h2>
         <p className="cl-intro">
           The audit is $500 and the written findings are yours either way. If you go ahead with a repair package, the $500 is credited toward it.
           Monthly management, third-party costs and any work outside the written scope are agreed before they are billed.
@@ -300,11 +308,11 @@ export default function HomePage() {
             <p className="cl-kicker">PREFER A PHONE CALL?</p>
             <h2 id="callback-title">Leave a number. We&apos;ll call you back.</h2>
             <p className="cl-intro">
-              Only your name and number are required. Add five optional details to help Jason prepare. Or{" "}
+              Only your name and number are required. Answer five optional questions to help Jason prepare. You can also{" "}
               <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
                 book a time that works for you
               </a>
-              , or call <a href={`tel:${CONTACT.phoneE164}`}>{CONTACT.phoneDisplay}</a> now.
+               or call <a href={`tel:${CONTACT.phoneE164}`}>{CONTACT.phoneDisplay}</a> now.
             </p>
           </div>
           <div className="cl-callback">
@@ -316,7 +324,7 @@ export default function HomePage() {
       <section className="cl-end" id="contact">
         <div className="cl-shell cl-section">
           <p className="cl-eyebrow">START HERE</p>
-          <h2>Let&apos;s find a useful place to start.</h2>
+          <h2>What would you take off your plate?</h2>
           <p>
             Tell us what your team struggles with, even if you do not know which tools you need. We can help choose a practical next step.
           </p>

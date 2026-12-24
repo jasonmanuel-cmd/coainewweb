@@ -10,12 +10,14 @@ export function RevampFooter() {
           <div className="cl-footer-brand">
             <CoaiBanner />
             <p className="cl-footer-tagline">Practical AI for the Trades · Where Chaos Meets Clarity</p>
-            <p>Tradesman-led AI setup and teaching. We build around your day and hand off the paid custom work, accounts and data under a clear agreement.</p>
+            <p>We build websites and help crews handle calls, estimates and scheduling. You work directly with Jason from setup through training.</p>
             <p className="cl-footer-loc">Bakersfield &amp; Kern County · Remote services nationwide</p>
           </div>
 
           <div>
             <h3>Solutions</h3>
+            <p><Link href="/#owner-demo">Free Owner Independence Score</Link></p>
+            <p><Link href="/business-transition">Owner-Away Test</Link></p>
             <p><Link href="/ai-for-small-business">Start with AI</Link></p>
             <p><Link href="/#ownership">Own your build</Link></p>
             <p><Link href="/#audit">01 · Business Audit ($500)</Link></p>

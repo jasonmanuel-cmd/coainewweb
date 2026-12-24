@@ -62,7 +62,7 @@ function Score({values,home}:{values:number[];home:boolean}) {
     </details>
     <div className="yard-offer-copy">
       <strong>Owner-Away Test · $500</strong>
-      {independent===7 ? "Consider a paid test only if a practice run reveals a gap." : "Have a teammate who can practice? We’ll test one task with them, write a one-page guide and two scripts, then retest it with a scorecard."}
+      {independent===7 ? "Consider a paid test only if a practice run reveals a gap." : "We’ll practice one task with your teammate, write a guide and two scripts, then retest it with a scorecard."}
       {blocked===7 && " Working solo? Choose a backup before paying."}
       <a href={home?"/business-transition#test-details":"#callback"}>{home?"See what the $500 test covers":"Request a free call about the test"} <ArrowRight size={17}/></a>
     </div>
@@ -96,17 +96,17 @@ export function OwnerYard({home=false}:{home?:boolean}) {
     const ctx = canvas.current?.getContext("2d");
     if (!ctx) { setAvailable(false); return; }
     ctx.setTransform(2,0,0,2,0,0);
-    drawYard(ctx, .62 + angle * .51, .49, choice);
-  },[angle,choice]);
+    drawYard(ctx, .62 + angle * .51, .49, choice, values);
+  },[angle,choice,values]);
 
   return <aside className="yard" aria-label="Free Owner Independence Score" id="owner-demo">
     <Spotlight />
     <div className="yard-title">Free Owner Independence Score</div>
-    <div className="yard-intro">If you took a week off, what would still get done? Answer 7 questions. No email needed.</div>
+    <div className="yard-intro">Seven questions. Instant results. No email needed.</div>
     {available && <>
       <div className="yard-cap">
         <button type="button" aria-label="Rotate left" disabled={angle<=-1} onClick={()=>setAngle(v=>clamp(v-.5))}>←</button>
-        <span><MoveHorizontal size={18}/> Drag to turn the shop</span>
+        <span><MoveHorizontal size={18}/> Drag to rotate</span>
         <button type="button" aria-label="Rotate right" disabled={angle>=1} onClick={()=>setAngle(v=>clamp(v+.5))}>→</button>
       </div>
       <canvas ref={canvas} width="1280" height="912" aria-hidden="true"
@@ -124,7 +124,7 @@ export function OwnerYard({home=false}:{home?:boolean}) {
       />
     </>}
     <div className="yard-panel">
-      <div className="yard-cap"><span>{done?"Your Owner Independence Score":"Question "+(step+1)+" of 7"}</span>
+      <div className="yard-cap"><span>{done?"Your Owner Independence Score":"Question "+(step+1)+" of 7 · "+tasks[step][0]}</span>
         <button type="button" disabled={!values.length && angle===0} onClick={()=>{setValues([]);setAngle(0);go(0)}}><RotateCcw size={16}/> Reset</button>
       </div>
       <div className="yard-track" aria-hidden="true">

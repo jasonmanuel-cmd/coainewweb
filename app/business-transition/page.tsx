@@ -15,11 +15,12 @@ export default function Transition() {
   return <main id="main-content" className="coai-launch">
     <section className="cl-hero coai-hero"><div className="cl-shell cl-hero-grid">
       <div><p className="cl-eyebrow">COAI BUSINESS TRANSITION SERVICES</p>
-        <h1>Take a day off <span>without taking the office with you.</span></h1>
-        <p className="cl-lede">Choose a task that waits for you. We watch a teammate try it, improve the instructions and check whether they can do it on their own.</p>
+        <h1>Take a day off. <span>Leave the office behind.</span></h1>
+        <p className="cl-lede">Can someone follow up on a quote without calling you? We help a teammate practice one task, fix the instructions and try it again.</p>
         <div className="yard-offer"><strong>{AUDIT_PRICE}</strong><span>Owner-Away Test · One fixed fee</span></div>
         <div className="cl-actions"><a className="cl-button" href="#callback">Request a free call</a>
         <a className="cl-button cl-outline" href={"tel:" + CONTACT.phoneE164}>{CONTACT.phoneDisplay}</a></div>
+        <p className="cl-hero-contact"><a href="#owner-demo">Start with the free seven-question score</a></p>
       </div>
       <OwnerYard />
     </div></section>

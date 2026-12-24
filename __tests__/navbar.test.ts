@@ -35,6 +35,14 @@ describe("responsive navigation", () => {
     expect(host.querySelectorAll('nav[aria-label="Primary navigation"]')).toHaveLength(1);
     expect(host.querySelector('a[href^="tel:"]')).not.toBeNull();
     expect(host.querySelector('a[href="/intake?pkg=scorecard"]')?.textContent).toContain("Free Scorecard");
+    expect(host.querySelector('a[href="/business-transition"]')).not.toBeNull();
+    const menu = host.querySelector("button")!;
+    await act(async()=>menu.click());
+    expect(menu.getAttribute("aria-expanded")).toBe("true");
+    await act(async()=>{document.dispatchEvent(new KeyboardEvent("keydown",{key:"Escape"}))});
+    expect(menu.getAttribute("aria-expanded")).toBe("false");
+    expect(document.activeElement).toBe(menu);
+    await act(async()=>root.unmount());
 
     await act(async () => root.unmount());
   });

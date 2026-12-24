@@ -1,6 +1,6 @@
 // Orthographic model. X runs along the shop, Y toward the street, Z up.
 // Draw back to front within a constrained orbit so we only need three faces per box.
-export function drawYard(c: CanvasRenderingContext2D, yaw: number, pitch: number, choice: number | null) {
+export function drawYard(c: CanvasRenderingContext2D, yaw: number, pitch: number, choice: number | null, values: number[] = []) {
   const cos = Math.cos(yaw), sin = Math.sin(yaw), rise = Math.sin(pitch), up = Math.cos(pitch);
   const point = (x:number,y:number,z:number) => [
     320 + cos*x - sin*y, 266 + rise*(sin*x + cos*y) - up*z
@@ -18,6 +18,9 @@ export function drawYard(c: CanvasRenderingContext2D, yaw: number, pitch: number
     poly(front,a,b,f,point(x,y+d,z));
     poly(side,b,e,point(x+w,y,z),f);
     poly(top,a,b,e,point(x,y,z+h));
+    if(w>22 && d>20){
+      c.strokeStyle="#f2fcff50";c.lineWidth=1;c.stroke();
+    }
   }
   function flat(x:number,y:number,w:number,d:number,color:string,z=0.2) {
     poly(color,point(x,y,z),point(x+w,y,z),point(x+w,y+d,z),point(x,y+d,z));
@@ -37,10 +40,11 @@ export function drawYard(c: CanvasRenderingContext2D, yaw: number, pitch: number
     g.addColorStop(0,color);g.addColorStop(1,'transparent');
     c.fillStyle=g;c.fillRect(u-r,v-r,r*2,r*2);
   }
-  const ready = choice === 2;
+
   const accent = choice === null ? '#75e6ff' : ['#ff887a','#ffd26c','#73ffc7'][choice];
   const glass = choice === null ? '#ffda9e' : ['#ffb399','#ffe186','#74eced'][choice];
   c.clearRect(0,0,640,456);
+  glow(0,0,-12,258,"#03161fc9");
   box(-218,-151,-23,436,302,18,'#476079','#182939','#0c1724');
   box(-218,-151,-9,436,302,3,'#91bacc','#5ed6e5','#258fa5');
   box(-218,-151,-6,436,302,6,'#384e60','#223649','#192a39');
@@ -76,7 +80,7 @@ export function drawYard(c: CanvasRenderingContext2D, yaw: number, pitch: number
   box(23,17,87,151,12,5,'#d8ecef',accent,'#4d7e81');
   box(88,-98,99,52,44,17,'#bed0d5','#829caa','#577582');
   for(let x=92;x<137;x+=5)flat(x,-94,2,35,'#466273',116.5);
-  glow(74,22,48,62,ready?'#32deff44':'#ffbb5555');
+  glow(74,22,48,62,glass+"55");
   for(const x of [-182,-17,116,161]) {
     box(x,26,0,5,5,23,'#ffe7b0','#ffb145','#bd6823');
     box(x,26,14,5,5,4,'#fff','#fff','#abc');
@@ -114,12 +118,21 @@ export function drawYard(c: CanvasRenderingContext2D, yaw: number, pitch: number
       box(x-r,85-r,3+i*6,2*r,2*r,6,i===1?'white':'#ffc073',i===1?'white':'#ff8235',i===1?'#aec6cc':'#be501e');
     }
   }
+  // Seven lamps on the front edge retain the status of earlier answers.
+  for(let i=0;i<7;i++){
+    const light=["#ff887a","#ffd26c","#73ffc7"][values[i]] ?? "#506e82";
+    const x=-115+34*i;
+    box(x,151,-19,25,2,7,light,light,light);
+    if(i<values.length) glow(x+12,154,-16,20,light+"65");
+  }
+  glow(145,19,30,42,glass+"55");
+  glow(69,90,30,25,"#ffebac70");
   // Three-dimensional signal path between the office and vehicle.
   const path=[point(140,14,61),point(140,14,161),point(-44,64,161),point(-44,64,96)];
   c.strokeStyle=accent;c.lineWidth=2;c.setLineDash([5,6]);c.beginPath();
   path.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.stroke();c.setLineDash([]);
   const [u,v]=path[1];
-  glow(140,14,161,42,ready?'#64ffda77':'#ff9d4888');
+  glow(140,14,161,42,accent+"77");
   c.fillStyle='#071827';c.strokeStyle=accent;c.beginPath();c.arc(u,v,19,0,Math.PI*2);c.fill();c.stroke();
   c.font='bold 23px Arial';c.textAlign='center';c.fillStyle=accent;c.fillText(choice === null ? '?' : ['!', '…', '✓'][choice],u,v+8);c.textAlign='start';
 }
