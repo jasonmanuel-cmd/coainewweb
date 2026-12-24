@@ -1,3 +1,4 @@
+import { OwnerYard } from "@/components/revamp/OwnerYard";
 import Link from "next/link";
 import { CallbackForm } from "@/components/forms/CallbackForm";
 import { pageMetadata } from "@/lib/metadata";
@@ -12,13 +13,18 @@ export const metadata = pageMetadata({
 
 export default function Transition() {
   return <main id="main-content" className="coai-launch">
-    <section className="cl-band"><div className="cl-shell cl-section cl-split" style={{paddingTop:"clamp(6rem,12vw,10rem)"}}>
-      <div><p className="cl-kicker">COAI BUSINESS TRANSITION SERVICES · BAKERSFIELD</p>
-        <h1 style={{fontSize:"clamp(2.4rem,5.4vw,5rem)",lineHeight:1.04,letterSpacing:"-.035em",marginBlock:"1rem"}}>Take a day off without taking the office with you.</h1>
-        <p className="cl-intro">If you stepped away for a week, who would follow up on quotes? Choose one routine that stalls when you’re out. We test what your backup can do and show you which decisions still need you.</p>
+    <section className="cl-hero coai-hero"><div className="cl-shell cl-hero-grid">
+      <div><p className="cl-eyebrow">COAI BUSINESS TRANSITION SERVICES</p>
+        <h1>Take a day off <span>without taking the office with you.</span></h1>
+        <p className="cl-lede">Pick one routine that stalls when you’re out. We watch a backup try it, fix the instructions and run it again.</p>
+        <div className="yard-offer"><strong>{AUDIT_PRICE}</strong><span>Owner-Away Test · One fixed fee</span></div>
         <div className="cl-actions"><a className="cl-button" href="#callback">Request a free fit call</a>
         <a className="cl-button cl-outline" href={"tel:" + CONTACT.phoneE164}>{CONTACT.phoneDisplay}</a></div>
       </div>
+      <OwnerYard />
+    </div></section>
+    <section className="cl-band"><div className="cl-shell cl-section cl-split">
+      <div><p className="cl-kicker">WHAT YOU TAKE HOME</p><h2>A guide your backup has actually tried.</h2><p className="cl-intro">Keep the guide, both scripts and your results. Use them the next time someone covers the desk.</p></div>
       <article className="cl-card cl-core"><p className="cl-stage">BUSINESS AUDIT · HANDOFF OPTION</p>
         <h2>The Owner-Away Test</h2><strong className="cl-price">{AUDIT_PRICE}</strong>
         <p>We agree on the task and scope in writing before you pay. The audit fee is credited toward a follow-on repair package you choose.</p>

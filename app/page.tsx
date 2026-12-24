@@ -17,7 +17,7 @@ import { ClientReviews } from "@/components/marketing/ClientReviews";
 import { ClientWorkShowcase } from "@/components/revamp/ClientWorkShowcase";
 import { CoaiIntro } from "@/components/revamp/CoaiIntro";
 import { FounderSpotlight } from "@/components/revamp/FounderSpotlight";
-import { HeroSignalField } from "@/components/revamp/HeroSignalField";
+import { OwnerYard } from "@/components/revamp/OwnerYard";
 import { AiWorkflowFinder } from "@/components/revamp/AiWorkflowFinder";
 import { LiveLeakScanner } from "@/components/revamp/LiveLeakScanner";
 import { RevenueCalculator } from "@/components/revamp/RevenueCalculator";
@@ -77,28 +77,28 @@ export default function HomePage() {
 
       <section className="cl-hero coai-hero">
         <div className="coai-hero-grid-bg" aria-hidden="true" />
-        <HeroSignalField />
+
         <div className="cl-shell cl-hero-grid">
           <div className="coai-hero-copy">
             <p className="cl-eyebrow">BUILT IN THE TRADES. BUILT FOR THE TRADES.</p>
-            <h1>Keep jobs moving while you’re on site.</h1>
+            <h1>Keep jobs moving <span>while you’re on site.</span></h1>
             <p className="cl-lede">
-              After {FOUNDER_TRADE_YEARS} years in construction and the trades, Jason knows why calls go unanswered. COAI helps your crew catch missed inquiries, follow up on quotes and handle the next job without waiting for you. We set up the tools and teach your team to use them.
+              Missed calls, open estimates, a crew waiting for answers. We set up practical AI tools and teach your team to handle the next step.
             </p>
 
             <div className="cl-actions">
               <Link className="cl-button" href="#callback">
-                Check where jobs get stuck <ArrowRight size={18} aria-hidden="true" />
+                Talk to Jason <ArrowRight size={18} aria-hidden="true" />
               </Link>
               <Link className="cl-button cl-outline" href="/business-transition">
                 Business Transition Services
               </Link>
             </div>
 
-            <p className="ai-hero-proof">Hands-on setup &amp; training · Client-owned paid custom code · Direct support</p>
+            <p className="ai-hero-proof">Built by Jason Manuel · {FOUNDER_TRADE_YEARS} years in the trades</p>
             <p className="cl-location">Bakersfield &amp; Kern County · Remote services nationwide</p>
             <p className="cl-hero-contact">
-              <Link href="/ai-for-small-business">How to start with AI</Link> ·{" "}
+              <Link href="#ai-fit">Find an AI workflow</Link> · <Link href="/ai-for-small-business">How to start with AI</Link> ·{" "}
               <Link href="/website-design/bakersfield">Website design and repairs</Link> ·{" "}
               <Link href="/missed-call-text-back">Missed-call text-back</Link>
             </p>
@@ -108,7 +108,7 @@ export default function HomePage() {
             </p>
           </div>
 
-          <AiWorkflowFinder />
+          <OwnerYard home />
         </div>
       </section>
 
@@ -128,6 +128,8 @@ export default function HomePage() {
           <div className="cl-three">
             {PACKAGES.map((o) => renderOffer(o))}
           </div>
+
+          <div className="yard-workflow"><AiWorkflowFinder /></div>
 
           <div className="coai-ledger" aria-label="Ownership and third-party billing transparency">
             <div className="coai-ledger-item">
