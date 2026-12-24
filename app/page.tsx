@@ -201,9 +201,9 @@ export default function HomePage() {
         <div className="cl-shell cl-section cl-split">
           <div><p className="cl-kicker">BUSINESS TRANSITION SERVICES</p>
             <h2>Could your crew run Monday without you?</h2>
-            <p className="cl-intro">Pick one job only you know how to do. We document it and watch a backup person try it. Useful before a vacation, a new hire or a change of ownership.</p></div>
+            <p className="cl-intro">The $500 Owner-Away Test covers one routine. We write a one-page guide, watch your backup use it without your help, fix the gaps and run one retest.</p></div>
           <div className="cl-card"><h3>Try the estimate test</h3><p>Can someone find yesterday’s open estimates, see what was promised and schedule the next call without asking you?</p>
-            <Link href="/business-transition" className="cl-button">See the handoff audit <ArrowRight size={17} /></Link></div>
+            <Link href="/business-transition" className="cl-button">See the Owner-Away Test <ArrowRight size={17} /></Link></div>
         </div>
       </section>
       <section className="cl-band" id="ownership"><div className="cl-shell cl-section cl-split"><div><p className="cl-kicker">YOUR BUSINESS STAYS YOURS</p><h2>We build it with you. You are not renting your business from us.</h2><p className="cl-intro">You keep control of your accounts, business data and paid bespoke code and deliverables under the written agreement. If you move on, we document how to hand off your build.</p></div><div className="coai-console ai-ownership"><p className="coai-console-id">CLEAR HANDOFF</p><ul><li><Check aria-hidden="true" size={18} /> Client-controlled accounts and data</li><li><Check aria-hidden="true" size={18} /> Paid custom deliverables, as agreed</li><li><Check aria-hidden="true" size={18} /> Documentation and hands-on teaching</li><li><Check aria-hidden="true" size={18} /> Third-party licenses and reusable tools explained</li></ul><p className="coai-console-foot">Support, subscriptions and usage costs are scoped in advance. No surprise lock-in promises.</p><Link href="/about" className="cl-button">Meet the person behind COAI <ArrowRight aria-hidden="true" size={16} /></Link></div></div></section>

@@ -5,8 +5,8 @@ import { AUDIT_PRICE } from "@/lib/coai-launch";
 import { CONTACT } from "@/lib/site";
 
 export const metadata = pageMetadata({
-  title: "Business Transition Services in Bakersfield",
-  description: "Help your crew handle calls, quotes and scheduling without waiting for the owner. COAI documents and tests one handoff with your team.",
+  title: "Owner-Away Test | Business Transition Services in Bakersfield",
+  description: "Can your crew follow up on quotes without you? COAI’s $500 Owner-Away Test includes a one-page guide, two scripts, a scorecard and one retest.",
   path: "/business-transition", modified: "2026-12-24"
 });
 
@@ -15,23 +15,37 @@ export default function Transition() {
     <section className="cl-band"><div className="cl-shell cl-section cl-split" style={{paddingTop:"clamp(6rem,12vw,10rem)"}}>
       <div><p className="cl-kicker">COAI BUSINESS TRANSITION SERVICES · BAKERSFIELD</p>
         <h1 style={{fontSize:"clamp(2.4rem,5.4vw,5rem)",lineHeight:1.04,letterSpacing:"-.035em",marginBlock:"1rem"}}>Take a day off without taking the office with you.</h1>
-        <p className="cl-intro">What stops when you stop answering? We help owners hand off one recurring task before hiring, stepping back or preparing for a sale.</p>
-        <div className="cl-actions"><a className="cl-button" href="#callback">Request a free conversation</a>
+        <p className="cl-intro">If you stepped away for a week, who would follow up on quotes? Choose one routine that stalls when you’re out. We test what your backup can do and show you which decisions still need you.</p>
+        <div className="cl-actions"><a className="cl-button" href="#callback">Request a free fit call</a>
         <a className="cl-button cl-outline" href={"tel:" + CONTACT.phoneE164}>{CONTACT.phoneDisplay}</a></div>
       </div>
       <article className="cl-card cl-core"><p className="cl-stage">BUSINESS AUDIT · HANDOFF OPTION</p>
-        <h2>One task. One backup. One test.</h2><strong className="cl-price">{AUDIT_PRICE}</strong>
+        <h2>The Owner-Away Test</h2><strong className="cl-price">{AUDIT_PRICE}</strong>
         <p>We agree on the task and scope in writing before you pay. The audit fee is credited toward a follow-on repair package you choose.</p>
         <ol style={{display:"grid",gap:"1rem",paddingLeft:"1.25rem"}}>
-          <li>Walk Jason through one routine using an example with customer details removed.</li>
-          <li>Get a written checklist with roles, decision limits and when to call the owner.</li>
-          <li>Have your backup run a sample. Get a written list of anything that still needs you.</li>
+          <li>Choose one routine and one backup. Show Jason how it works using a fictional example.</li>
+          <li>Get a one-page guide and two scripts covering routine replies and when to ask for approval.</li>
+          <li>Watch your backup try it without coaching. Get a pass/fail scorecard, a revised guide and one retest.</li>
         </ol>
       </article>
     </div></section>
     <section className="cl-band"><div className="cl-shell cl-section cl-split">
-      <div><p className="cl-kicker">SAMPLE HANDOFF</p><h2>Who calls back on a pending quote?</h2></div>
-      <div><p className="cl-intro">The office lead opens the estimate list, checks the last promise and schedules a follow-up. A price change goes to the owner. The backup passes if they can find the quote, record the next step and flag the exception without guessing.</p>
+      <div><p className="cl-kicker">SAMPLE SCORECARD</p><h2>One estimate. Two decisions.</h2>
+        <p className="cl-intro">Give your backup a fictional estimate that went quiet three days ago. Stay silent while they work.</p>
+        <details><summary style={{cursor:"pointer",fontWeight:700}}>See two sample replies</summary>
+          <p>Follow-up — “Hi, I’m checking in on your estimate. What questions can I answer before you decide?”</p>
+          <p>Approval needed — “I’ve recorded your request for a discount and a Monday start. Both need approval before I can confirm them.”</p>
+        </details></div>
+      <div className="cl-card"><h3>By minute five</h3>
+        <p>Can they find the estimate, check the last contact, draft a reply and assign a person and date for the next step?</p>
+        <h3>By minute ten</h3>
+        <p>Ask for 10% off and a Monday start. Can they log both requests, name a reviewer and set a review deadline without promising a price or a date?</p>
+        <p><strong>Pass</strong> if both steps are complete without coaching. If they get stuck, we revise the guide and retest the missed step.</p>
+      </div>
+    </div></section>
+    <section className="cl-band"><div className="cl-shell cl-section cl-split">
+      <div><p className="cl-kicker">WHO IT FITS</p><h2>Have a task and someone to take it over?</h2></div>
+      <div><p className="cl-intro">Bring a recurring job and a backup who can practice. If you work solo without a backup, start with a free conversation before buying.</p>
       <p>Implementation, data migration and ongoing support are quoted separately. We provide operational help only. Valuations, brokerage, legal and tax advice are outside our scope.</p></div>
     </div></section>
     <section className="cl-band coai-callback-band" id="callback"><div className="cl-shell cl-section cl-split">
