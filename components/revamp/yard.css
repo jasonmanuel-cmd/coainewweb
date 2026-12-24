@@ -43,3 +43,45 @@
 .yard-tip strong{margin-bottom:5px}
 .yard-tip svg{display:inline;vertical-align:middle}
 @media(max-width:520px){.yard-options{display:grid;grid-template-columns:1fr 1fr}.yard-options button:last-child{grid-column:1/-1}.yard>.yard-cap{font-size:14px;padding:10px 8px 0}}
+
+.yard{padding-top:20px;align-self:start;margin-block:0}
+.yard-title,.yard-intro{padding-inline:22px;text-wrap:pretty}
+.yard-title{font:750 clamp(20px,1.8vw,25px)/1.25 var(--font-body);color:white;letter-spacing:-.025em}
+.yard-intro{font-size:16px;line-height:1.45;margin-top:6px;color:#e5f6ff}
+.yard canvas{width:78%;margin:-5% auto -3%}
+.yard>.yard-cap{position:relative;z-index:1}
+.yard-track{display:flex;gap:5px;margin:4px 0 16px}
+.yard-track span{flex:1;height:6px;border-radius:5px;background:#486278}
+.yard-track [data-value="0"]{background:#ff887a}
+.yard-track [data-value="1"]{background:#ffd26c}
+.yard-track [data-value="2"]{background:#73ffc7}
+.yard-track [data-current=true]{outline:2px solid white;outline-offset:2px}
+.yard-prompt{scroll-margin-block:120px}
+.yard-prompt:focus{outline:none}
+.yard-panel #quote-question{min-height:3.95em;line-height:1.32;font-size:18px}
+.yard-nav{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+.yard-nav button{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:8px}
+.yard-nav button:disabled{color:#becddd;opacity:1}
+.yard-nav button:nth-child(2),.yard-result a{background:#93f6ed;color:#061929}
+.yard-nav button:nth-child(2):disabled{background:#263c50;color:#dce6ef}
+.yard-result,.yard-result .yard-tip{font-size:16px;color:#f3f8ff;line-height:1.5}
+.yard-score{font:700 46px/1 var(--font-body);color:#94f6ed;margin-bottom:12px}
+.yard-score span{font-size:22px;color:#ecf8ff}
+.yard-result summary{padding:14px 0;text-decoration:underline;cursor:pointer;color:#a0f5ff}
+.yard-row{margin-bottom:12px}
+.yard-row div{color:#d4e5fa}
+.yard-offer-copy{border-top:1px solid #53778b;padding-top:14px}
+.yard-offer-copy strong{display:block;color:#ffca92;font-size:18px;margin-bottom:6px}
+.yard-result a{display:flex;justify-content:center;padding:12px;border-radius:9px;line-height:1.4;text-decoration:none}
+.yard-result a:hover,.yard-nav button:nth-child(2):enabled:hover{background:white;color:#061929}
+.cl-hero.coai-hero .cl-hero-grid:has(.yard-result){align-items:start}
+.coai-launch #test-details{scroll-margin-top:100px}
+.coai-launch #test-details ol li{display:list-item;list-style:decimal;font-size:16px;line-height:1.55}
+.coai-launch .yard-links{display:flex;flex-wrap:wrap;gap:10px 20px;margin:18px 0}
+.coai-launch .yard-links a,.coai-launch .coai-solutions-band .cl-intro a{color:#084769;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:600px){.yard-title,.yard-intro{padding-inline:14px}.yard canvas{margin-top:0;width:80%}.yard-panel #quote-question{min-height:5.28em}.yard-panel{padding-bottom:16px}.yard{scroll-margin-top:12px}.yard-nav{scroll-margin-bottom:100px}.yard-result a{scroll-margin-bottom:95px}}
+
+.cl-hero.coai-hero h1{font-size:clamp(2.65rem,5.4vw,4.4rem);text-wrap:balance;line-height:1.04}
+.cl-hero.coai-hero h1 span{display:block}
+.yard-panel #quote-question{min-height:2.64em;text-wrap:pretty}
+@media(max-width:600px){.yard-panel #quote-question{min-height:3.96em}}

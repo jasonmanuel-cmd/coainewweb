@@ -3,27 +3,42 @@ import { createRoot } from "react-dom/client";
 import { expect, it, vi } from "vitest";
 import { OwnerYard } from "@/components/revamp/OwnerYard";
 
-it("offers three different handoff tips and resets without a lead form", async () => {
+it.each([
+  [true,[0,0,0,0,0,0,0],0,"Working solo"],
+  [false,[2,1,0,1,2,1,1],57,"Start with scheduling"],
+  [true,[1,1,1,1,1,1,1],50,"Start with estimates"],
+  [false,[2,2,2,2,2,2,2],100,"Try a tougher scenario"]
+] as const)("scores seven answers on home=%s with %s", async (home,values,score,tip) => {
   vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
   const canvas=vi.spyOn(HTMLCanvasElement.prototype,"getContext").mockReturnValue(null);
   const host=document.createElement("div");
   document.body.append(host);
   const root=createRoot(host);
+  const button=(selector:string)=>host.querySelector<HTMLButtonElement>(selector)!;
+  const click=async(selector:string)=>act(async()=>button(selector).click());
+  const forward=".yard-nav button:last-child";
   try {
-    for(const home of [true,false]){
-      await act(async()=>root.render(React.createElement(OwnerYard,{home})));
-      const choices=host.querySelectorAll<HTMLButtonElement>("button[aria-pressed]");
-      expect(choices.length).toBe(3);
-      for (const [i,answer] of ["Name a backup","approval limit","Try one exception"].entries()){
-        await act(async()=>choices[i].click());
-        expect(host.textContent).toContain(answer);
-        expect(host.querySelectorAll("button[aria-pressed=true]").length).toBe(1);
-        expect(host.querySelector("a")?.getAttribute("href")).toBe(home?"/business-transition":"#callback");
-      }
-      await act(async()=>host.querySelector<HTMLButtonElement>(".yard-panel button")!.click());
+    await act(async()=>root.render(React.createElement(OwnerYard,{home})));
+    for (const [step,value] of values.entries()){
+      expect(host.textContent).toContain("Question "+(step+1)+" of 7");
+      expect(button(forward).disabled).toBe(true);
       expect(host.querySelector("a")).toBeNull();
-      expect(host.textContent).toContain("three days ago");
+      await click(".yard-options button:nth-child("+(value+1)+")");
+      expect(host.querySelectorAll("button[aria-pressed=true]").length).toBe(1);
+      await click(forward);
     }
+    expect(host.querySelector(".yard-score")?.textContent).toBe(score+" / 100");
+    expect(host.querySelectorAll(".yard-row").length).toBe(7);
+    expect(host.textContent).toContain(tip);
+    expect(host.querySelector("a")?.getAttribute("href")).toBe(home?"/business-transition#test-details":"#callback");
+    await click(".yard-nav button");
+    await click(".yard-options button:nth-child("+(values[6]===0?3:1)+")");
+    await click(forward);
+    expect(host.querySelector(".yard-score")?.textContent).not.toBe(score+" / 100");
+    await click(".yard-panel button");
+    expect(host.querySelector("a")).toBeNull();
+    expect(button(forward).disabled).toBe(true);
+    expect(host.textContent).toContain("three days ago");
   } finally {
     await act(async()=>root.unmount());
     host.remove();

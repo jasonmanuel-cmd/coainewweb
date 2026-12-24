@@ -83,25 +83,20 @@ export default function HomePage() {
             <p className="cl-eyebrow">BUILT IN THE TRADES. BUILT FOR THE TRADES.</p>
             <h1>Keep jobs moving <span>while you’re on site.</span></h1>
             <p className="cl-lede">
-              We set up AI tools that help your crew return missed calls and follow up on estimates while you're on the job.
+              We set up AI tools that help your crew return missed calls and follow up on estimates so customers hear back sooner.
             </p>
 
             <div className="cl-actions">
               <Link className="cl-button" href="#callback">
                 Talk to Jason <ArrowRight size={18} aria-hidden="true" />
               </Link>
-              <Link className="cl-button cl-outline" href="/business-transition">
-                Business Transition Services
+              <Link className="cl-button cl-outline" href="#owner-demo">
+                Get my free independence score
               </Link>
             </div>
 
             <p className="ai-hero-proof">Built by Jason Manuel · {FOUNDER_TRADE_YEARS} years in the trades</p>
             <p className="cl-location">Bakersfield &amp; Kern County · Remote services nationwide</p>
-            <p className="cl-hero-contact">
-              <Link href="#ai-fit">Find the right AI tool</Link> · <Link href="/ai-for-small-business">How to start with AI</Link> ·{" "}
-              <Link href="/website-design/bakersfield">Website design and repairs</Link> ·{" "}
-              <Link href="/missed-call-text-back">Missed-call text-back</Link>
-            </p>
             <p className="cl-hero-contact">
               Prefer to talk directly? <a href={`tel:${CONTACT.phoneE164}`}>Call {CONTACT.phoneDisplay}</a> ·{" "}
               <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">Book a 30-min call</a>
@@ -114,10 +109,10 @@ export default function HomePage() {
 
       <section className="cl-band coai-solutions-band" id="solutions">
         <div className="cl-shell cl-section">
-          <p className="cl-kicker">START WITH YOUR BUSINESS, NOT A TOOL</p>
-          <h2>Start with one problem. Build the right solution.</h2>
+          <p className="cl-kicker">COAI SERVICES</p>
+          <h2>Where does work slow down?</h2>
           <p className="cl-intro">
-            Talk through the task with us, or <Link href="/intake?pkg=scorecard">Get my free Scorecard</Link> to check missed calls and online visibility. If a deeper audit makes sense, the $500 audit is credited toward the repair package you choose. Every paid project has a written scope and price.
+            For missed calls and online visibility, <Link href="/intake?pkg=scorecard">request a free website scorecard</Link>. For tasks that depend on you, <Link href="/business-transition">explore the $500 Owner-Away Test</Link>. We agree on scope and price in writing before you pay.
           </p>
 
           <div className="cl-audit-row">
@@ -129,6 +124,11 @@ export default function HomePage() {
             {PACKAGES.map((o) => renderOffer(o))}
           </div>
 
+            <p className="yard-links">
+              <Link href="#ai-fit">Find the right AI tool</Link> <Link href="/ai-for-small-business">How to start with AI</Link>
+              <Link href="/website-design/bakersfield">Website design and repairs</Link>
+              <Link href="/missed-call-text-back">Missed-call text-back</Link>
+            </p>
           <div className="yard-workflow"><AiWorkflowFinder /></div>
 
           <div className="coai-ledger" aria-label="Ownership and third-party billing transparency">

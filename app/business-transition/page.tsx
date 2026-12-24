@@ -16,23 +16,24 @@ export default function Transition() {
     <section className="cl-hero coai-hero"><div className="cl-shell cl-hero-grid">
       <div><p className="cl-eyebrow">COAI BUSINESS TRANSITION SERVICES</p>
         <h1>Take a day off <span>without taking the office with you.</span></h1>
-        <p className="cl-lede">Pick one routine that stalls when you’re out. We watch a backup try it, fix the instructions and run it again.</p>
+        <p className="cl-lede">Choose a task that waits for you. We watch a teammate try it, improve the instructions and check whether they can do it on their own.</p>
         <div className="yard-offer"><strong>{AUDIT_PRICE}</strong><span>Owner-Away Test · One fixed fee</span></div>
         <div className="cl-actions"><a className="cl-button" href="#callback">Request a free call</a>
         <a className="cl-button cl-outline" href={"tel:" + CONTACT.phoneE164}>{CONTACT.phoneDisplay}</a></div>
       </div>
       <OwnerYard />
     </div></section>
-    <section className="cl-band"><div className="cl-shell cl-section cl-split">
+    <section className="cl-band" id="test-details"><div className="cl-shell cl-section cl-split">
       <div><p className="cl-kicker">WHAT YOU TAKE HOME</p><h2>A step-by-step guide your team has tested.</h2><p className="cl-intro">Keep the guide, both scripts and your results. Use them the next time someone covers the desk.</p></div>
       <article className="cl-card cl-core"><p className="cl-stage">WHAT THE $500 COVERS</p>
         <h2>The Owner-Away Test</h2><strong className="cl-price">{AUDIT_PRICE}</strong>
-        <p>We agree on the task and scope in writing before you pay. The audit fee is credited toward a follow-on repair package you choose.</p>
+        <p>We agree on the task and scope in writing before you pay. If you choose a repair package afterward, we apply the $500 fee toward it.</p>
         <ol style={{display:"grid",gap:"1rem",paddingLeft:"1.25rem"}}>
-          <li>Choose one routine and one backup. Show Jason how it works using a fictional example.</li>
+          <li>Choose one routine and a teammate to cover it. Show Jason how it works using a made-up example.</li>
           <li>Get a one-page guide and two scripts covering routine replies and when to ask for approval.</li>
-          <li>Watch your backup try it without coaching. Get a pass/fail scorecard, a revised guide and one retest.</li>
+          <li>Watch your teammate try it without coaching. Get a pass/fail scorecard, a revised guide and one retest.</li>
         </ol>
+        <a className="cl-button" href="#callback">Request a free call</a>
       </article>
     </div></section>
     <section className="cl-band"><div className="cl-shell cl-section cl-split">
@@ -50,8 +51,8 @@ export default function Transition() {
       </div>
     </div></section>
     <section className="cl-band"><div className="cl-shell cl-section cl-split">
-      <div><p className="cl-kicker">WHO IT FITS</p><h2>Have a task and someone to take it over?</h2></div>
-      <div><p className="cl-intro">Bring a recurring job and a backup who can practice. If you work solo without a backup, start with a free conversation before buying.</p>
+      <div><p className="cl-kicker">WHO IT FITS</p><h2>Who could cover for you?</h2></div>
+      <div><p className="cl-intro">Pick a recurring task and someone who can practice it. If you work solo without a backup, start with a free conversation before buying.</p>
       <p>Implementation, data migration and ongoing support are quoted separately. We provide operational help only. Valuations, brokerage, legal and tax advice are outside our scope.</p></div>
     </div></section>
     <section className="cl-band coai-callback-band" id="callback"><div className="cl-shell cl-section cl-split">
