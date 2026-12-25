@@ -3,6 +3,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import sitemap from "@/app/sitemap";
 import { BOOKING_URL, SITE_URL } from "@/lib/site";
+import { PLACES } from "@/lib/local-seo";
 
 const read = (...p: string[]) => fs.readFileSync(path.join(process.cwd(), ...p), "utf8");
 
@@ -48,8 +49,6 @@ describe("COAI 2.0 conversion pieces", () => {
       "/check",
       "/website-design",
       "/website-design/bakersfield",
-      "/website-design/delano",
-      "/website-design/shafter",
       "/website-design/tehachapi",
       "/website-design/kern-county",
       "/industries",
@@ -62,6 +61,11 @@ describe("COAI 2.0 conversion pieces", () => {
       "/work/t-m-hauling"
     ]) {
       expect(urls, path).toContain(SITE_URL + path);
+    }
+
+    // Towns with no local evidence yet stay reachable but out of the sitemap.
+    for (const place of PLACES.filter((item) => item.indexable === false)) {
+      expect(urls, place.slug).not.toContain(`${SITE_URL}/website-design/${place.slug}`);
     }
 
     // Retired pages stay retired.
@@ -104,5 +108,20 @@ describe("thank-you page", () => {
     expect(page).toContain("index: false");
     expect(page).toContain("BOOKING_URL");
     expect(page).toContain("CONTACT.phoneE164");
+  });
+});
+
+describe("non-indexable local pages", () => {
+  it("send noindex,follow metadata and are not marked indexable", async () => {
+    const { generateMetadata } = await import("@/app/website-design/[place]/page");
+    for (const place of PLACES) {
+      const meta = await generateMetadata({ params: Promise.resolve({ place: place.slug }) });
+      if (place.indexable === false) {
+        expect(meta.robots, place.slug).toEqual({ index: false, follow: true });
+      } else {
+        expect(meta.robots, place.slug).toBeUndefined();
+      }
+    }
+    expect(PLACES.filter((place) => place.indexable === false).map((place) => place.slug)).toEqual(["delano", "shafter"]);
   });
 });

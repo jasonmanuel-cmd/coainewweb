@@ -12,8 +12,6 @@ const PAGES: Array<[path: string, lastModified: string]> = [
   ["/website-design", "2026-11-30"],
   ["/website-design/bakersfield", "2026-12-23"],
   ["/missed-call-text-back", "2026-12-23"],
-  ["/website-design/delano", "2026-11-30"],
-  ["/website-design/shafter", "2026-11-30"],
   ["/website-design/tehachapi", "2026-11-30"],
   ["/website-design/kern-county", "2026-11-30"],
   ["/industries", "2026-11-30"],

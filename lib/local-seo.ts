@@ -31,6 +31,12 @@ export type Place = {
   /** Portfolio case ids shown as proof. */
   proof: string[];
   faqs: [string, string][];
+  /**
+   * False keeps the page reachable but out of search (noindex) and out of the sitemap.
+   * Use it for a town that has no local client work to show yet. Flip it to true once a
+   * published build or other real local evidence exists for that town.
+   */
+  indexable?: boolean;
 };
 
 export const PLACES: Place[] = [
@@ -70,6 +76,7 @@ export const PLACES: Place[] = [
   {
     slug: "delano",
     name: "Delano",
+    indexable: false,
     type: "City",
     label: "Delano, CA",
     title: "Website Design in Delano, CA",
@@ -79,7 +86,7 @@ export const PLACES: Place[] = [
       "Delano runs on relationships and word of mouth. A website should make the next call easier, not act as a brochure nobody opens on a phone.",
     body: [
       "Delano sits in the middle of Kern County's table grape and citrus country, and much of the local economy moves through family operations, farm services and trucking. Buyers here still check a business on a phone, often while standing in a field or beside a truck, and a site that takes six seconds to load has already lost them.",
-      "The Delano sites we review fail in the same few ways: a carousel that pushes the phone number below the fold, a tap-to-call link that is only a line of text, and no local business markup, so search engines have to guess which town the business actually serves.",
+      "On a phone, small-business sites tend to fail in the same few ways: a carousel that pushes the phone number below the fold, a tap-to-call link that is only a line of text, and no local business markup, so search engines have to guess which town the business actually serves.",
       "Our work starts with the $500 audit. You get the findings in writing, including what to fix yourself if you would rather not hire us for the repairs."
     ],
     industries: ["hauling", "food-service", "home-builders"],
@@ -103,6 +110,7 @@ export const PLACES: Place[] = [
   {
     slug: "shafter",
     name: "Shafter",
+    indexable: false,
     type: "City",
     label: "Shafter, CA",
     title: "Website Design in Shafter, CA",

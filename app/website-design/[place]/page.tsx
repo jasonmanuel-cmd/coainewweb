@@ -27,12 +27,13 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const { place } = await params;
   const record = getPlace(place);
   if (!record) return {};
-  return pageMetadata({
+  const meta = pageMetadata({
     title: record.title,
     description: record.description,
     path: `/website-design/${record.slug}`,
     modified: record.slug === "bakersfield" ? "2026-12-23" : "2026-11-30"
   });
+  return record.indexable === false ? { ...meta, robots: { index: false, follow: true } } : meta;
 }
 
 export default async function PlacePage({ params }: { params: Promise<Params> }) {
