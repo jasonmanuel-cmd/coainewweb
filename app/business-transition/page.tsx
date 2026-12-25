@@ -56,6 +56,23 @@ export default function Transition() {
       <div><p className="cl-intro">Pick a recurring task and someone who can practice it. If you work solo without a backup, start with a free conversation before buying.</p>
       <p>Implementation, data migration and ongoing support are quoted separately. We provide operational help only. Valuations, brokerage, legal and tax advice are outside our scope.</p></div>
     </div></section>
+    <section className="cl-band" id="owner-dependency-questions" aria-labelledby="owner-dependency-title"><div className="cl-shell cl-section cl-split">
+      <div><p className="cl-kicker">BUSINESS TRANSITION QUESTIONS</p><h2 id="owner-dependency-title">How to reduce owner dependency.</h2>
+        <p className="cl-intro">Whether you plan to retire, sell, or simply take a day away from your business, start by finding the work that stops when you leave.</p>
+        <a className="cl-button" href="#owner-demo">Try the free Owner Independence Score</a>
+      </div>
+      <article className="cl-card">
+        <h3>How can my business run without me?</h3>
+        <p>Choose one recurring task, such as following up on open estimates. Give a teammate access to the information, a clear checklist and limits on what they can approve. Test whether they can complete it without coaching.</p>
+        <h3>Can I sell a business that depends on me?</h3>
+        <p>It may be possible, but a buyer needs to understand how the work will continue after you leave. Start documenting routine decisions, customer handoffs and responsibilities. A business broker can advise on the sale; COAI helps test the operational handoff.</p>
+        <h3>How do I prepare my business for retirement?</h3>
+        <p>List the work only you know how to do, name a backup for each responsibility and practice one handoff at a time. In a trade business, that might mean quoting, ordering materials or scheduling crews. Start before the date you intend to step away.</p>
+        <h3>How do I transfer business knowledge to employees?</h3>
+        <p>Walk through a real routine, capture its steps and exceptions, then let an employee try a practice example. Record where they get stuck, revise the guide and retest. Keep the approved guide in a place the team can access.</p>
+        <p>COAI provides practical business transition and workflow documentation help in Bakersfield and Kern County, with remote services nationwide.</p>
+      </article>
+    </div></section>
     <section className="cl-band coai-callback-band" id="callback"><div className="cl-shell cl-section cl-split">
       <div><p className="cl-kicker">START WITH A CALL</p><h2 id="callback-title">What gets stuck when you’re away?</h2>
       <p className="cl-intro">Tell us where work slows down. Only your name and number are required. Leave out private details.</p>
