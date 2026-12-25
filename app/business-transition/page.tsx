@@ -6,7 +6,7 @@ import { AUDIT_PRICE } from "@/lib/coai-launch";
 import { CONTACT } from "@/lib/site";
 
 export const metadata = pageMetadata({
-  title: "Owner-Away Test | Business Transition Services in Bakersfield",
+  title: "Owner-Away Test: Business Transition, Bakersfield",
   description: "Can your crew follow up on quotes without you? COAI’s $500 Owner-Away Test includes a one-page guide, two scripts, a scorecard and one retest.",
   path: "/business-transition", modified: "2026-12-24"
 });

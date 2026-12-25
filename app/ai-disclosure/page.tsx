@@ -9,7 +9,7 @@ import { BUSINESS_HOURS_LABEL, CONTACT, FOUNDER, LEGAL_NAME, SITE_URL } from "@/
 export const metadata: Metadata = pageMetadata({
   title: "AI disclosure",
   description:
-    "How COAI's AI call agent works: that you are talking to software, recording and consent, what it cannot do, emergency exclusions, and the named human it escalates to.",
+    "How COAI's AI call agent works: you are talking to software, recording and consent, what it cannot do, emergency exclusions, and the human it escalates to.",
   path: "/ai-disclosure"
 });
 

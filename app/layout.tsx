@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: "Chaotically Organized AI",
-    template: "%s | Chaotically Organized AI"
+    template: "%s | COAI"
   },
   description: SITE_DESCRIPTION,
   openGraph: {
