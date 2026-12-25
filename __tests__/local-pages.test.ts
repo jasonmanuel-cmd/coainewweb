@@ -127,8 +127,10 @@ describe("work pages point at real client builds", () => {
 describe("the local layer is discoverable", () => {
   const urls = sitemap().map((entry) => entry.url);
 
-  it("lists every place page", () => {
-    for (const place of PLACES) expect(urls, place.slug).toContain(`${SITE_URL}/website-design/${place.slug}`);
+  it("lists every indexable place page", () => {
+    for (const place of PLACES.filter((item) => item.indexable !== false)) {
+      expect(urls, place.slug).toContain(`${SITE_URL}/website-design/${place.slug}`);
+    }
   });
 
   it("lists every industry and work page", () => {
