@@ -9,7 +9,7 @@ import { breadcrumbJsonLd } from "@/lib/schema";
 import { BOOKING_URL, CONTACT, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Request a Free Scorecard or Business Audit",
+  title: "Request a Free Scorecard or $500 Audit",
   description:
     "Request a free Scorecard, a $500 business audit, or a repair package. No charge for submitting an inquiry; pricing is confirmed before work.",
   path: "/intake"
@@ -34,7 +34,7 @@ export default async function IntakePage({
   const webPage = {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    name: "Request a Free Scorecard or Business Audit",
+    name: "Request a Free Scorecard or $500 Audit",
     url: `${SITE_URL}/intake`
   };
 

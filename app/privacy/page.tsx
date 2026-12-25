@@ -7,7 +7,7 @@ import { CONTACT, LEGAL_NAME, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
   title: "Privacy Policy",
-  description: "How Chaotically Organized AI collects, uses, protects, and shares website and inquiry data.",
+  description: "How Chaotically Organized AI collects, uses, protects and shares website visit and inquiry data, including analytics and form submissions.",
   path: "/privacy"
 });
 

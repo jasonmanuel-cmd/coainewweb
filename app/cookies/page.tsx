@@ -7,7 +7,7 @@ import { CONTACT, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
   title: "Cookie Notice",
-  description: "Cookies and similar technologies used on the COAI website, plus the controls available to visitors.",
+  description: "Cookies and similar technologies used on the COAI website: essential storage, analytics and session recording, and how to block, delete or opt out of them.",
   path: "/cookies"
 });
 

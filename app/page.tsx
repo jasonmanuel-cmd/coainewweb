@@ -30,7 +30,7 @@ const CORE_OFFER_ID = "scorecard";
 
 export const metadata: Metadata = pageMetadata({
   title: "AI Setup for Contractors & Small Businesses in Bakersfield",
-  description: "Get practical AI setup and training from a tradesman turned software builder. COAI helps Bakersfield contractors and small businesses put AI to work, keep control and learn.",
+  description: "Practical AI setup and training from a tradesman turned software builder, for Bakersfield contractors and small businesses who want to keep control.",
   path: "/",
   modified: "2026-12-24"
 });
