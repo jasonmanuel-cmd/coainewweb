@@ -1,0 +1,68 @@
+// Provider access is read-only. Never retain inbox content or unrelated transactions.
+export type Lead = {id:number;email:string;subject:string;plan:string;order?:string};
+type Mail = Record<string,'Sent'|'Replied'|'Review'>;
+type Payments = Record<string,string>;
+type Message = {id:string;labelIds:string[];payload:{headers:{name:string;value:string}[]}};
+const gmail = 'https://gmail.googleapis.com/gmail/v1/users/me';
+const get = async (url:string,token:string) => {
+  const res=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(9000),headers:{Authorization:'Bearer '+token}});
+  if(!res.ok) throw Error('Provider unavailable');
+  return res.json();
+};
+function address(m:Message,key:string){
+  const h=m.payload.headers.find(x=>x.name.toLowerCase()===key)?.value||'';
+  return (h.match(/<([^<>]+)>/)?.[1]||h).trim().toLowerCase();
+}
+export function classify(messages:Message[],lead:Lead,account:string){
+  const match=messages.findIndex(m=>m.labelIds.includes('SENT')&&address(m,'to')===lead.email.toLowerCase()&&address(m,'from')===account&&m.payload.headers.some(h=>h.name.toLowerCase()==='subject'&&h.value===lead.subject));
+  if(match<0)return;
+  const incoming=messages.slice(match+1).filter(m=>!m.labelIds.some(v=>['DRAFT','SENT','TRASH','SPAM'].includes(v)));
+  return incoming.some(m=>address(m,'from')===lead.email.toLowerCase())?'Replied':incoming.length?'Review':'Sent';
+}
+export async function mailbox(leads:Lead[],account:string){
+  const {GMAIL_CLIENT_ID:client_id,GMAIL_CLIENT_SECRET:client_secret,GMAIL_REFRESH_TOKEN:refresh_token}=process.env;
+  if(!client_id||!client_secret||!refresh_token)return null;
+  const res=await fetch('https://oauth2.googleapis.com/token',{method:'POST',body:new URLSearchParams({client_id,client_secret,refresh_token,grant_type:'refresh_token'}),signal:AbortSignal.timeout(8000)});
+  if(!res.ok)throw Error('Reconnect');
+  const token=(await res.json()).access_token;
+  if((await get(gmail+'/profile',token)).emailAddress.toLowerCase()!==account)throw Error('Mailbox mismatch');
+  const result:Mail={};
+  const q='in:sent after:2026/12/25 {'+leads.map(l=>'to:'+l.email).join(' ')+'}';
+  const list=await get(gmail+'/threads?maxResults=100&q='+encodeURIComponent(q),token);
+  if(list.nextPageToken)throw Error('Review volume');
+  const threads:{id:string}[]=list.threads||[];
+  for(let i=0;i<threads.length;i+=4)await Promise.all(threads.slice(i,i+4).map(async t=>{
+    const thread=await get(gmail+'/threads/'+encodeURIComponent(t.id)+'?format=metadata&metadataHeaders=To&metadataHeaders=From&metadataHeaders=Subject',token);
+    for(const l of leads){
+      const status=classify(thread.messages,l,account);
+      if(status&&(!result[l.id]||status==='Replied'||(status==='Review'&&result[l.id]==='Sent')))result[l.id]=status;
+    }
+  }));
+  return result;
+}
+type Payment={id:string;order_id?:string;status:string;amount_money?:{amount:number;currency:string};refunded_money?:{amount:number}};
+export function reconcile(leads:Lead[],payments:Payment[]){
+  const result:Payments={};
+  for(const l of leads){
+    if(!l.order||leads.filter(x=>x.order===l.order).length!==1)continue;
+    const rows=payments.filter(p=>p.order_id===l.order&&p.status==='COMPLETED');
+    const p=rows[0];
+    if(rows.length===1&&p.amount_money?.currency==='USD'&&p.amount_money.amount===(l.plan==='Property'?14900:24900)&&!p.refunded_money?.amount)result[l.id]=p.id;
+  }
+  return result;
+}
+export async function square(leads:Lead[]){
+  const token=process.env.SQUARE_ACCESS_TOKEN;
+  if(!token)return null;
+  let cursor='',count=0;
+  const rows:Payment[]=[];
+  do{
+    const url=new URL('https://connect.squareup.com/v2/payments');
+    url.searchParams.set('begin_time','2026-12-25T00:00:00Z');
+    if(cursor)url.searchParams.set('cursor',cursor);
+    const data=await get(url.href,token);
+    rows.push(...(data.payments||[]));cursor=data.cursor;
+    if(++count>20)throw Error('Review volume');
+  }while(cursor);
+  return reconcile(leads,rows);
+}
