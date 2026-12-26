@@ -47,6 +47,7 @@ export default function MissedCallTextBackPage() {
           { title: "3. Collect job details", text: "Capture the job type, service area and preferred callback. Keep the conversation short, and hand uncertain or urgent inquiries to a person." },
           { title: "4. Assign the callback", text: "Route the inquiry to the correct owner or team member. Record follow-up and the outcome, rather than claiming that every inquiry turns into a sale." }
         ]} />
+        <p className="m-text-block">Need calls answered, not only followed up? COAI also builds an AI call agent that can answer calls, ask qualifying questions and route bookings, so it can work as an AI receptionist or answering service. Callers are told they are speaking with an automated agent. What it can and cannot do is set out in the <Link href="/ai-disclosure">AI disclosure</Link>.</p>
         <p className="m-text-block">The public simulator uses fictional data. Production setup is separately scoped and tested; it is not live phone service or a guarantee of more bookings.</p>
         <LinkRow links={[{ name: "See the example on our homepage", href: "/#call-simulator" }, { name: "Explore Bakersfield website design", href: "/website-design/bakersfield" }]} />
       </Section>

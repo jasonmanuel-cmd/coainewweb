@@ -17,7 +17,7 @@ export function AboutMarketingContent() {
           </h1>
           <p className="m-hero-sub">
             Jason Manuel worked event production, construction, retail, and trades before he wrote code for local
-            businesses. He brings that firsthand perspective to setting up practical AI tools and teaching trade business owners how to use them.
+            businesses. He brings that firsthand perspective to practical AI training, automation and setup for trade business owners, including connecting AI to the tools they already use.
           </p>
         </div>
       </div>
