@@ -14,7 +14,7 @@ export default function ContractorRevenueReview() {
       <div><p className="cl-eyebrow">CONTRACTOR REVENUE REVIEW · BAKERSFIELD</p>
         <h1>Did every approved extra <span>make the bill?</span></h1>
         <p className="cl-lede">Before your next cutoff, Jason checks up to ten changes on one commercial job against your actual billing. Get a two-page report and a 20-minute walkthrough.</p>
-        <div className="yard-offer"><strong>$295</strong><span>One job · One fixed fee</span></div>
+        <div className="yard-offer" style={{display:"flex",gap:12,alignItems:"center",flexWrap:"wrap",marginBlock:18,fontSize:28}}><strong>$295</strong><span>One job · One fixed fee</span></div>
         <div className="cl-actions"><a className="cl-button" href="#callback">Request a free fit call</a>
           <a className="cl-button cl-outline" href="/contractor-review/COAI-Sample-Review.pdf">See sample PDF</a></div>
       </div>
