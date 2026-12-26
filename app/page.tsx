@@ -120,7 +120,7 @@ export default function HomePage() {
           <p className="cl-kicker">COAI SERVICES</p>
           <h2>Where does work slow down?</h2>
           <p className="cl-intro">
-            For missed calls and online visibility, <Link href="/intake?pkg=scorecard">request a free website scorecard</Link>. For tasks that depend on you, <Link href="/business-transition">explore the $500 Owner-Away Test</Link>. We agree on scope and price in writing before you pay.
+            For missed calls and online visibility, <Link href="/intake?pkg=scorecard">request a free website scorecard</Link>. For tasks that depend on you, <Link href="/business-transition">explore the $500 Owner-Away Test</Link>. To connect AI to the tools you already use, see <Link href="/jason-manuel">Jason's AI automation and integration service</Link>. We agree on scope and price in writing before you pay.
           </p>
 
           <div className="cl-audit-row">
