@@ -26,6 +26,52 @@ export function summary(f:Feed){
 // Only insert into the pinned, owner-only bundle. Never interpolate provider strings as markup.
 export function enhance(html:string){
  return html
+ .replace('<div id=metrics>', '<details id="orderBatch" class="box" hidden><summary>Assign verified Square batch</summary><label>Private order list<textarea id="orderInput"></textarea></label><button type="button" onclick="importOrders()">Assign 24 orders</button><p id="orderResult"></p></details><div id=metrics>')
+ .replace('function setOrder(){',`
+ async function verifiedBatch(rows){
+   const bytes=new TextEncoder().encode(JSON.stringify(rows))
+   const digest=await crypto.subtle.digest('SHA-256',bytes)
+   return Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join('')==='1ac801fbc2840542a3b6b61585005aadd8e635e58cae0dec3524b1c5747b0434'
+ }
+ function assignedRows(source=state){
+   return leads.filter(x=>!x.pay).map(x=>[x.id,source[x.id]?.order,source[x.id]?.checkout]).sort((a,b)=>a[0]-b[0])
+ }
+ async function importOrders(){
+   const result=$('orderResult')
+   try{
+     const rows=JSON.parse($('orderInput').value)
+     if(!await verifiedBatch(rows)||!ready||blocked||dirty||writing||pending)throw Error()
+     for(const [id,order] of rows){
+       const x=leads.find(l=>l.id===id)
+       if(!x||x.pay||closed(rec(x))||paid(rec(x))||rec(x).order||rec(x).checkout||leads.some(l=>rec(l).order===order))throw Error()
+     }
+     for(const [id,order,checkout] of rows)Object.assign(state[id],{order,checkout})
+     batchReady=true
+     $('orderInput').value=''
+     $('orderBatch').hidden=true
+     save()
+     draw()
+   }catch{result.textContent='No import. Check the verified list, existing orders and save status.'}
+ }
+ let batchReady=false
+ function checkoutFor(x){
+   if(x.pay)return x.pay
+   const r=rec(x)
+   return batchReady&&r.order&&/^[a-zA-Z0-9]+$/.test(r.checkout||'')?'https://square.link/u/'+r.checkout:''
+ }
+ function setOrder(){`)
+ .replace('let fresh=!ready||version!==a.version',`let fresh=!ready||version!==a.version
+ const verified=await verifiedBatch(assignedRows(a.state))
+ if(dirty||writing||blocked||a.version<version)return
+ batchReady=verified
+ $('orderBatch').hidden=batchReady||leads.some(x=>!x.pay&&a.state[x.id]?.order)`)
+ .replace('function panel(){let x=current();','function panel(){let x=current();if(x)x={...x,pay:checkoutFor(x)};')
+ .replace("async function copyPay(){let x=current();if(!confirm('Confirmed unused in Square and matched to '+x.name+' for '+usd(amount(x))+'?'))return;",`async function copyPay(){let x=current();const r=rec(x)
+ if(r.stage!=='Accepted'||!r.job.signed||paid(r)||closed(r)||(!x.pay&&!await verifiedBatch(assignedRows()))||current()!==x||rec(x)!==r)return
+ x={...x,pay:checkoutFor(x)}
+ if(!x.pay||!$('unusedLink')?.checked)return toast('Verify the unused link and company first');`)
+ .replace('<button onclick="copyPay()">','<label><input type="checkbox" id="unusedLink"> Verified unused in Square for this company and fee</label><button onclick="copyPay()">')
+ .replace("prompt('Copy only this assigned URL',x.pay)","const box=document.createElement('input');box.readOnly=true;box.value=x.pay;$('unusedLink').parentElement.after(box);box.select()")
  .replace('<div id=metrics>', '<section class="box" id="syncHealth" aria-label="Sync health"></section><div id=metrics>')
  .replace('const feed=a.feeds',`const feed=a.feeds
  const health=$('syncHealth')
