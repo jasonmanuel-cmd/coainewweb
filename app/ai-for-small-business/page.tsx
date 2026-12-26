@@ -8,9 +8,9 @@ import { breadcrumbJsonLd, faqPageJsonLd, serviceJsonLd } from "@/lib/schema";
 import { CONTACT, FOUNDER_TRADE_YEARS } from "@/lib/site";
 
 const path = "/ai-for-small-business";
-const description = "A practical guide for plumbers, roofers, electricians and local trade businesses: where to start with AI, what to automate safely and how to teach your crew.";
+const description = "AI for small business, explained for plumbers, roofers, electricians and local trades: where to start, what to automate safely and how to teach your crew.";
 export const metadata: Metadata = pageMetadata({
-  title: "How to Use AI in Your Trade Business | Bakersfield",
+  title: "AI for Small Business: How to Start in Bakersfield",
   description, path, modified: "2026-12-24"
 });
 
@@ -28,7 +28,7 @@ export default function AiForSmallBusinessPage() {
       <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "AI for small trade businesses", path }])} />
       <JsonLd data={serviceJsonLd("AI setup and training for trade businesses", description, path)} />
       <JsonLd data={faqPageJsonLd(faqs.map(([question, answer]) => ({ question, answer })), { path })} />
-      <LocalHero label="Practical AI • Bakersfield & Kern County" title={<>How to use AI in your small business <span className="m-text-green">without leaving the trades behind.</span></>}
+      <LocalHero label="Practical AI • Bakersfield & Kern County" title={<>AI for small business: <span className="m-text-green">how to start without leaving the trades behind.</span></>}
         sub="You don't have to be a computer expert. Start with one task your team already does, get it working, and learn how to use it." actions={<>
           <Link className="m-btn-primary" href="/#ai-fit">Find my first workflow</Link>
           <Link className="m-btn-ghost" href="/#callback">Talk to Jason</Link>

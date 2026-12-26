@@ -29,8 +29,8 @@ import { BOOKING_URL, CONTACT, THIRD_PARTY_COSTS, FOUNDER_TRADE_YEARS } from "@/
 const CORE_OFFER_ID = "scorecard";
 
 export const metadata: Metadata = pageMetadata({
-  title: "AI Setup for Contractors & Small Businesses in Bakersfield",
-  description: "Practical AI setup and training from a tradesman turned software builder, for Bakersfield contractors and small businesses who want to keep control.",
+  title: "AI Training & Automation for Bakersfield Small Businesses",
+  description: "AI training, automation and integration for Bakersfield contractors and small businesses, from a tradesman turned software builder.",
   path: "/",
   modified: "2026-12-24"
 });
@@ -83,7 +83,7 @@ export default function HomePage() {
             <p className="cl-eyebrow">BAKERSFIELD, CA · AI FOR THE TRADES</p>
             <h1>On the job? <span>Keep the office moving.</span></h1>
             <p className="cl-lede">
-              We build websites and set up AI tools that help your crew return missed calls, follow up on estimates and keep jobs on schedule.
+              We build websites, set up AI automation and train your crew, so you can return missed calls, follow up on estimates and keep jobs on schedule.
             </p>
 
             <div className="cl-actions">
