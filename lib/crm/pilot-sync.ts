@@ -7,7 +7,7 @@ type Message = {id:string;labelIds:string[];payload:{headers:{name:string;value:
 const gmail = 'https://gmail.googleapis.com/gmail/v1/users/me';
 const get = async (url:string,token:string) => {
   const res=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(9000),headers:{Authorization:'Bearer '+token}});
-  if(!res.ok) throw Error('Provider unavailable');
+  if(!res.ok) throw Error(res.status===429?'Rate limited':res.status===401?'Reconnect':'Provider unavailable');
   return res.json();
 };
 function address(m:Message,key:string){
@@ -20,7 +20,7 @@ export function classify(messages:Message[],lead:Lead,account:string){
   const incoming=messages.slice(match+1).filter(m=>!m.labelIds.some(v=>['DRAFT','SENT','TRASH','SPAM'].includes(v)));
   return incoming.some(m=>address(m,'from')===lead.email.toLowerCase())?'Replied':incoming.length?'Review':'Sent';
 }
-async function reader(account:string){
+async function reader(account:string,stats?:{renewed?:string}){
   const g=await grant('gmail');
   const client_id=g?.id||process.env.GMAIL_CLIENT_ID,client_secret=g?.secret||process.env.GMAIL_CLIENT_SECRET,refresh_token=g?.refresh||process.env.GMAIL_REFRESH_TOKEN;
   if(!client_id||!client_secret||!refresh_token)return null;
@@ -28,10 +28,11 @@ async function reader(account:string){
   if(!res.ok)throw Error('Reconnect');
   const token=(await res.json()).access_token;
   if((await get(gmail+'/profile',token)).emailAddress.toLowerCase()!==account)throw Error('Mailbox mismatch');
+  if(stats)stats.renewed=new Date().toISOString();
   return (path:string)=>get(gmail+path,token);
 }
-export async function mailbox(leads:Lead[],account:string,includeDrafts=false){
-  const read=await reader(account);
+export async function mailbox(leads:Lead[],account:string,includeDrafts=false,stats?:{renewed?:string}){
+  const read=await reader(account,stats);
   if(!read)return null;
   const result:Mail={};
   const q=(includeDrafts?'':'in:sent ')+'after:2026/12/25 {'+leads.map(l=>'to:'+l.email).join(' ')+'}';
@@ -61,9 +62,14 @@ export function reconcile(leads:Lead[],payments:Payment[]){
   }
   return result;
 }
-export async function square(leads:Lead[]){
+export async function square(leads:Lead[],stats?:{renewed?:string;review?:number[]}){
   const c=await grant('square');
-  const token=c?(c.renew&&c.renew>Date.now()?c.access:await exchange(c)):process.env.SQUARE_ACCESS_TOKEN;
+  let token=c?.access;
+  if(!c)token=process.env.SQUARE_ACCESS_TOKEN;
+  else if(!token||!c.renew||c.renew<=Date.now()){
+    token=await exchange(c);
+    if(stats)stats.renewed=new Date().toISOString();
+  }
   if(!token)return null;
   let cursor='',count=0;
   const rows:Payment[]=[];
@@ -75,7 +81,9 @@ export async function square(leads:Lead[]){
     rows.push(...(data.payments||[]));cursor=data.cursor;
     if(++count>20)throw Error('Review volume');
   }while(cursor);
-  return reconcile(leads,rows);
+  const matched=reconcile(leads,rows);
+  if(stats)stats.review=leads.filter(l=>l.order&&!matched[l.id]&&rows.some(p=>p.order_id===l.order)).map(l=>l.id);
+  return matched;
 }
 
 import {type Seed,type Opportunity,nextReview,reply} from './revenue';

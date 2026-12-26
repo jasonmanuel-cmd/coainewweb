@@ -9,14 +9,14 @@ function page(body:string,script:string){
  const nonce=randomBytes(18).toString('hex');
  return new Response(`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Connect accounts | COAI HQ</title>
  <style>body{font:16px/1.55 system-ui;background:#f4f5ef;color:#133c39;max-width:670px;margin:5vh auto;padding:18px}section{background:white;padding:24px;border:1px solid #d0e1d9;border-radius:18px;margin:14px 0}input,button{padding:12px;border:1px solid #bed3cf;border-radius:8px;font:inherit}input{width:100%;box-sizing:border-box;margin:4px 0 13px}button{background:#103b39;color:white;cursor:pointer}a{color:#15564d}code{overflow-wrap:anywhere}h2{margin:0}#result{font-weight:700}</style>
- <a href="/api/hq/desk">← Coordination desk</a><h1>Connect accounts</h1>${body}<p id="result" role="status"></p><script nonce="${nonce}">${script}</script></html>`,{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'private,no-store','Referrer-Policy':'no-referrer','X-Robots-Tag':'noindex','Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; script-src 'nonce-"+nonce+"'; connect-src 'self'; form-action 'none'; frame-ancestors 'none'; base-uri 'none'"}});
+ <a href="/api/hq/desk">&larr; Coordination desk</a><h1>Connect accounts</h1>${body}<p id="result" role="status"></p><script nonce="${nonce}">${script}</script></html>`,{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'private,no-store','Referrer-Policy':'no-referrer','X-Robots-Tag':'noindex','Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; script-src 'nonce-"+nonce+"'; connect-src 'self'; form-action 'none'; frame-ancestors 'none'; base-uri 'none'"}});
 }
 const post=`async function send(data){let r=await fetch('/api/hq/connect',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});if(!r.ok)throw Error();return r.json()}`;
 export async function GET(r:Request){
  const u=new URL(r.url);
  if(u.searchParams.has('code')||u.searchParams.has('error')){
  // The existing strict session cookie is only sent on the subsequent same-origin request.
- return page('Confirming access…',post+`const q=new URLSearchParams(location.search);history.replaceState({},'',location.pathname);
+ return page('Confirming access.',post+`const q=new URLSearchParams(location.search);history.replaceState({},'',location.pathname);
  send({code:q.get('code'),state:q.get('state')}).then(()=>fetch('/api/hq/desk?action=refresh',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'})).then(()=>location.replace('/api/hq/desk')).catch(()=>document.getElementById('result').textContent='Connection incomplete. Sign in to HQ and retry with the matching COAI account.');`);
  }
  try{
@@ -24,12 +24,16 @@ export async function GET(r:Request){
  const [g,s]=await Promise.all([grant('gmail'),grant('square')]);
  return page(`<p>Use the COAI business accounts. HQ reads campaign headers, temporary reply snippets for triage, and payment status. It cannot send messages or charge customers through these connections.</p>
  <p>Registered redirect URL for both apps<br><code>${callback}</code></p>
- <section><h2>Gmail · ${g?'Authorized':'Setup needed'}</h2><p>Choose the web client JSON from <a href="https://console.cloud.google.com/auth/clients" target="_blank" rel="noreferrer">Google Cloud</a>. Only the client ID and secret go to HQ. Use the COAI mailbox on the consent screen.</p><input type="file" id="google" accept=".json"><button id="gmail">Authorize Gmail</button></section>
- <section><h2>Square · ${s?'Authorized':'Setup needed'}</h2><p>Use the production OAuth credentials from the <a href="https://developer.squareup.com/apps" target="_blank" rel="noreferrer">Square Developer Console</a>. Leave the personal access token unused.</p><label>Application ID<input id="app" autocomplete="off"></label><label>Application secret<input type="password" id="secret" autocomplete="off"></label><button id="square">Authorize payment reads</button></section>
+ <section><h2>Gmail - ${g?'Authorized':'Setup needed'}</h2><p>Choose the web client JSON from <a href="https://console.cloud.google.com/auth/clients" target="_blank" rel="noreferrer">Google Cloud</a>. Only the client ID and secret go to HQ. Use the COAI mailbox on the consent screen.</p><input type="file" id="google" accept=".json"><details><summary>Enter web client credentials instead</summary><p>Use only a new client with the exact redirect URL above. Never paste credentials into chat.</p><label>Google client ID<input id="gid" autocomplete="off"></label><label>Google client secret<input id="gsecret" type="password" autocomplete="new-password"></label></details><button id="gmail">Authorize Gmail</button></section>
+ <section><h2>Square - ${s?'Authorized':'Setup needed'}</h2><p>Use the production OAuth credentials from the <a href="https://developer.squareup.com/apps" target="_blank" rel="noreferrer">Square Developer Console</a>. Leave the personal access token unused.</p><label>Application ID<input id="app" autocomplete="off"></label><label>Application secret<input type="password" id="secret" autocomplete="off"></label><button id="square">Authorize payment reads</button></section>
  <small>HQ encrypts credentials before saving. Revoke access in your Google or Square account to stop provider access.</small>`,post+`
  const el=id=>document.getElementById(id);
- async function start(provider,id,secret){try{el('result').textContent='Opening authorization…';const r=await send({provider,id,secret});location.assign(r.url)}catch{el('result').textContent='Check app credentials and sign in to HQ again.'}}
- el('gmail').onclick=async()=>{try{let c=JSON.parse(await el('google').files[0].text()).web;if(!c.redirect_uris.includes('${callback}'))throw Error();await start('gmail',c.client_id,c.client_secret)}catch{el('result').textContent='Select a Google web client JSON with the exact redirect URL above.'}};
+ async function start(provider,id,secret){try{el('result').textContent='Opening authorization.';const r=await send({provider,id,secret});location.assign(r.url)}catch{el('result').textContent='Check app credentials and sign in to HQ again.'}}
+ el('gmail').onclick=async()=>{try{if(!el('google').files.length){
+ const id=el('gid').value.trim(),secret=el('gsecret').value.trim();
+ if(!id.endsWith('.apps.googleusercontent.com')||!secret.startsWith('GOCSPX-'))throw Error();
+ el('gsecret').value='';return await start('gmail',id,secret)
+ }let c=JSON.parse(await el('google').files[0].text()).web;if(!c.redirect_uris.includes('${callback}'))throw Error();await start('gmail',c.client_id,c.client_secret)}catch{el('result').textContent='Choose the matching web client JSON or enter its client ID and secret.'}};
  el('square').onclick=()=>start('square',el('app').value.trim(),el('secret').value.trim());`);
  }catch(e){return crmError(e)}
 }
