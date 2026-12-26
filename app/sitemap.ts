@@ -3,6 +3,7 @@ import { SITE_URL } from "@/lib/site";
 
 /** Real content-change dates (from each page's last commit); update the entry when a page's content changes. */
 const PAGES: Array<[path: string, lastModified: string]> = [
+  ["/contractor-revenue-review", "2026-12-26"],
   ["/jason-manuel", "2026-12-25"],
   ["/business-transition", "2026-12-24"],
   ["/", "2026-12-24"],

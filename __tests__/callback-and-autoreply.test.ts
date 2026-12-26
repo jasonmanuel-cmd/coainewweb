@@ -38,6 +38,15 @@ describe("callback route", () => {
     expect(deliverCapturedForm).toHaveBeenCalledOnce();
   });
 
+  it("routes revenue review calls without project records", async () => {
+    const fields = {first_name:"Sam", phone:"6615550100", service:"Contractor Revenue Review"};
+    expect((await callback(request("callback", {...fields, files:["ignored"]}))).status).toBe(200);
+    const lead = vi.mocked(captureCrmLead).mock.calls[0][1];
+    expect(lead).toMatchObject({...fields, _subject:"COAI Contractor Revenue Review callback"});
+    expect(lead).not.toHaveProperty("files");
+    expect(deliverCapturedForm).toHaveBeenCalledOnce();
+  });
+
   it("routes the optional handoff assessment to CRM and delivery", async () => {
     const answers = {service:"Business Transition", team:"2–5 people", goal:"Hand off a task", obstacle:"No time", budget:"Exploring", task:"Estimate calls"};
     const fields = {first_name:"Sam",phone:"6615550100",...answers};

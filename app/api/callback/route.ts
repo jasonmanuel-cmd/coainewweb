@@ -44,7 +44,7 @@ export async function POST(request: Request) {
       form_type: "callback",
       first_name: parsed.first_name,
       phone: parsed.phone,
-      business_name: parsed.service ? "Business Transition callback" : personal ? "Jason Manuel AI integration inquiry" : "Callback request",
+      business_name: parsed.service ? parsed.service + " callback" : personal ? "Jason Manuel AI integration inquiry" : "Callback request",
       ...Object.fromEntries(["service","team","goal","obstacle","budget","task"].flatMap(key => {
         const value = parsed[key as keyof typeof parsed];
         return value ? [[key, value]] : [];
@@ -53,7 +53,7 @@ export async function POST(request: Request) {
       ...(parsed.submission_id ? { submission_id: parsed.submission_id } : {}),
       ...attribution
     };
-    fields._subject = parsed.service ? "COAI Business Transition callback" : personal ? "COAI Jason Manuel AI integration inquiry" : "COAI callback request";
+    fields._subject = parsed.service ? "COAI " + parsed.service + " callback" : personal ? "COAI Jason Manuel AI integration inquiry" : "COAI callback request";
     const submissionKey = await captureCrmLead("contact", fields);
     delete fields.submission_id;
     const { queued } = await deliverWithSafetyNet(FORMSPREE_CONTACT, fields, submissionKey);

@@ -16,6 +16,7 @@ export function RevampFooter() {
 
           <div>
             <h3>Solutions</h3>
+            <p><Link href="/contractor-revenue-review">Contractor Revenue Review</Link></p>
             <p><Link href="/#owner-demo">Free Owner Independence Score</Link></p>
             <p><Link href="/business-transition">Owner-Away Test</Link></p>
             <p><Link href="/ai-for-small-business">Start with AI</Link></p>
