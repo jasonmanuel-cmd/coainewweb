@@ -1,3 +1,4 @@
+import {sample,summary,enhance} from '@/lib/crm/pilot-health';
 import {createHash,timingSafeEqual} from 'node:crypto';
 import {requireHqOwner} from '@/lib/crm/auth';
 import {privateJson,crmError} from '@/lib/crm/response';
@@ -15,22 +16,37 @@ function cron(r:Request){
   const a=Buffer.from(r.headers.get('authorization')||''),b=Buffer.from('Bearer '+process.env.CRON_SECRET);
   return a.length===b.length&&timingSafeEqual(a,b);
 }
-async function refresh(){
+async function refresh(source:'scheduled'|'manual'='manual'){
   const db=sql();
-  const [row]=await db`select manifest, state from coai_hq.pilot_desk where id=1`;
-  if(!row)return privateJson({error:'Setup incomplete'},503);
+  // Atomic lease outlives the 60-second function limit. A crashed worker cannot block the next run.
+  const [row]=await db`update coai_hq.pilot_desk
+    set feeds=feeds||jsonb_build_object('lease',now())
+    where id=1 and coalesce((feeds->>'lease')::timestamptz,'-infinity'::timestamptz)<now()-interval '90 seconds'
+    returning manifest,state,feeds`;
+  if(!row)return privateJson({error:'Busy or unavailable'},409);
+  const old=row.feeds;
   const leads:Lead[]=row.manifest.leads.map((l:Lead)=>({...l,order:l.order||row.state?.[l.id]?.order||undefined}));
-  async function check(fn:()=>Promise<unknown>){
-    try{const data=await fn();return {status:data?'Checked':'Not connected',at:new Date().toISOString(),data}}catch{return {status:'Check failed',at:new Date().toISOString(),data:null}}
-  }
-  const [gmail,payments]=await Promise.all([check(()=>mailbox(leads,row.manifest.account)),check(()=>square(leads))]);
-  await db`update coai_hq.pilot_desk set feeds=${JSON.stringify({gmail,payments})}::jsonb where id=1`;
-  return privateJson({gmail:gmail.status,square:payments.status});
+  const gs:{renewed?:string}={},ps:{renewed?:string;review?:number[]}={};
+  const [gmail,payments]=await Promise.all([
+    sample(old.gmail,()=>mailbox(leads,row.manifest.account,false,gs),gs),
+    sample(old.payments,()=>square(leads,ps),ps)
+  ]);
+  const at=new Date().toISOString();
+  const run={source,at,gmail:summary(gmail),payments:summary(payments)};
+  const feeds={gmail,payments,scheduled:source==='scheduled'?at:old.scheduled,
+    missing:leads.filter(l=>!l.order).map(l=>l.id),
+    orders:payments.status==='Checked'?Object.fromEntries(row.manifest.leads.filter((l:Lead)=>!l.order).map((l:Lead)=>[l.id,row.state?.[l.id]?.order||null])):old.orders,
+    review:ps.review??old.review,history:[run,...(old.history??[])].slice(0,48)};
+  const [done]=await db`update coai_hq.pilot_desk set feeds=${JSON.stringify(feeds)}::jsonb where id=1 and feeds->>'lease'=${old.lease} returning id`;
+  if(!done)return privateJson({error:'Refresh superseded'},409);
+  console.info('pilot-sync',JSON.stringify(run));
+  const failed=[gmail,payments].some(f=>!['Checked','Not connected'].includes(f.status));
+  return privateJson({gmail:gmail.status,square:payments.status},source==='scheduled'&&failed?502:200);
 }
 export async function GET(r:Request){
   try{
     const action=new URL(r.url).searchParams.get('action');
-    if(action==='cron')return cron(r)?await refresh():deny();
+    if(action==='cron')return cron(r)?await refresh('scheduled'):deny();
     await requireHqOwner();
     const db=sql();
     if(action==='state'){
@@ -39,7 +55,7 @@ export async function GET(r:Request){
     }
     const [row]=await db`select bundle from coai_hq.pilot_desk where id=1`;
     if(!row||hash(row.bundle)!==digest)return privateJson({error:'Setup incomplete'},503);
-    return new Response(JSON.parse(row.bundle).html.replace('<button onclick="backup()">','<a href="/api/hq/connect" style="color:white">Connect accounts</a><button onclick="backup()">'),{headers:{'Content-Type':'text/html; charset=utf-8','X-Robots-Tag':'noindex, nofollow','Cache-Control':'private, no-store','Referrer-Policy':'no-referrer','Content-Security-Policy':"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data:; connect-src 'self'; frame-src 'self' about:; frame-ancestors 'none'; form-action 'none'; base-uri 'none'"}});
+    return new Response(enhance(JSON.parse(row.bundle).html).replace('<button onclick="backup()">','<a href="/api/hq/connect" style="color:white">Connect accounts</a><button onclick="backup()">'),{headers:{'Content-Type':'text/html; charset=utf-8','X-Robots-Tag':'noindex, nofollow','Cache-Control':'private, no-store','Referrer-Policy':'no-referrer','Content-Security-Policy':"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data:; connect-src 'self'; frame-src 'self' about:; frame-ancestors 'none'; form-action 'none'; base-uri 'none'"}});
   }catch(e){return crmError(e)}
 }
 export async function POST(r:Request){
