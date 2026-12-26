@@ -1,7 +1,7 @@
 import {grant,exchange} from './pilot-auth';
 // Provider access is read-only. Never retain inbox content or unrelated transactions.
 export type Lead = {id:number;email:string;subject:string;plan:string;order?:string};
-type Mail = Record<string,'Sent'|'Replied'|'Review'>;
+type Mail = Record<string,'Sent'|'Replied'|'Review'|'Draft'>;
 type Payments = Record<string,string>;
 type Message = {id:string;labelIds:string[];payload:{headers:{name:string;value:string}[]}};
 const gmail = 'https://gmail.googleapis.com/gmail/v1/users/me';
@@ -20,7 +20,7 @@ export function classify(messages:Message[],lead:Lead,account:string){
   const incoming=messages.slice(match+1).filter(m=>!m.labelIds.some(v=>['DRAFT','SENT','TRASH','SPAM'].includes(v)));
   return incoming.some(m=>address(m,'from')===lead.email.toLowerCase())?'Replied':incoming.length?'Review':'Sent';
 }
-export async function mailbox(leads:Lead[],account:string){
+export async function mailbox(leads:Lead[],account:string,includeDrafts=false){
   const g=await grant('gmail');
   const client_id=g?.id||process.env.GMAIL_CLIENT_ID,client_secret=g?.secret||process.env.GMAIL_CLIENT_SECRET,refresh_token=g?.refresh||process.env.GMAIL_REFRESH_TOKEN;
   if(!client_id||!client_secret||!refresh_token)return null;
@@ -29,7 +29,7 @@ export async function mailbox(leads:Lead[],account:string){
   const token=(await res.json()).access_token;
   if((await get(gmail+'/profile',token)).emailAddress.toLowerCase()!==account)throw Error('Mailbox mismatch');
   const result:Mail={};
-  const q='in:sent after:2026/12/25 {'+leads.map(l=>'to:'+l.email).join(' ')+'}';
+  const q=(includeDrafts?'':'in:sent ')+'after:2026/12/25 {'+leads.map(l=>'to:'+l.email).join(' ')+'}';
   const list=await get(gmail+'/threads?maxResults=100&q='+encodeURIComponent(q),token);
   if(list.nextPageToken)throw Error('Review volume');
   const threads:{id:string}[]=list.threads||[];
@@ -37,7 +37,10 @@ export async function mailbox(leads:Lead[],account:string){
     const thread=await get(gmail+'/threads/'+encodeURIComponent(t.id)+'?format=metadata&metadataHeaders=To&metadataHeaders=From&metadataHeaders=Subject',token);
     for(const l of leads){
       const status=classify(thread.messages,l,account);
-      if(status&&(!result[l.id]||status==='Replied'||(status==='Review'&&result[l.id]==='Sent')))result[l.id]=status;
+      if(includeDrafts&&!result[l.id]&&thread.messages.some((m:Message)=>
+        m.labelIds.includes('DRAFT')&&!m.labelIds.includes('TRASH')&&address(m,'to')===l.email.toLowerCase()&&
+        m.payload.headers.some(h=>h.name.toLowerCase()==='subject'&&h.value===l.subject)))result[l.id]='Draft';
+      if(status&&(!result[l.id]||result[l.id]==='Draft'||status==='Replied'||(status==='Review'&&result[l.id]==='Sent')))result[l.id]=status;
     }
   }));
   return result;
