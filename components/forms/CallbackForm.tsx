@@ -10,7 +10,7 @@ import { BOOKING_URL, CONTACT } from "@/lib/site";
 import "./callback-form.css";
 
 /** Two-field "call me back" request: the shortest path from a visitor to Jason's phone. */
-export function CallbackForm({ headingId = "callback-title", transition = false }: { headingId?: string; transition?: boolean }) {
+export function CallbackForm({ headingId = "callback-title", transition = false, contactIntent }: { headingId?: string; transition?: boolean; contactIntent?: "jason" }) {
   const [done, setDone] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -18,6 +18,11 @@ export function CallbackForm({ headingId = "callback-title", transition = false 
   const [verificationAttempt, setVerificationAttempt] = useState(0);
   const errorRef = useRef<HTMLParagraphElement>(null);
   const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
+
+  useEffect(() => {
+    // Capture the personal page first-touch before a visitor follows a shared navigation link.
+    if (contactIntent === "jason") inquiryAttribution();
+  }, [contactIntent]);
 
   useEffect(() => {
     if (error) errorRef.current?.focus();
@@ -38,12 +43,12 @@ export function CallbackForm({ headingId = "callback-title", transition = false 
       const response = await fetch("/api/callback", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ ...entries, submission_id: submissionIdentity("callback"), attribution: inquiryAttribution(), turnstileToken }),
+        body: JSON.stringify({ ...entries, submission_id: submissionIdentity("callback"), attribution: { ...inquiryAttribution(), ...(contactIntent ? { contact_intent: contactIntent } : {}) }, turnstileToken }),
         signal: AbortSignal.timeout(25_000)
       });
       if (response.ok) {
         finishSubmission("callback");
-        trackEvent("callback_submit", {});
+        trackEvent("callback_submit", contactIntent ? { page: window.location.pathname, intent: contactIntent } : {});
         setDone(true);
         form.reset();
         setTurnstileToken("");
@@ -87,7 +92,7 @@ export function CallbackForm({ headingId = "callback-title", transition = false 
           <summary>Five optional questions before we call</summary>
           {[
             ["team", "Who runs the business?", "Just me", "2–5 people", "6–15 people", "16+ people"],
-            ["goal", "What would help most?", "Catch missed calls", "Follow up on quotes", "Improve my website", "Hand off a task", "Prepare for a change of owner"],
+            ["goal", "What would help most?", ...(contactIntent === "jason" ? ["AI automation and integration", "Catch missed calls", "Follow up on quotes", "Connect existing tools", "Train my team"] : ["Catch missed calls", "Follow up on quotes", "Improve my website", "Hand off a task", "Prepare for a change of owner"])],
             ["obstacle", "What gets in the way?", "No time", "Only I know how", "Scattered records", "Tools don’t work together", "Other"],
             ["budget", "What budget makes sense?", "Exploring", "Under $500", "$500–$1,500", "Above $1,500"]
           ].map(([name,label,...options]) => <label key={name}>{label}<select name={name}><option value="">Skip</option>{options.map(o => <option key={o}>{o}</option>)}</select></label>)}

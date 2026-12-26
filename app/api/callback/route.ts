@@ -36,21 +36,24 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Human verification failed." }, { status: 400 });
     }
 
+    const attribution = sanitizeAttribution(raw.attribution);
+    const personal = attribution.contact_intent === "jason" && !parsed.service;
+
     // Stored as a contact lead with no email; the placeholder business name marks it as a callback.
     const fields: Record<string, string> = {
       form_type: "callback",
       first_name: parsed.first_name,
       phone: parsed.phone,
-      business_name: parsed.service ? "Business Transition callback" : "Callback request",
+      business_name: parsed.service ? "Business Transition callback" : personal ? "Jason Manuel AI integration inquiry" : "Callback request",
       ...Object.fromEntries(["service","team","goal","obstacle","budget","task"].flatMap(key => {
         const value = parsed[key as keyof typeof parsed];
         return value ? [[key, value]] : [];
       })),
       email: "",
       ...(parsed.submission_id ? { submission_id: parsed.submission_id } : {}),
-      ...sanitizeAttribution(raw.attribution)
+      ...attribution
     };
-    fields._subject = parsed.service ? "COAI Business Transition callback" : "COAI callback request";
+    fields._subject = parsed.service ? "COAI Business Transition callback" : personal ? "COAI Jason Manuel AI integration inquiry" : "COAI callback request";
     const submissionKey = await captureCrmLead("contact", fields);
     delete fields.submission_id;
     const { queued } = await deliverWithSafetyNet(FORMSPREE_CONTACT, fields, submissionKey);

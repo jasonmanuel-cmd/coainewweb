@@ -31,6 +31,15 @@ export type AddOnCategory = {
   items: readonly PriceItem[];
 };
 
+/** Separate, fixed-scope founder-led AI integration pilot. Existing COAI offers are unchanged. */
+export const PERSONAL_AI_PILOT = {
+  name: "One-Workflow Pilot",
+  price: "$500",
+  amount: 500,
+  kickoff: "$250",
+  handoff: "$250",
+} as const;
+
 /** What the base website build includes. */
 export const BUILD_INCLUDED = [
   "Custom-coded, call-first, mobile-first website — you own the source code",

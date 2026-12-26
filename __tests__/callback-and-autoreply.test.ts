@@ -48,6 +48,14 @@ describe("callback route", () => {
     expect(captureCrmLead).toHaveBeenCalledOnce();
   });
 
+  it("delivers a personal AI integration inquiry with bounded attribution", async () => {
+    const response = await callback(request("callback", { first_name:"Sam", phone:"6615550100", task:"Quote follow-up", attribution:{ contact_intent:"jason", landing_page:"/jason-manuel", token:"private" } }));
+    expect(response.status).toBe(200);
+    expect(vi.mocked(captureCrmLead).mock.calls[0][1]).toMatchObject({ contact_intent:"jason", landing_page:"/jason-manuel", task:"Quote follow-up", _subject:"COAI Jason Manuel AI integration inquiry" });
+    expect(vi.mocked(captureCrmLead).mock.calls[0][1]).not.toHaveProperty("token");
+    expect(deliverCapturedForm).toHaveBeenCalledOnce();
+  });
+
   it("rejects a missing or short phone number", async () => {
     expect((await callback(request("callback", { first_name: "Sam", phone: "12" }))).status).toBeGreaterThanOrEqual(400);
     expect(captureCrmLead).not.toHaveBeenCalled();

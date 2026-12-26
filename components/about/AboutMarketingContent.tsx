@@ -29,6 +29,7 @@ export function AboutMarketingContent() {
               <Image className="m-founder-photo" src="/jason.png" alt="Jason Robert Manuel, founder of COAI" width={360} height={360} />
               <div className="m-founder-name">{FOUNDER.name}</div>
               <div className="m-founder-title">{FOUNDER.role} · Operator &amp; Builder</div>
+              <Link href="/jason-manuel" className="m-btn-ghost">Work with Jason on AI integration</Link>
               <div className="m-founder-stats">
                 <div className="m-f-stat">
                   <span className="m-f-stat-label">Base of Operations</span>
