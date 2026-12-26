@@ -2,11 +2,11 @@
 export const ATTRIBUTION_VALUES: Record<string, readonly string[]> = {
   utm_source: ["facebook", "instagram", "google", "linkedin", "youtube", "referral"],
   utm_medium: ["social", "organic", "paid-social", "referral", "email"],
-  utm_campaign: ["coai-contact", "coai-intake"],
+  utm_campaign: ["coai-contact", "coai-intake", "jason-ai-integration"],
   utm_content: ["profile", "post", "story", "bio"],
   inbound_source: ["diagnostic", "pricing", "facebook", "instagram", "google", "linkedin", "youtube", "referral"],
   contact_intent: ["packages", "jason", "audit", "build", "scorecard"],
-  landing_page: ["/", "/demo", "/pricing", "/intake", "/contact"],
+  landing_page: ["/", "/demo", "/pricing", "/intake", "/contact", "/jason-manuel"],
   referrer_source: ["facebook", "instagram", "google", "linkedin", "youtube"]
 };
 
