@@ -20,7 +20,7 @@ export function classify(messages:Message[],lead:Lead,account:string){
   const incoming=messages.slice(match+1).filter(m=>!m.labelIds.some(v=>['DRAFT','SENT','TRASH','SPAM'].includes(v)));
   return incoming.some(m=>address(m,'from')===lead.email.toLowerCase())?'Replied':incoming.length?'Review':'Sent';
 }
-export async function mailbox(leads:Lead[],account:string,includeDrafts=false){
+async function reader(account:string){
   const g=await grant('gmail');
   const client_id=g?.id||process.env.GMAIL_CLIENT_ID,client_secret=g?.secret||process.env.GMAIL_CLIENT_SECRET,refresh_token=g?.refresh||process.env.GMAIL_REFRESH_TOKEN;
   if(!client_id||!client_secret||!refresh_token)return null;
@@ -28,13 +28,18 @@ export async function mailbox(leads:Lead[],account:string,includeDrafts=false){
   if(!res.ok)throw Error('Reconnect');
   const token=(await res.json()).access_token;
   if((await get(gmail+'/profile',token)).emailAddress.toLowerCase()!==account)throw Error('Mailbox mismatch');
+  return (path:string)=>get(gmail+path,token);
+}
+export async function mailbox(leads:Lead[],account:string,includeDrafts=false){
+  const read=await reader(account);
+  if(!read)return null;
   const result:Mail={};
   const q=(includeDrafts?'':'in:sent ')+'after:2026/12/25 {'+leads.map(l=>'to:'+l.email).join(' ')+'}';
-  const list=await get(gmail+'/threads?maxResults=100&q='+encodeURIComponent(q),token);
+  const list=await read('/threads?maxResults=100&q='+encodeURIComponent(q));
   if(list.nextPageToken)throw Error('Review volume');
   const threads:{id:string}[]=list.threads||[];
   for(let i=0;i<threads.length;i+=4)await Promise.all(threads.slice(i,i+4).map(async t=>{
-    const thread=await get(gmail+'/threads/'+encodeURIComponent(t.id)+'?format=metadata&metadataHeaders=To&metadataHeaders=From&metadataHeaders=Subject',token);
+    const thread=await read('/threads/'+encodeURIComponent(t.id)+'?format=metadata&metadataHeaders=To&metadataHeaders=From&metadataHeaders=Subject');
     for(const l of leads){
       const status=classify(thread.messages,l,account);
       if(includeDrafts&&!result[l.id]&&thread.messages.some((m:Message)=>
@@ -71,4 +76,43 @@ export async function square(leads:Lead[]){
     if(++count>20)throw Error('Review volume');
   }while(cursor);
   return reconcile(leads,rows);
+}
+
+import {type Seed,type Opportunity,nextReview,reply} from './revenue';
+type Envelope=Message&{internalDate:string,snippet?:string};
+export function inspect(messages:Envelope[],seed:Seed,account:string):Partial<Opportunity>{
+ const ordered=messages.filter(x=>!x.labelIds.some(l=>['TRASH','SPAM'].includes(l))).sort((a,b)=>+a.internalDate-+b.internalDate);
+ const targets=ordered.filter(x=>address(x,'to')===seed.email.toLowerCase()&&x.payload.headers.some(h=>h.name.toLowerCase()==='subject'&&h.value===seed.subject));
+ const sent=targets.filter(x=>x.labelIds.includes('SENT')&&address(x,'from')===account);
+ const draft=targets.some(x=>x.labelIds.includes('DRAFT'));
+ if(!sent.length)return {mail:draft?'Draft':'Unverified'};
+ const incoming=ordered.filter(x=>+x.internalDate>+sent[0].internalDate&&!x.labelIds.some(v=>['DRAFT','SENT'].includes(v)));
+ const latest=incoming.at(-1);
+ const label=(m:Envelope)=>address(m,'from')===seed.email.toLowerCase()?reply(m.snippet||''):
+   /mailer-daemon|postmaster/.test(address(m,'from'))?'Bounce':'Review sender';
+ const block=incoming.some(x=>label(x)==='Opt-out');
+ if(latest)return {mail:block?'Opt-out':label(latest),event:latest.id,block};
+ if(sent.length!==1||draft||ordered.some(x=>x.labelIds.includes('SENT')&&x.id!==sent[0].id))return {mail:'Verify thread',event:sent[0].id};
+ return {mail:'Sent',event:sent[0].id,due:nextReview(+sent[0].internalDate)};
+}
+export async function campaign(seeds:Seed[],account:string){
+ const read=await reader(account);
+ if(!read)return null;
+ const q='in:anywhere after:2026/12/25 {'+seeds.flatMap(x=>['to:'+x.email,'from:'+x.email]).join(' ')+'}';
+ const list=await read('/threads?maxResults=40&q='+encodeURIComponent(q));
+ if(list.nextPageToken)throw Error('Check volume');
+ const groups:Envelope[][]=[];
+ const threads:{id:string}[]=list.threads||[];
+ for(let i=0;i<threads.length;i+=5)await Promise.all(threads.slice(i,i+5).map(async t=>{
+   const data=await read('/threads/'+encodeURIComponent(t.id)+'?format=metadata&metadataHeaders=To&metadataHeaders=From&metadataHeaders=Subject&fields=messages(id,labelIds,internalDate,snippet,payload/headers)');
+   // Some metadata responses omit snippets. Request just that field for inbound replies.
+   for(const m of data.messages as Envelope[]){
+    if(!m.snippet&&m.labelIds.includes('INBOX')&&seeds.some(s=>s.email.toLowerCase()===address(m,'from'))){
+      m.snippet=(await read('/messages/'+encodeURIComponent(m.id)+'?format=full&fields=snippet')).snippet;
+    }
+   }
+   groups.push(data.messages);
+ }));
+ return seeds.map(seed=>inspect(groups.filter(group=>group.some(x=>address(x,'from')===seed.email.toLowerCase()||address(x,'to')===seed.email.toLowerCase()||
+  /mailer-daemon|postmaster/.test(address(x,'from'))&&x.payload.headers.some(h=>h.value.includes(seed.subject)))).flat(),seed,account));
 }

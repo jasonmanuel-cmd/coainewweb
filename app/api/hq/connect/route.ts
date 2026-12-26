@@ -22,7 +22,7 @@ export async function GET(r:Request){
  try{
  await requireHqOwner();
  const [g,s]=await Promise.all([grant('gmail'),grant('square')]);
- return page(`<p>Use the COAI business accounts. HQ reads campaign email headers and payment status. It cannot send messages or charge customers through these connections.</p>
+ return page(`<p>Use the COAI business accounts. HQ reads campaign headers, temporary reply snippets for triage, and payment status. It cannot send messages or charge customers through these connections.</p>
  <p>Registered redirect URL for both apps<br><code>${callback}</code></p>
  <section><h2>Gmail · ${g?'Authorized':'Setup needed'}</h2><p>Choose the web client JSON from <a href="https://console.cloud.google.com/auth/clients" target="_blank" rel="noreferrer">Google Cloud</a>. Only the client ID and secret go to HQ. Use the COAI mailbox on the consent screen.</p><input type="file" id="google" accept=".json"><button id="gmail">Authorize Gmail</button></section>
  <section><h2>Square · ${s?'Authorized':'Setup needed'}</h2><p>Use the production OAuth credentials from the <a href="https://developer.squareup.com/apps" target="_blank" rel="noreferrer">Square Developer Console</a>. Leave the personal access token unused.</p><label>Application ID<input id="app" autocomplete="off"></label><label>Application secret<input type="password" id="secret" autocomplete="off"></label><button id="square">Authorize payment reads</button></section>

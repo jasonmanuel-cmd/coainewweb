@@ -4,6 +4,7 @@
   "buildCommand": "npm run build",
   "installCommand": "npm install",
   "crons": [
+    { "path": "/api/cron/revenue", "schedule": "22 0,4,12,16,20 * * *" },
     { "path": "/api/cron/pilot-sync", "schedule": "8,38 * * * *" },
     {
       "path": "/api/cron/replay-deliveries",
