@@ -54,7 +54,7 @@ export default function AiForSmallBusinessPage() {
       </Section>
       <Section label="Questions from owners" heading="Practical answers before you buy.">
         <FaqBlock faqs={faqs} />
-        <LinkRow links={[{ name: "Try the workflow finder", href: "/#ai-fit" }, { name: "Ask Jason a question", href: "/#callback" }, { name: "Free Job-Call Leak Scorecard", href: "/intake?pkg=scorecard" }]}/>
+        <LinkRow links={[{ name: "Try the workflow finder", href: "/#ai-fit" }, { name: "Ask Jason a question", href: "/#callback" }, { name: "Free Job-Call Leak Scorecard", href: "/intake?pkg=scorecard" }, { name: "AI automation and integration with Jason", href: "/jason-manuel" }]}/>
       </Section>
     </MarketingLayout>
   );

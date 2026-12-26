@@ -12,7 +12,7 @@ import styles from "./personal.module.css";
 const description = "AI automation and integration services for small businesses. Hire Jason Manuel to improve one workflow using your current tools, in Bakersfield or remotely.";
 
 export const metadata: Metadata = pageMetadata({
-  title: { absolute: "AI Automation & Integration for Small Business | Jason Manuel" },
+  title: { absolute: "AI Automation & Integration | Jason Manuel, Bakersfield" },
   description,
   path: "/jason-manuel",
   modified: "2026-12-25"
