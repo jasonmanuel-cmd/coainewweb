@@ -39,7 +39,7 @@ export async function GET(r:Request){
     }
     const [row]=await db`select bundle from coai_hq.pilot_desk where id=1`;
     if(!row||hash(row.bundle)!==digest)return privateJson({error:'Setup incomplete'},503);
-    return new Response(JSON.parse(row.bundle).html,{headers:{'Content-Type':'text/html; charset=utf-8','X-Robots-Tag':'noindex, nofollow','Cache-Control':'private, no-store','Referrer-Policy':'no-referrer','Content-Security-Policy':"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data:; connect-src 'self'; frame-src 'self' about:; frame-ancestors 'none'; form-action 'none'; base-uri 'none'"}});
+    return new Response(JSON.parse(row.bundle).html.replace('<button onclick="backup()">','<a href="/api/hq/connect" style="color:white">Connect accounts</a><button onclick="backup()">'),{headers:{'Content-Type':'text/html; charset=utf-8','X-Robots-Tag':'noindex, nofollow','Cache-Control':'private, no-store','Referrer-Policy':'no-referrer','Content-Security-Policy':"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data:; connect-src 'self'; frame-src 'self' about:; frame-ancestors 'none'; form-action 'none'; base-uri 'none'"}});
   }catch(e){return crmError(e)}
 }
 export async function POST(r:Request){

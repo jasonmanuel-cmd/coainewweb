@@ -1,3 +1,4 @@
+import {grant,exchange} from './pilot-auth';
 // Provider access is read-only. Never retain inbox content or unrelated transactions.
 export type Lead = {id:number;email:string;subject:string;plan:string;order?:string};
 type Mail = Record<string,'Sent'|'Replied'|'Review'>;
@@ -20,7 +21,8 @@ export function classify(messages:Message[],lead:Lead,account:string){
   return incoming.some(m=>address(m,'from')===lead.email.toLowerCase())?'Replied':incoming.length?'Review':'Sent';
 }
 export async function mailbox(leads:Lead[],account:string){
-  const {GMAIL_CLIENT_ID:client_id,GMAIL_CLIENT_SECRET:client_secret,GMAIL_REFRESH_TOKEN:refresh_token}=process.env;
+  const g=await grant('gmail');
+  const client_id=g?.id||process.env.GMAIL_CLIENT_ID,client_secret=g?.secret||process.env.GMAIL_CLIENT_SECRET,refresh_token=g?.refresh||process.env.GMAIL_REFRESH_TOKEN;
   if(!client_id||!client_secret||!refresh_token)return null;
   const res=await fetch('https://oauth2.googleapis.com/token',{method:'POST',body:new URLSearchParams({client_id,client_secret,refresh_token,grant_type:'refresh_token'}),signal:AbortSignal.timeout(8000)});
   if(!res.ok)throw Error('Reconnect');
@@ -52,7 +54,8 @@ export function reconcile(leads:Lead[],payments:Payment[]){
   return result;
 }
 export async function square(leads:Lead[]){
-  const token=process.env.SQUARE_ACCESS_TOKEN;
+  const c=await grant('square');
+  const token=c?(c.renew&&c.renew>Date.now()?c.access:await exchange(c)):process.env.SQUARE_ACCESS_TOKEN;
   if(!token)return null;
   let cursor='',count=0;
   const rows:Payment[]=[];
