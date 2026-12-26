@@ -94,7 +94,7 @@ export default function HomePage() {
                 Get your free owner score
               </Link>
             </div>
-            <p className="cl-location">See which tasks still need you. Seven questions, instant results, no email needed.</p>p
+            <p className="cl-location">See which tasks still need you. Seven questions, instant results, no email needed.</p>
             <p className="ai-hero-proof">Jason Manuel · {FOUNDER_TRADE_YEARS} years in the trades</p>
             <p className="cl-location">Serving Kern County and working remotely nationwide.</p>
             <p className="cl-hero-contact">
