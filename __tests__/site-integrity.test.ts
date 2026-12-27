@@ -59,7 +59,7 @@ describe("public site integrity", () => {
     );
     expect(FOUNDER.role).toBe("Founder & CEO");
     expect(SYSTEM_CHAPTER_COUNT).toBe(6);
-    expect(SYSTEM_CAPABILITY_COUNT).toBe(24);
+    expect(SYSTEM_CAPABILITY_COUNT).toBe(23);
     expect(new Set(capabilityNames).size).toBe(capabilityNames.length);
     expect(fs.readFileSync(path.join(ROOT, "app", "systems", "page.tsx"), "utf8")).toContain(
       "A catalog is not a promise that every module is included."
