@@ -3,6 +3,7 @@ import { apiErrorResponse } from "@/lib/api-errors";
 import { sendLeadConfirmation } from "@/lib/autoreply";
 import { FORMSPREE_CONTACT } from "@/lib/forms";
 import { deliverWithSafetyNet } from "@/lib/delivery-safety-net";
+import { sendOwnerLeadAlert } from "@/lib/owner-alert";
 import { sanitizeAttribution } from "@/lib/crm/attribution";
 import { captureCrmLead } from "@/lib/crm/capture";
 import { getClientIp, hasJsonContentType, isSameSiteRequest } from "@/lib/security/request-guards";
@@ -52,7 +53,14 @@ export async function POST(request: Request) {
     fields._subject = ["COAI website contact", fields.inbound_source ? `from:${fields.inbound_source}` : "", fields.contact_intent ? `intent:${fields.contact_intent}` : ""].filter(Boolean).join(" · ");
     const submissionKey = await captureCrmLead("contact", fields);
     delete fields.submission_id;
-    const { queued } = await deliverWithSafetyNet(FORMSPREE_CONTACT, fields, submissionKey);
+    // Second, independent path to the owner: runs alongside Formspree and never throws.
+    const ownerAlert = sendOwnerLeadAlert("contact", { ...fields });
+    let queued: boolean;
+    try {
+      ({ queued } = await deliverWithSafetyNet(FORMSPREE_CONTACT, fields, submissionKey));
+    } finally {
+      await ownerAlert;
+    }
     await sendLeadConfirmation({ email: fields.email, firstName: fields.first_name, kind: "contact" });
 
     return NextResponse.json(queued ? { ok: true, queued: true } : { ok: true });
