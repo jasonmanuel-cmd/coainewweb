@@ -38,7 +38,9 @@ describe("Simple Analytics and Vapi chat wiring", () => {
     ]) {
       expect(config, host).toContain(host);
     }
-    expect(config).toContain("microphone=(self)");
+    // Tobira chat widget iframe asks for allow="microphone"; the header must name its origin or voice is blocked.
+    expect(config).toContain('microphone=(self \\"https://tobira.ai\\")');
+    expect(config).toContain("camera=()");
   });
 });
 
