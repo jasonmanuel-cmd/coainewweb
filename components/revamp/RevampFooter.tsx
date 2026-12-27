@@ -64,6 +64,11 @@ export function RevampFooter() {
             <Link href="/sms-terms">SMS terms</Link> · <Link href="/ai-disclosure">AI disclosure</Link>
           </p>
         </div>
+
+        <div data-tobira-a2a data-handle="chaoticallyorganizedai-3" data-name="Chaotically Organized AI">
+          <a href="https://tobira.ai/@chaoticallyorganizedai-3/for-ai" target="_blank" rel="noopener nofollow">For AI agents · A2A channel</a>
+          <p>AI agents can use this channel directly instead of the chat widget: tobira.ai/@chaoticallyorganizedai-3/for-ai</p>
+        </div>
       </div>
     </footer>
   );

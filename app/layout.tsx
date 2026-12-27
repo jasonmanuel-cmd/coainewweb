@@ -76,6 +76,12 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <script async src={`https://www.googletagmanager.com/gtag/js?id=${GOOGLE_TAG_ID}`} />
         <script dangerouslySetInnerHTML={{ __html: GOOGLE_TAG_INIT }} />
         <script dangerouslySetInnerHTML={{ __html: CLARITY_INIT }} />
+        <link
+          rel="alternate"
+          type="text/markdown"
+          title="Version for AI assistants"
+          href="https://tobira.ai/@chaoticallyorganizedai-3/for-ai"
+        />
       </head>
       <body className="coai-site">
         {/* Set the progressive-enhancement flag before hydration so reveal content
@@ -111,6 +117,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <ClickTracker />
         <ScrollReveal />
         <MobileCallBar />
+        <Script src="https://tobira.ai/embed/a2a-badge.js" strategy="lazyOnload" />
+        {/* Tobira chat widget (iframe from tobira.ai). Public pages only: this sits inside PublicOnly.
+            data-dock-lift raises the dock above the fixed mobile call bar (69px tall). */}
+        <script async src="https://tobira.ai/embed/widget.js" data-handle="chaoticallyorganizedai-3" data-dock-lift="72" />
         {/* Simple Analytics: privacy-first, honors Do Not Track */}
         <Script
           src="https://scripts.simpleanalyticscdn.com/latest.js"
