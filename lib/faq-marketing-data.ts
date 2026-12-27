@@ -1,5 +1,5 @@
 import { ADDON_COUNT, CARE_PLANS, PACKAGES, getAddOn } from "./pricing";
-import { BUSINESS_HOURS_LABEL, CONTACT, FOUNDER, FOUNDER_TRADE_YEARS, OFFERS, THIRD_PARTY_COSTS } from "./site";
+import { CONTACT, FOUNDER, FOUNDER_TRADE_YEARS, OFFERS, THIRD_PARTY_COSTS } from "./site";
 
 /**
  * Marketing FAQ — visible copy AND FAQPage JSON-LD come from this one array.
@@ -109,10 +109,6 @@ export const FAQ_MARKETING_SECTIONS: FaqMarketingSection[] = [
         question: "How does missed-call text-back work with my existing number?",
         answer:
           "Your published number stays yours. When a call goes unanswered, the system sends an automatic text back to the caller and creates a task for you.\n\nAn automated acknowledgement is not the same as a human response, and we do not describe it as one. The system is configured so that a lead nobody has touched escalates to a named person."
-      },
-      {
-        question: "What is the AI receptionist and do I need it?",
-        answer: `Cipher is an optional voice and text agent that answers calls, qualifies leads, and routes bookings. Callers are told they are speaking with an automated agent, calls may be recorded for quality review, and there is a named human escalation path and an emergency exclusion — the details are on our AI disclosure page.\n\nYou do not need it to get a working website. Our published business hours are ${BUSINESS_HOURS_LABEL.toLowerCase()}; any coverage outside those hours is scoped and disclosed explicitly rather than assumed.`
       },
       {
         question: "Is the number I see on your demo the same as your business number?",
