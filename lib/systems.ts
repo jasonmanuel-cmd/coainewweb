@@ -51,10 +51,6 @@ export const SYSTEM_CHAPTERS: readonly SystemChapter[] = [
         purpose: "Answer approved common questions, capture contact details, and route the conversation to the business."
       },
       {
-        name: "Voice receptionist",
-        purpose: "Handle scoped call flows, collect the reason for the call, and escalate anything that needs human judgment."
-      },
-      {
         name: "Lead qualification",
         purpose: "Capture need, service area, timing, urgency, and job details so the owner can prioritize with context."
       },

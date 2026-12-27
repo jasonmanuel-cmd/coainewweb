@@ -99,8 +99,7 @@ const LIFECYCLE_SYSTEMS = [
   "Automated Upsells",
   "Referral System",
   "CRM",
-  "Revenue Dashboard",
-  "AI Voice Receptionist"
+  "Revenue Dashboard"
 ] as const;
 
 const FOUNDATION_ADDONS_TOTAL = sum(FOUNDATION_LINES);
@@ -222,13 +221,6 @@ export const ADDON_CATEGORIES: readonly AddOnCategory[] = [
         price: "$300–$400",
         summary:
           "An advanced quote form with service selection, conditional questions, photo uploads, and project details. Photo uploads and job-detail capture are included."
-      },
-      {
-        id: "voice-receptionist",
-        name: "AI Voice Receptionist",
-        price: "$800 setup + $200/mo",
-        summary: "AI answers incoming calls, handles common questions, qualifies leads, and routes or captures customers.",
-        note: "Usage costs are separate."
       },
       {
         id: "lead-follow-up",
@@ -410,7 +402,7 @@ export const ADDON_CATEGORIES: readonly AddOnCategory[] = [
         name: "AI Knowledge Agent",
         price: "$1,500–$3,500 setup + $297–$750/mo",
         summary: "An internal AI trained on your services, policies, FAQs, and procedures.",
-        note: "The AI Website Chatbot and AI Voice Receptionist are listed under Capture and respond."
+        note: "The AI Website Chatbot is listed under Capture and respond."
       }
     ]
   },

@@ -31,7 +31,7 @@ export const FAQ_MARKETING_SECTIONS: FaqMarketingSection[] = [
       },
       {
         question: "Are there monthly fees or retainers?",
-        answer: `There is no mandatory retainer on the website itself: it is a one-time fixed-price engagement and you own the result. Some systems run continuously (for example the CRM, follow-up, or an AI voice receptionist), and each shows its monthly cost on the pricing page. Website care plans — ${CARE_PLANS.map((plan) => `${plan.name} ${plan.price}`).join(", ")} — are optional.\n\nTwo third-party costs continue after launch, and you pay them directly to the vendor rather than to COAI: ${HOSTING.item.toLowerCase()} at ${HOSTING.cost} (${HOSTING.paidTo}), and ${MESSAGING.item.toLowerCase()} at ${MESSAGING.cost} (${MESSAGING.paidTo}).`
+        answer: `There is no mandatory retainer on the website itself: it is a one-time fixed-price engagement and you own the result. Some systems run continuously (for example the CRM or follow-up systems), and each shows its monthly cost on the pricing page. Website care plans — ${CARE_PLANS.map((plan) => `${plan.name} ${plan.price}`).join(", ")} — are optional.\n\nTwo third-party costs continue after launch, and you pay them directly to the vendor rather than to COAI: ${HOSTING.item.toLowerCase()} at ${HOSTING.cost} (${HOSTING.paidTo}), and ${MESSAGING.item.toLowerCase()} at ${MESSAGING.cost} (${MESSAGING.paidTo}).`
       },
       {
         question: "What packages do you offer?",
