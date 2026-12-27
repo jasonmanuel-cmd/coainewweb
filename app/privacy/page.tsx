@@ -25,7 +25,7 @@ export default function PrivacyPage() {
         <div className="m-legal-top">
           <div className="m-legal-type">Legal Document</div>
           <h1>Privacy Policy</h1>
-          <div className="m-legal-date">Last Updated: October 17, 2026 · {LEGAL_NAME} · Bakersfield, CA</div>
+          <div className="m-legal-date">Last Updated: December 27, 2026 · {LEGAL_NAME} · Bakersfield, CA</div>
         </div>
 
         <section className="m-legal-section">
@@ -76,7 +76,20 @@ export default function PrivacyPage() {
             <li><strong>Vercel Web Analytics and Speed Insights</strong> — measure visits and real-user page performance.</li>
             <li><strong>Sentry</strong> — captures sampled application errors and limited performance diagnostics.</li>
             <li><strong>Vercel</strong> — hosts and delivers the website and associated server functions.</li>
+            <li><strong>Tobira</strong> — provides the AI chat widget on this website. See the chat and voice paragraph below.</li>
           </ul>
+          <p>
+            <strong>Chat and voice.</strong> The chat widget on this website is run by Tobira (tobira.ai), an AI agent
+            platform. When you open the chat, your browser loads Tobira&apos;s code and connects to Tobira&apos;s servers, which
+            receive the messages you type, the page you are on, and technical data such as your IP address. If you use the
+            microphone in the chat, your browser asks for your permission first. Spoken conversations send your audio to
+            Tobira for real-time processing, and Tobira can save a text transcript of the chat. Tobira states that realtime
+            voice uses OpenAI and that audio retention depends on the provider, so we cannot promise immediate deletion or
+            zero retention. Please do not share card numbers, passwords or other sensitive details in the chat. You can
+            skip the chat entirely and use the contact form or call {CONTACT.phoneDisplay}. For how Tobira handles data,
+            read <a href="https://tobira.ai/privacy" target="_blank" rel="noopener noreferrer">Tobira&apos;s privacy policy</a>.
+            To ask us to delete a chat, contact <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>.
+          </p>
           <p>When CRM storage is enabled, our configured database provider (Neon, Upstash or Supabase) stores submitted inquiry details and owner follow-up records. If our form provider is temporarily unavailable, your submission is held in our Upstash Redis database until it can be delivered (up to 7 days; up to 30 days if delivery repeatedly fails), then removed. A first-party counter records daily totals for selected public pages without cookies, visitor identifiers, query strings or contact details. That counter honors Do Not Track and Global Privacy Control. It does not identify anonymous visitors. These providers process information under their own privacy terms and our applicable service settings.</p>
         </section>
 
