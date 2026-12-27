@@ -26,12 +26,12 @@ const nextConfig: NextConfig = {
       "style-src 'self' 'unsafe-inline'",
       "img-src 'self' data: blob: https:",
       // The Vapi widget loads its Lucide icon font from unpkg (lucide-static).
-      "font-src 'self' data: https://unpkg.com",
+      "font-src 'self' data: https://unpkg.com https://tobira.ai",
       // vapi/daily/jsdelivr are required by the chat widget.
       "connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://region1.google-analytics.com https://www.googletagmanager.com https://vitals.vercel-insights.com https://*.vercel-insights.com https://challenges.cloudflare.com https://queue.simpleanalyticscdn.com https://api.vapi.ai https://*.vapi.ai wss://*.vapi.ai https://*.daily.co wss://*.daily.co https://cdn.jsdelivr.net https://*.clarity.ms https://c.bing.com https://tobira.ai",
       "worker-src 'self' blob:",
       "media-src 'self' blob: data:",
-      "frame-src https://www.googletagmanager.com https://challenges.cloudflare.com https://*.daily.co",
+      "frame-src https://www.googletagmanager.com https://challenges.cloudflare.com https://*.daily.co https://tobira.ai",
       "form-action 'self'",
       "base-uri 'self'",
       "object-src 'none'",

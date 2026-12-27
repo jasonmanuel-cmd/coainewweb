@@ -14,6 +14,7 @@ import { describe, expect, it } from "vitest";
  */
 const REQUIRED: Array<[directive: string, origin: string, why: string]> = [
   ["font-src", "https://unpkg.com", "Vapi chat widget loads the lucide-static icon font from unpkg"],
+  ["font-src", "https://tobira.ai", "Tobira A2A badge loads its font (a2a-badge-font.woff2)"],
   ["script-src", "https://cdn.jsdelivr.net", "Vapi chat widget is served from jsDelivr"],
   ["connect-src", "https://api.vapi.ai", "Vapi chat widget API"],
   ["script-src", "https://www.googletagmanager.com", "Google Tag Manager and the Google tag (gtag.js)"],
@@ -23,8 +24,9 @@ const REQUIRED: Array<[directive: string, origin: string, why: string]> = [
   ["connect-src", "https://*.clarity.ms", "Microsoft Clarity collection endpoints"],
   ["script-src", "https://scripts.simpleanalyticscdn.com", "Simple Analytics"],
   ["connect-src", "https://queue.simpleanalyticscdn.com", "Simple Analytics noscript pixel"],
-  ["script-src", "https://tobira.ai", "Tobira A2A badge script"],
-  ["connect-src", "https://tobira.ai", "Tobira A2A badge fetches its config"],
+  ["script-src", "https://tobira.ai", "Tobira A2A badge script and chat widget script (/embed/widget.js)"],
+  ["connect-src", "https://tobira.ai", "Tobira A2A badge config, plus chat widget metrics token and beacon"],
+  ["frame-src", "https://tobira.ai", "Tobira chat widget renders in an iframe from tobira.ai"],
   ["frame-src", "https://challenges.cloudflare.com", "Cloudflare Turnstile"]
 ];
 
