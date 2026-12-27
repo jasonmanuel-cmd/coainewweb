@@ -23,6 +23,8 @@ const REQUIRED: Array<[directive: string, origin: string, why: string]> = [
   ["connect-src", "https://*.clarity.ms", "Microsoft Clarity collection endpoints"],
   ["script-src", "https://scripts.simpleanalyticscdn.com", "Simple Analytics"],
   ["connect-src", "https://queue.simpleanalyticscdn.com", "Simple Analytics noscript pixel"],
+  ["script-src", "https://tobira.ai", "Tobira A2A badge script"],
+  ["connect-src", "https://tobira.ai", "Tobira A2A badge fetches its config"],
   ["frame-src", "https://challenges.cloudflare.com", "Cloudflare Turnstile"]
 ];
 
