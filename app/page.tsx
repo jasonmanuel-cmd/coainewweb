@@ -87,20 +87,18 @@ export default function HomePage() {
             </p>
 
             <div className="cl-actions">
-              <Link className="cl-button" href="#callback">
-                Talk to Jason <ArrowRight size={18} aria-hidden="true" />
-              </Link>
-              <Link className="cl-button cl-outline" href="#owner-demo">
-                Get your free owner score
+              <Link className="cl-button" href="/intake?pkg=scorecard">
+                Get my free Scorecard <ArrowRight size={18} aria-hidden="true" />
               </Link>
             </div>
-            <p className="cl-location">See which tasks still need you. Seven questions, instant results, no email needed.</p>
+            <p className="cl-location">Free, in writing within 24–48 hours. Or take the <Link href="#owner-demo">seven-question owner check</Link> first — instant results, no email needed.</p>
             <p className="ai-hero-proof">Jason Manuel · {FOUNDER_TRADE_YEARS} years in the trades</p>
             <p className="cl-location">Serving Kern County and working remotely nationwide.</p>
             <p className="cl-hero-contact">
-              <a href={`tel:${CONTACT.phoneE164}`}>Call {CONTACT.phoneDisplay}</a> ·{" "}
+              <a href={`tel:${CONTACT.phoneE164}`}>Call or text {CONTACT.phoneDisplay}</a> ·{" "}
               <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">Book a 30-min call</a>
             </p>
+            <p className="cl-location">Jason replies within one business day.</p>
           </div>
 
           <OwnerYard home />
@@ -161,6 +159,25 @@ export default function HomePage() {
           <p className="cl-fine">
             Communications features require applicable customer consent and carrier approval. Additional work outside written scope is quoted separately before execution.
           </p>
+        </div>
+      </section>
+
+      <section className="cl-band coai-callback-band" id="callback">
+        <div className="cl-shell cl-section cl-split">
+          <div>
+            <p className="cl-kicker">PREFER A PHONE CALL?</p>
+            <h2 id="callback-title">Leave a number. We&apos;ll call you back.</h2>
+            <p className="cl-intro">
+              Only your name and number are required. Answer five optional questions to help Jason prepare. You can also{" "}
+              <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
+                book a time that works for you
+              </a>
+               or call or text <a href={`tel:${CONTACT.phoneE164}`}>{CONTACT.phoneDisplay}</a> now. Jason replies within one business day.
+            </p>
+          </div>
+          <div className="cl-callback">
+            <CallbackForm />
+          </div>
         </div>
       </section>
 
@@ -299,25 +316,6 @@ export default function HomePage() {
               <p>{a}</p>
             </details>
           ))}
-        </div>
-      </section>
-
-      <section className="cl-band coai-callback-band" id="callback">
-        <div className="cl-shell cl-section cl-split">
-          <div>
-            <p className="cl-kicker">PREFER A PHONE CALL?</p>
-            <h2 id="callback-title">Leave a number. We&apos;ll call you back.</h2>
-            <p className="cl-intro">
-              Only your name and number are required. Answer five optional questions to help Jason prepare. You can also{" "}
-              <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
-                book a time that works for you
-              </a>
-               or call <a href={`tel:${CONTACT.phoneE164}`}>{CONTACT.phoneDisplay}</a> now.
-            </p>
-          </div>
-          <div className="cl-callback">
-            <CallbackForm />
-          </div>
         </div>
       </section>
 
