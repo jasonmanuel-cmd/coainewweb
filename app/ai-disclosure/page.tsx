@@ -34,7 +34,7 @@ export default function AiDisclosurePage() {
           <div className="m-legal-type">Legal document</div>
           <h1>AI disclosure</h1>
           <div className="m-legal-date">
-            Last updated: August 2026 · {LEGAL_NAME} · {CONTACT.city}, {CONTACT.region}
+            Last updated: December 2026 · {LEGAL_NAME} · {CONTACT.city}, {CONTACT.region}
           </div>
         </div>
 
@@ -48,8 +48,15 @@ export default function AiDisclosurePage() {
             staff.
           </p>
           <p>
-            The chat widget on this website is also automated. Anything it tells you about scope, price, or
+            The chat widget on this website is also automated. It is an AI agent run by a third party, Tobira
+            (tobira.ai), and answers on behalf of COAI. Anything it tells you about scope, price, or
             timeline is informational — the written proposal is what binds us.
+          </p>
+          <p>
+            The chat has a voice option. It only starts after you tap the microphone and your browser asks for
+            your permission, and you are then talking to software, not a person. Your audio and any transcript
+            go to Tobira and its AI providers, as described in the <Link href="/privacy">privacy policy</Link>.
+            Want a person instead? Call <a href={`tel:${CONTACT.phoneE164}`}>{CONTACT.phoneDisplay}</a>.
           </p>
         </div>
 
