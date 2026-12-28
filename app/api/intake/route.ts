@@ -54,7 +54,7 @@ export async function POST(request: Request) {
     const submissionKey = await captureCrmLead("intake", fields);
     delete fields.submission_id;
     const { queued } = await deliverWithSafetyNet(FORMSPREE_INTAKE, fields, submissionKey);
-    await sendLeadConfirmation({ email: fields.email, firstName: fields.first_name, kind: "intake" });
+    await sendLeadConfirmation({ email: fields.email, firstName: fields.first_name, kind: "intake", submissionKey });
 
     return NextResponse.json(queued ? { ok: true, queued: true } : { ok: true });
   } catch (error) {

@@ -49,11 +49,11 @@ export async function POST(request: Request) {
     const context = sanitizeAttribution(fields);
     delete fields.inbound_source; delete fields.contact_intent;
     Object.assign(fields, context, sanitizeAttribution(raw.attribution));
-    fields._subject = ["COAI website contact", fields.inbound_source ? `from:${fields.inbound_source}` : "", fields.contact_intent ? `intent:${fields.contact_intent}` : ""].filter(Boolean).join(" · ");
+    fields._subject = ["COAI website contact", fields.inbound_source ? `from:${fields.inbound_source}` : "", fields.contact_intent ? `intent:${fields.contact_intent}` : ""].filter(Boolean).join(" � ");
     const submissionKey = await captureCrmLead("contact", fields);
     delete fields.submission_id;
     const { queued } = await deliverWithSafetyNet(FORMSPREE_CONTACT, fields, submissionKey);
-    await sendLeadConfirmation({ email: fields.email, firstName: fields.first_name, kind: "contact" });
+    await sendLeadConfirmation({ email: fields.email, firstName: fields.first_name, kind: "contact", submissionKey });
 
     return NextResponse.json(queued ? { ok: true, queued: true } : { ok: true });
   } catch (error) {

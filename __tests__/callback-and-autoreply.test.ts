@@ -48,7 +48,7 @@ describe("callback route", () => {
   });
 
   it("routes the optional handoff assessment to CRM and delivery", async () => {
-    const answers = {service:"Business Transition", team:"2–5 people", goal:"Hand off a task", obstacle:"No time", budget:"Exploring", task:"Estimate calls"};
+    const answers = {service:"Business Transition", team:"2-5 people", goal:"Hand off a task", obstacle:"No time", budget:"Exploring", task:"Estimate calls"};
     const fields = {first_name:"Sam",phone:"6615550100",...answers};
     expect((await callback(request("callback", fields))).status).toBe(200);
     expect(vi.mocked(captureCrmLead).mock.calls[0][1]).toMatchObject(answers);
@@ -106,6 +106,34 @@ describe("confirmation email", () => {
     expect(body.text).not.toMatch(/\bwithin \d+|guarantee/i);
     expect(body).not.toHaveProperty("html");
     expect(body.text).toContain("https://calendar.app.google/EPr6vGFuVZ7e7pEa7");
+  });
+
+  it.each(["disconnect", "server"])("uses the same Resend request for one retry after a %s failure", async failure => {
+    vi.stubEnv("COAI_AUTOREPLY_ENABLED", "true");
+    vi.stubEnv("RESEND_API_KEY", "re_test");
+    vi.stubEnv("COAI_AUTOREPLY_FROM", "hello@example.com");
+    const network = vi.fn().mockResolvedValue(new Response("{}", { status: 200 }));
+    if (failure === "disconnect") network.mockRejectedValueOnce(new Error("lost response"));
+    else network.mockResolvedValueOnce(new Response("private", { status: 503 }));
+    vi.stubGlobal("fetch", network);
+    await sendLeadConfirmation({ email: "a@example.com", firstName: "Sam", kind: "contact", submissionKey: "opaque-key" });
+    expect(network).toHaveBeenCalledTimes(2);
+    expect(network.mock.calls[0][1].headers["Idempotency-Key"]).toBe("confirmation/opaque-key");
+    expect(network.mock.calls[0][1]).toEqual(network.mock.calls[1][1]);
+  });
+
+  it.each([403, 422, 429, 503])("limits retries on rejection or Retry-After (%s) and logs only the status", async status => {
+    vi.stubEnv("COAI_AUTOREPLY_ENABLED", "true");
+    vi.stubEnv("RESEND_API_KEY", "re_test");
+    vi.stubEnv("COAI_AUTOREPLY_FROM", "hello@example.com");
+    const network = vi.fn().mockResolvedValue(new Response("secret provider details", {
+      status, headers: status === 503 ? { "Retry-After": "30" } : {}
+    }));
+    vi.stubGlobal("fetch", network);
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
+    await sendLeadConfirmation({ email: "a@example.com", firstName: "Sam", kind: "intake" });
+    expect(network).toHaveBeenCalledOnce();
+    expect(warn.mock.calls).toEqual([["[autoreply] Provider did not accept the confirmation", status]]);
   });
 
   it("never throws or logs the address when the provider fails", async () => {
