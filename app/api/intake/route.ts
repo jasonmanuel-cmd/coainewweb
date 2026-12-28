@@ -4,6 +4,7 @@ import { apiErrorResponse } from "@/lib/api-errors";
 import { sendLeadConfirmation } from "@/lib/autoreply";
 import { FORMSPREE_INTAKE } from "@/lib/forms";
 import { deliverWithSafetyNet } from "@/lib/delivery-safety-net";
+import { sendOwnerLeadAlert } from "@/lib/owner-alert";
 import { sanitizeAttribution } from "@/lib/crm/attribution";
 import { captureCrmLead } from "@/lib/crm/capture";
 import { getClientIp, hasJsonContentType, isSameSiteRequest } from "@/lib/security/request-guards";
@@ -53,7 +54,14 @@ export async function POST(request: Request) {
     Object.assign(fields, sanitizeAttribution(raw.attribution));
     const submissionKey = await captureCrmLead("intake", fields);
     delete fields.submission_id;
-    const { queued } = await deliverWithSafetyNet(FORMSPREE_INTAKE, fields, submissionKey);
+    // Second, independent path to the owner: runs alongside Formspree and never throws.
+    const ownerAlert = sendOwnerLeadAlert("intake", { ...fields });
+    let queued: boolean;
+    try {
+      ({ queued } = await deliverWithSafetyNet(FORMSPREE_INTAKE, fields, submissionKey));
+    } finally {
+      await ownerAlert;
+    }
     await sendLeadConfirmation({ email: fields.email, firstName: fields.first_name, kind: "intake" });
 
     return NextResponse.json(queued ? { ok: true, queued: true } : { ok: true });

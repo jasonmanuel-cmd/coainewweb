@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { apiErrorResponse } from "@/lib/api-errors";
 import { FORMSPREE_CONTACT } from "@/lib/forms";
 import { deliverWithSafetyNet } from "@/lib/delivery-safety-net";
+import { sendOwnerLeadAlert } from "@/lib/owner-alert";
 import { sanitizeAttribution } from "@/lib/crm/attribution";
 import { captureCrmLead } from "@/lib/crm/capture";
 import { getClientIp, hasJsonContentType, isSameSiteRequest } from "@/lib/security/request-guards";
@@ -56,7 +57,14 @@ export async function POST(request: Request) {
     fields._subject = parsed.service ? "COAI " + parsed.service + " callback" : personal ? "COAI Jason Manuel AI integration inquiry" : "COAI callback request";
     const submissionKey = await captureCrmLead("contact", fields);
     delete fields.submission_id;
-    const { queued } = await deliverWithSafetyNet(FORMSPREE_CONTACT, fields, submissionKey);
+    // Second, independent path to the owner: runs alongside Formspree and never throws.
+    const ownerAlert = sendOwnerLeadAlert("callback", { ...fields });
+    let queued: boolean;
+    try {
+      ({ queued } = await deliverWithSafetyNet(FORMSPREE_CONTACT, fields, submissionKey));
+    } finally {
+      await ownerAlert;
+    }
 
     return NextResponse.json(queued ? { ok: true, queued: true } : { ok: true });
   } catch (error) {
